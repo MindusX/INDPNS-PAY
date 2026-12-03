@@ -1,92 +1,220 @@
-{% extends "base.html" %}{% block title %}Accepter des paiements{% endblock %}
+{% extends "base.html" %}{% load static %}
+{% block title %}Une infrastructure de paiement pour accroître vos revenus{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/home.css' %}">{% endblock %}
+{% block bodyclass %}home{% endblock %}
+
+{% block header %}
+<header class="sx-nav"><div class="sx-wrap">
+  <a class="sx-logo" href="{% url 'home' %}" aria-label="INDPNS Pay, accueil">indpns<b>pay</b></a>
+  <nav class="sx-links" aria-label="Navigation principale">
+    <a href="{% url 'products' %}">Produits</a><a href="{% url 'docs' %}">Développeurs</a><a href="{% url 'pricing' %}">Tarifs</a>
+    <a href="{% url 'security' %}">Sécurité</a><a href="{% url 'about' %}">Entreprise</a><a href="{% url 'contact' %}">Contact</a>
+  </nav>
+  <div class="sx-actions">
+    {% if user.is_authenticated %}<a class="sx-btn sm" href="{% url 'dashboard' %}">Tableau de bord</a>
+    {% else %}<a class="sx-login" href="{% url 'login' %}">Connexion</a><a class="sx-btn sm" href="{% url 'signup' %}">Commencer ›</a>{% endif %}
+  </div>
+  <details class="sx-burger"><summary aria-label="Ouvrir le menu"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#533afd" stroke-width="3" stroke-linecap="round"><path d="M3 6h20M3 13h20M3 20h20"/></svg></summary>
+    <div class="sx-sheet">
+      <a href="{% url 'products' %}">Produits</a><a href="{% url 'docs' %}">Développeurs</a><a href="{% url 'pricing' %}">Tarifs</a>
+      <a href="{% url 'security' %}">Sécurité</a><a href="{% url 'about' %}">Entreprise</a><a href="{% url 'contact' %}">Contact</a>
+      {% if user.is_authenticated %}<a class="sx-btn" href="{% url 'dashboard' %}">Tableau de bord</a>
+      {% else %}<a href="{% url 'login' %}">Connexion</a><a class="sx-btn" href="{% url 'signup' %}">Commencer ›</a>{% endif %}
+    </div></details>
+</div></header>
+{% endblock %}
+
 {% block content %}
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <h1>Une plateforme. Tous les paiements. Partout où c'est autorisé.</h1>
-    <p>Créez un paiement avec une seule requête, suivez son statut par webhook signé et rapprochez chaque règlement avec le relevé de votre partenaire.</p>
-    <p><a class="btn" href="{% url 'signup' %}">Créer un compte sandbox</a> <a class="btn ghost" href="{% url 'docs' %}">Lire la documentation</a></p>
+<!-- HERO -->
+<section class="sx-hero">
+  <div class="sx-ribbon" aria-hidden="true"></div>
+  <div class="sx-wrap">
+    <p class="sx-ticker">{% if sandbox_count %}Paiements sandbox traités : <b id="sx-count" data-n="{{ sandbox_count }}">{{ sandbox_count }}</b>{% else %}Sandbox ouverte : <b>créez votre premier paiement de test</b>{% endif %}</p>
+    <h1 class="sx-h1">Une infrastructure de paiement pour accroître vos revenus.</h1>
+    <div class="sx-cta">
+      <a class="sx-btn" href="{% url 'signup' %}">Commencer <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5L6 6l-4.5 4.5"/></svg></a>
+      {% for key, label in SOCIAL_PROVIDERS %}{% if key == 'google' %}<a class="sx-btn out" href="{% url 'oauth_start' 'google' %}">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>
+        Inscrivez-vous avec Google</a>{% endif %}{% empty %}<a class="sx-btn out" href="{% url 'contact' %}">Parler à l'équipe</a>{% endfor %}
+    </div>
   </div>
-  <div class="code" aria-label="Exemple de requête API"><span class="k">curl</span> {{ SITE_URL }}/v1/payment-intents \
-  -H <span class="s">"Authorization: Bearer sk_test_..."</span> \
-  -H <span class="s">"Idempotency-Key: order-1042"</span> \
-  -d <span class="s">'{"amount": 2500,
-      "currency": "USD",
-      "reference": "order-1042"}'</span>
+</section>
 
-<span class="k">→ 201</span> {"id": "pi_…",
-       "status": "requires_payment_method",
-       "checkout_url": "{{ SITE_URL }}/pay/pi_…"}</div>
+<!-- BANDEAU ÉCOSYSTÈME -->
+<section class="sx-strip" aria-label="Écosystème INDPNS"><div class="sx-wrap">
+  <span class="lbl">Prévu pour l'écosystème INDPNS</span>
+  <span class="sx-mark"><i></i>INDPNS Market</span><span class="sx-mark"><i></i>Mindus Forge</span><span class="sx-mark"><i></i>INDPNS Cloud</span>
 </div></section>
 
-<section class="block"><div class="wrap">
-  <p class="kicker">Comment ça marche</p><h2>De la clé API au rapprochement, en 4 étapes</h2>
-  <ol class="steps">
-    <li><h3>Créez votre compte</h3><p class="muted">Inscription marchand et clé de test immédiate.</p></li>
-    <li><h3>Créez un paiement</h3><p class="muted">Un appel API ou un lien de paiement depuis le tableau de bord.</p></li>
-    <li><h3>Confirmez par webhook</h3><p class="muted">Événement signé, jamais sur la seule page de retour.</p></li>
-    <li><h3>Rapprochez</h3><p class="muted">Ledger en double entrée et commande de rapprochement.</p></li>
-  </ol>
-</div></section>
+<!-- SOLUTIONS -->
+<section class="sx-sec"><div class="sx-wrap">
+  <h2 class="sx-h2 sx-reveal">Des solutions flexibles pour chaque modèle d'affaires. <span class="g">Une seule API pour encaisser, suivre et rapprocher.</span></h2>
+  <div class="sx-cards">
 
-<section class="block alt"><div class="wrap">
-  <p class="kicker">Produits</p><h2>Tout ce qu'il faut pour encaisser et suivre</h2>
-  <div class="grid g3">
-    <div class="card"><h3>Paiements hébergés</h3><p class="muted">Liens de paiement et checkout mobile-first. Aucun numéro de carte ne transite par INDPNS.</p></div>
-    <div class="card"><h3>API et sandbox</h3><p class="muted">Clés de test, cartes de test, idempotence, limitation de débit et erreurs explicites.</p></div>
-    <div class="card"><h3>Webhooks fiables</h3><p class="muted">Signature, horodatage, retries exponentiels et rejeu depuis le tableau de bord.</p></div>
-    <div class="card"><h3>Ledger en double entrée</h3><p class="muted">Écritures immuables, corrections par contre-écriture.</p></div>
-    <div class="card"><h3>Tableau de bord</h3><p class="muted">Volume, taux de succès, graphique 14 jours, remboursements, clients, export CSV.</p></div>
-    <div class="card"><h3>Architecture agnostique</h3><p class="muted">Chaque PSP est un adaptateur : changez de prestataire sans réécrire le cœur métier.</p></div>
+    <article class="sx-card wide sx-reveal">
+      <a class="sx-expand" href="{% url 'product' 'payments' %}" aria-label="Découvrir les paiements"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#533afd" stroke-width="2.4" stroke-linecap="round"><path d="M2 7V2h5M16 11v5h-5"/></svg></a>
+      <span class="sx-pill">Disponible en sandbox</span>
+      <h3>Acceptez des paiements en ligne, par lien ou via l'API.</h3>
+      <div class="sx-vis orange">
+        <div class="mk mk-phone"><div class="scr"><div style="font-size:1.3rem;color:#533afd">◉</div>Payer Boutique Démo<div class="amt">25,00 $</div>Paiement sécurisé par carte
+          <div class="row" style="margin-top:12px"><span>Article numérique</span><span>25,00 $</span></div><div class="row"><span>Total</span><span>25,00 $</span></div><div class="go">Continuer</div></div></div>
+        <div class="mk mk-win"><div class="bar"><i></i><i></i><i></i></div><div class="bd"><strong style="font-size:.7rem;letter-spacing:.06em">BOUTIQUE DÉMO</strong>
+          <div style="font-size:.7rem;margin-top:14px">Courriel</div><div class="in">client@exemple.com</div>
+          <div style="font-size:.7rem;margin-bottom:6px">Mode de paiement</div>
+          <div class="mk-opt on"><span class="rd"></span>Carte (Visa, Mastercard)</div><div class="mk-opt"><span class="rd"></span>Lien de paiement</div><div class="mk-opt off"><span class="rd"></span>Moyens locaux — selon partenaire</div>
+          <span class="mk-btn peach">Continuer</span></div></div>
+      </div>
+    </article>
+
+    <article class="sx-card sx-reveal">
+      <a class="sx-expand" href="{% url 'product' 'checkout' %}" aria-label="Découvrir le checkout"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#533afd" stroke-width="2.4" stroke-linecap="round"><path d="M2 7V2h5M16 11v5h-5"/></svg></a>
+      <span class="sx-pill">Disponible en sandbox</span>
+      <h3>Un checkout hébergé, rapide et <span class="g">sans donnée de carte chez vous.</span></h3>
+      <div class="sx-vis pink">
+        <div class="mk mk-co"><div class="tt"><span class="dot">B</span>Boutique Démo</div>
+          <div style="font-size:.75rem;color:#6b7c93">Récapitulatif de commande</div><div style="margin-bottom:10px">Commande n° 1042</div>
+          <div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0"><span>Facturé maintenant</span><strong>25,00 $</strong></div>
+          <div class="mk-opt on"><span class="rd"></span>Carte •••• 4242</div><div class="mk-opt off"><span class="rd"></span>Moyens locaux (bientôt)</div><span class="mk-btn lav">Payer 25,00 $</span></div>
+        <div class="mk mk-side"><strong style="font-size:.95rem">Paiements</strong><div style="color:#6b7c93;margin:4px 0 8px">Récents</div>
+          <div class="it"><span class="av"></span>pi_9f2c… <span style="margin-left:auto" class="okp">Réussi</span></div><div class="it"><span class="av" style="background:#ff86d6"></span>pi_71ab… <span style="margin-left:auto" class="badp">Échoué</span></div>
+          <div class="it"><span class="av" style="background:#ffa44c"></span>pi_44de… <span style="margin-left:auto" class="grp">Remboursé</span></div></div>
+      </div>
+    </article>
+
+    <article class="sx-card sx-reveal">
+      <a class="sx-expand" href="{% url 'product' 'billing' %}" aria-label="Découvrir la facturation"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#533afd" stroke-width="2.4" stroke-linecap="round"><path d="M2 7V2h5M16 11v5h-5"/></svg></a>
+      <span class="sx-pill soon">À venir</span>
+      <h3>Activez n'importe quel <span class="g">modèle de facturation.</span></h3>
+      <div class="sx-vis lilac">
+        <div class="mk" style="left:9%;right:9%;top:44px;padding:18px"><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><span class="dot" style="width:40px;height:40px;border-radius:10px;background:#f0efff;color:#533afd;display:grid;place-items:center;font-weight:700">P</span><div><strong style="font-size:1rem">Plan Pro</strong><div style="color:#6b7c93">Facturé mensuellement</div></div></div>
+          <div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0"><span>Abonnement</span><span>49,00 $ / mois</span></div>
+          <div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0"><span>Relance automatique</span><span class="grp">Activée</span></div>
+          <div style="color:#9a5b00;font-size:.72rem;margin-top:8px">Aperçu de la future facturation — exemple de données.</div></div>
+      </div>
+    </article>
+
+    <article class="sx-card sx-reveal">
+      <a class="sx-expand" href="{% url 'product' 'ledger' %}" aria-label="Découvrir le ledger"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#533afd" stroke-width="2.4" stroke-linecap="round"><path d="M2 7V2h5M16 11v5h-5"/></svg></a>
+      <span class="sx-pill">Disponible</span>
+      <h3>Un ledger en double entrée, <span class="g">immuable et rapprochable.</span></h3>
+      <div class="sx-vis mint">
+        <div class="mk mk-led"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><strong>Journal pi_9f2c…</strong><span class="okp">Équilibré</span></div>
+          <table><tr><th>Compte</th><th class="num">Débit</th><th class="num">Crédit</th></tr>
+          <tr><td>psp:receivable</td><td class="num">10 000</td><td class="num"></td></tr><tr><td>merchant:42:payable</td><td class="num"></td><td class="num">9 970</td></tr><tr><td>revenue:fees</td><td class="num"></td><td class="num">30</td></tr>
+          <tr><td><strong>Total</strong></td><td class="num"><strong>10 000</strong></td><td class="num"><strong>10 000</strong></td></tr></table></div>
+      </div>
+    </article>
+
+    <article class="sx-card sx-reveal">
+      <a class="sx-expand" href="{% url 'product' 'webhooks' %}" aria-label="Découvrir les webhooks"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#533afd" stroke-width="2.4" stroke-linecap="round"><path d="M2 7V2h5M16 11v5h-5"/></svg></a>
+      <span class="sx-pill">Disponible</span>
+      <h3>Des webhooks signés, <span class="g">avec retries et rejeu.</span></h3>
+      <div class="sx-vis night">
+        <div class="mk mk-hook"><div class="hd">POST /webhooks/indpns · INDPNS-Signature: t=…,v1=…</div>
+<pre>{"type": "payment.succeeded",
+ "data": {"object": {"id": "pi_9f2c…", "amount": 2500}}}</pre>
+          <div class="ln"><span>payment.succeeded</span><span class="a">200 OK · 1 tentative</span></div><div class="ln"><span>refund.created</span><span class="a">200 OK · 1 tentative</span></div><div class="ln"><span>payment.failed</span><span class="w">nouvel essai dans 2 min</span></div></div>
+      </div>
+    </article>
   </div>
 </div></section>
 
-<section class="block"><div class="wrap">
-  <p class="kicker">Confiance</p><h2>Conçu avec la rigueur d'une infrastructure financière</h2>
-  <div class="grid g4">
-    <div class="card"><div class="stat">0</div><p class="muted small">numéro de carte complet stocké</p></div>
-    <div class="card"><div class="stat">8</div><p class="muted small">tentatives de livraison des webhooks, avec rejeu manuel</p></div>
-    <div class="card"><div class="stat">2×</div><p class="muted small">écritures minimum par opération (double entrée immuable)</p></div>
-    <div class="card"><div class="stat">99,9 %</div><p class="muted small">objectif de disponibilité API et tableau de bord (cible, non garantie)</p></div>
-  </div>
-  <p class="mt"><a href="{% url 'compliance' %}">Notre approche de la conformité →</a> · <a href="{% url 'roadmap' %}">Feuille de route →</a></p>
-</div></section>
+<!-- BANNIÈRE DOCS -->
+<section class="sx-wrap" style="padding-bottom:20px">
+  <div class="sx-banner sx-reveal"><div class="tag">indpns <b>docs</b></div>
+    <h2>Construire sur une infrastructure de paiement ouverte</h2>
+    <p>Documentation de 23 sections : concepts, API, webhooks, tests, mise en production et auto-hébergement.</p>
+    <a class="sx-btn out" href="{% url 'docs' %}">Lire la documentation ›</a></div>
+</section>
 
-<section class="block alt"><div class="wrap">
-  <p class="kicker">Intégrez en minutes</p><h2>Du premier appel au webhook</h2>
-  <div class="grid g2">
-    <div><h3>1. Créer un paiement</h3><div class="code">POST /v1/payment-intents
-{"amount": 2500, "currency": "USD"}
-→ {"id": "pi_…", "checkout_url": "…"}</div></div>
-    <div><h3>2. Recevoir la confirmation</h3><div class="code">POST https://votre-site.com/webhooks
-INDPNS-Signature: t=…,v1=…
-{"type": "payment.succeeded", …}</div></div>
-  </div>
-  <p class="mt"><a class="btn" href="{% url 'docs_page' 'quickstart' %}">Démarrage rapide</a> <a class="btn ghost" href="{% url 'docs_page' 'api-reference' %}">Référence API</a></p>
-</div></section>
-
-<section class="block"><div class="wrap">
-  <p class="kicker">Cas d'usage</p><h2>Pensé pour les plateformes numériques</h2>
-  <div class="grid g4">
-    <div class="card"><h3>Marketplaces</h3><p class="muted small">Checkout pour produits numériques, remboursements et commissions.</p></div>
-    <div class="card"><h3>SaaS</h3><p class="muted small">Paiement de crédits et d'abonnements (facturation récurrente à venir).</p></div>
-    <div class="card"><h3>Créateurs</h3><p class="muted small">Liens de paiement partageables en quelques secondes.</p></div>
-    <div class="card"><h3>Développeurs</h3><p class="muted small">API REST versionnée, exemples en cURL, Python, Node et PHP.</p></div>
+<!-- CAS D'USAGE -->
+<section class="sx-sec"><div class="sx-wrap">
+  <span class="sx-kicker">Pensé pour l'écosystème INDPNS</span>
+  <h2 class="sx-h2 sx-reveal">Des cas d'usage concrets. <span class="g">Des intégrations prévues en priorité.</span></h2>
+  <div class="sx-stories">
+    <article class="sx-story sx-reveal"><div><div class="hd"><span class="lg" style="background:#533afd">IM</span><h3>INDPNS Market : un checkout pour les produits numériques.</h3></div>
+      <p class="sx-stat"><b>Prévu</b>intégration en première ligne</p><p class="sx-stat"><b>3</b>modules : Paiements, Remboursements, Commissions</p>
+      <p class="sx-stat">Produits utilisés : <span style="color:var(--ink)">Paiements, Webhooks, Ledger</span></p><a class="sx-btn out" href="{% url 'product' 'marketplaces' %}">Voir le cas d'usage ›</a></div>
+      <div class="img" style="background:linear-gradient(135deg,#bcd6ff,#a99bff 45%,#ff86d6)"></div></article>
+    <article class="sx-story sx-reveal"><div><div class="hd"><span class="lg" style="background:#0d1a3c">MF</span><h3>Mindus Forge : abonnements et crédits de service.</h3></div>
+      <p class="sx-stat"><b>Prévu</b>après la facturation récurrente</p><p class="sx-stat">Produits utilisés : <span style="color:var(--ink)">Facturation, Webhooks</span></p>
+      <a class="sx-btn out" href="{% url 'product' 'billing' %}">Voir le cas d'usage ›</a></div>
+      <div class="img" style="background:linear-gradient(135deg,#ffd6ea,#ffa44c 60%,#ff8a1f)"></div></article>
+    <article class="sx-story sx-reveal"><div><div class="hd"><span class="lg" style="background:#0b7a4b">IC</span><h3>INDPNS Cloud : facturer l'hébergement et les services.</h3></div>
+      <p class="sx-stat"><b>Prévu</b>renouvellements et impayés</p><p class="sx-stat">Produits utilisés : <span style="color:var(--ink)">Paiements, Ledger</span></p>
+      <a class="sx-btn out" href="{% url 'products' %}">Tous les produits ›</a></div>
+      <div class="img" style="background:linear-gradient(135deg,#e7f8f0,#9fe3c4 55%,#533afd)"></div></article>
   </div>
 </div></section>
 
-<section class="block alt"><div class="wrap faq" style="max-width:820px">
-  <p class="kicker">Questions fréquentes</p><h2>FAQ</h2>
-  <p class="small"><a href="{% url 'faq' %}">Voir toutes les questions →</a></p>
-  <details><summary>INDPNS Pay détient-il mes fonds ?</summary><p class="muted">Non. Les fonds sont traités par un partenaire de paiement agréé. Le ledger d'INDPNS est un registre comptable, pas un compte bancaire.</p></details>
-  <details><summary>Puis-je encaisser de l'argent réel aujourd'hui ?</summary><p class="muted">Pas encore : le mode live s'ouvre uniquement après contrat avec un partenaire agréé, avis juridique et vérification de votre entreprise. La sandbox est disponible immédiatement.</p></details>
-  <details><summary>Quelles devises sont supportées ?</summary><p class="muted">{% for c in SUPPORTED_CURRENCIES %}{{ c }}{% if not forloop.last %}, {% endif %}{% endfor %} en sandbox. Le live dépendra des devises réellement traitées par le partenaire.</p></details>
-  <details><summary>Les numéros de carte sont-ils stockés ?</summary><p class="muted">Jamais. Seuls les quatre derniers chiffres sont conservés ; la saisie se fait sur la page hébergée du partenaire.</p></details>
-  <details><summary>Puis-je me connecter avec Google ou GitHub ?</summary><p class="muted">Oui, lorsque le fournisseur est activé : e-mail vérifié requis, puis une étape de finalisation du profil.</p></details>
-  <details><summary>Dans quels pays puis-je m'inscrire ?</summary><p class="muted">Consultez la page <a href="{% url 'availability' %}">Disponibilité</a>.</p></details>
+<!-- DÉVELOPPEURS (sombre) -->
+<section class="sx-dev"><div class="sx-wrap">
+  <h2 class="sx-h2 sx-reveal" style="max-width:20ch">Conçu pour les développeurs. <span class="g">Utilisable sans coder.</span></h2>
+  <div class="sx-two">
+    <div class="sx-reveal">
+      <p class="sx-lead"><strong style="font-weight:500">Vous ne codez pas ?</strong> <span class="g">Créez un lien de paiement, suivez vos paiements et remboursez, directement depuis le tableau de bord, sans aucune connaissance en programmation.</span></p>
+      <a class="sx-link" href="{% url 'signup' %}">Explorez le tableau de bord ›</a>
+      <div class="sx-tiles" aria-hidden="true">
+        <div class="sx-tile" style="background:#533afd">Liens</div><div class="sx-tile" style="background:#fff;color:#0d1a3c">API</div><div class="sx-tile" style="background:#7a4dff">Web-<br>hooks</div>
+        <div class="sx-tile" style="background:#ff6b8b">Ledger</div><div class="sx-tile" style="background:#fff;color:#0d1a3c">CSV</div><div class="sx-tile" style="background:#1e6bff">Audit</div>
+        <div class="sx-tile" style="background:#2a3b73">Rembours.</div><div class="sx-tile" style="background:#1d8f6a">Sandbox</div><div class="sx-tile" style="background:#e8590c">Clients</div></div>
+      <p class="sx-lead"><strong style="font-weight:500">Utilisez l'API de votre choix.</strong> <span class="g">Exemples en cURL, Python, Node.js et PHP, avec idempotence et signatures de webhooks.</span></p>
+      <a class="sx-link" href="{% url 'docs_page' 'quickstart' %}" style="margin-bottom:20px">Voir le démarrage rapide ›</a>
+      <div class="sx-code" role="img" aria-label="Exemple de requête API">
+<span class="ln"><span class="n">1</span><span class="k">const</span> r = <span class="k">await</span> fetch(<span class="s">"/v1/payment-intents"</span>, {</span>
+<span class="ln"><span class="n">2</span>  method: <span class="s">"POST"</span>,</span>
+<span class="ln"><span class="n">3</span>  headers: {Authorization: <span class="s">"Bearer sk_test_…"</span>,</span>
+<span class="ln"><span class="n">4</span>    <span class="s">"Idempotency-Key"</span>: <span class="s">"order-1042"</span>},</span>
+<span class="ln"><span class="n">5</span>  body: JSON.stringify({amount: <span class="c">2500</span>, currency: <span class="s">"USD"</span>})</span>
+<span class="ln"><span class="n">6</span>});</span></div>
+    </div>
+    <div class="sx-reveal">
+      <svg class="sx-diagram" viewBox="0 0 360 560" role="img" aria-label="Schéma : votre plateforme, API et webhooks, INDPNS Pay, ledger, orchestration, partenaire agréé">
+        <rect x="6" y="6" width="348" height="146" rx="12" fill="#101f4a"/>
+        <rect class="ds" x="18" y="20" width="96" height="48" rx="6"/><rect class="bx" x="128" y="20" width="106" height="48" rx="6"/><rect class="ds" x="248" y="20" width="96" height="48" rx="6"/>
+        <rect class="ds" x="18" y="84" width="150" height="48" rx="6"/><rect class="bd" x="182" y="84" width="162" height="48" rx="6" style="fill:#2a2186"/>
+        <text x="181" y="49" text-anchor="middle">Site web</text><text x="263" y="113" text-anchor="middle">Application mobile</text>
+        <path class="ln" d="M75 152V200M300 152V200"/>
+        <rect class="bx" x="30" y="200" width="90" height="44" rx="6"/><text x="75" y="227" text-anchor="middle">API / SDK</text>
+        <rect class="bx" x="200" y="200" width="140" height="44" rx="6"/><text x="270" y="227" text-anchor="middle">Webhooks signés</text>
+        <path class="ln" d="M75 244V262H160V280M270 244V262H200V280"/>
+        <rect x="140" y="280" width="80" height="80" rx="14" fill="url(#g1)"/><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a8f"/><stop offset="1" stop-color="#1a1450"/></linearGradient></defs>
+        <text x="180" y="316" text-anchor="middle" style="font-size:14px">indpns</text><text x="180" y="334" text-anchor="middle" style="font-size:14px;fill:#8c8cff">pay</text>
+        <rect class="bd" x="10" y="298" width="104" height="44" rx="6"/><text x="62" y="325" text-anchor="middle">Ledger</text><path class="ln" d="M114 320H140"/>
+        <rect class="bd" x="246" y="298" width="104" height="44" rx="6"/><text x="298" y="325" text-anchor="middle">Rapprochement</text><path class="ln" d="M220 320H246"/>
+        <path class="ln" d="M180 360V420"/>
+        <rect class="bx" x="105" y="420" width="150" height="44" rx="6"/><text x="180" y="447" text-anchor="middle">Orchestration</text>
+        <path class="ln" d="M180 464V486M52 486H308M52 486V500M140 486V500M228 486V500M308 486V500"/>
+        <rect class="bx" x="14" y="500" width="76" height="50" rx="6"/><text x="52" y="522" text-anchor="middle" style="font-size:10px">Partenaire</text><text x="52" y="536" text-anchor="middle" style="font-size:10px">agréé</text>
+        <rect class="ds" x="102" y="500" width="76" height="50" rx="6"/><rect class="ds" x="190" y="500" width="76" height="50" rx="6"/><rect class="ds" x="270" y="500" width="76" height="50" rx="6"/>
+      </svg>
+    </div>
+  </div>
+  <div class="sx-reveal" style="margin-top:72px"><h2 class="sx-h2" style="max-width:24ch">Évoluez en toute confiance. <span class="g">Idempotence, retries et ledger immuable pour rester cohérent sous charge.</span></h2>
+    <p class="sx-lead"><span class="g">Objectif de disponibilité de 99,9 % pour l'API et le tableau de bord (cible de conception, hors dépendances tierces).</span></p></div>
 </div></section>
 
-<section class="block"><div class="wrap"><div class="cta">
-  <h2>Prêt à intégrer ?</h2><p>Créez un compte sandbox gratuit et envoyez votre premier paiement de test.</p>
-  <a class="btn" href="{% url 'signup' %}">Créer un compte</a> <a class="btn ghost" style="color:#fff;border-color:#4A6A9A" href="{% url 'contact' %}">Parler à l'équipe</a>
-</div></div></section>
+<!-- PLATEFORMES + TABLEAU DE BORD -->
+<section class="sx-sec"><div class="sx-wrap">
+  <span class="sx-kicker">Pour les plateformes</span>
+  <h2 class="sx-h2 sx-reveal">Intégrez les paiements à votre produit. <span class="g">Marketplaces, SaaS et plateformes de contenu.</span></h2>
+  <p class="sx-lead sx-reveal">Étendez votre offre avec des services de paiement intégrés, sur des partenaires agréés.</p>
+  <a class="sx-btn" href="{% url 'product' 'marketplaces' %}">INDPNS Pay pour les plateformes ›</a>
+  <div class="sx-orange sx-reveal">
+    <div class="tip"><strong style="font-size:1.15rem">Paiements</strong><p>Afficher la liste des paiements avec options d'exportation, de remboursement et d'annulation.</p><code>GET /v1/payment-intents/list</code></div>
+    <div class="sx-phone"><div style="text-align:center;font-weight:700;font-size:1.2rem;color:#4a1750">Boutique Démo</div><div class="sx-hello hello">Bonjour, Atelier Soleil</div>
+      <div class="scroll" style="border:0;background:none"><table><tr><th>Montant</th><th>Statut</th><th>Mode de paiement</th></tr>
+        <tr><td>15,99 $</td><td><span class="okp">Réussi</span></td><td>Visa •••• 4242</td></tr><tr><td>15,99 $</td><td><span class="grp">Remboursé</span></td><td>Mastercard •••• 1234</td></tr>
+        <tr><td>119,99 $</td><td><span class="okp">Réussi</span></td><td>Visa •••• 4242</td></tr><tr><td>25,00 $</td><td><span class="badp">Échoué</span></td><td>Visa •••• 0002</td></tr>
+        <tr><td>999,99 $</td><td><span class="okp">Réussi</span></td><td>Visa •••• 4242</td></tr></table></div>
+      <p class="small" style="color:#6b7c93;margin:8px 0 0;padding-bottom:36px">Données d'exemple (sandbox).</p></div>
+  </div>
+</div></section>
+
+<!-- CTA FINAL -->
+<section class="sx-wrap" style="padding-bottom:72px"><div class="sx-final sx-reveal">
+  <h2>Prêt à intégrer INDPNS Pay ?</h2><p>Créez un compte sandbox gratuit et envoyez votre premier paiement de test en quelques minutes.</p>
+  <div class="row"><a class="sx-btn" href="{% url 'signup' %}">Commencer ›</a><a class="sx-btn out" href="{% url 'contact' %}">Parler à l'équipe</a></div>
+</div></section>
+<script src="{% static 'js/home.js' %}" defer></script>
 {% endblock %}
