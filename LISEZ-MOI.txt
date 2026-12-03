@@ -1,0 +1,9 @@
+Mise à jour de la page d'accueil (style plateforme de paiement moderne)
+Copiez ces fichiers dans votre projet INDPNS Pay en conservant les chemins :
+  templates/base.html          (ajoute les blocs head, bodyclass, header)
+  templates/web/home.html      (nouvelle page d'accueil)
+  static/css/home.css          (styles de l'accueil)
+  static/js/home.js            (compteur, apparition des sections, menu mobile)
+  apps/web/views.py            (compteur réel de paiements sandbox)
+  apps/web/context.py          (variable GOOGLE_ENABLED)
+Aucune migration. En production : python manage.py collectstatic puis redémarrer.
