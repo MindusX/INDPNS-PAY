@@ -5,13 +5,13 @@ from django.db import connection
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 
-from apps.payments.models import WebhookEvent
+from apps.payments.models import Payment, WebhookEvent
 
 from .forms import ContactForm
 
 
 def home(request):
-    return render(request, "web/home.html")
+    return render(request, "web/home.html", {"sandbox_count": Payment.objects.filter(status="succeeded").count()})
 
 
 def pricing(request):
