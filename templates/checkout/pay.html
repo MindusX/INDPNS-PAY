@@ -9,8 +9,8 @@
 <div class="testbox">Environnement de test : aucun argent réel. Utilisez 4242 4242 4242 4242 (succès) ou 4000 0000 0000 0002 (refus).</div>
 <form method="post" action="{% url 'checkout_submit' p.id %}" class="form" autocomplete="off">{% csrf_token %}<input type="hidden" name="cs" value="{{ cs }}">
 <label for="n">Numéro de carte</label><input id="n" name="card_number" inputmode="numeric" autocomplete="cc-number" required>
-<label for="e">Expiration (MM/AA)</label><input id="e" name="exp" autocomplete="cc-exp" placeholder="12/30">
-<label for="c">CVC</label><input id="c" name="cvc" autocomplete="cc-csc" inputmode="numeric">
-<p><button class="btn" type="submit" style="width:100%">Payer {{ p.amount|money:p.currency }}</button></p></form>
+<div class="row2"><div><label for="e">Expiration</label><input id="e" name="exp" autocomplete="cc-exp" placeholder="MM/AA"></div>
+<div><label for="c">CVC</label><input id="c" name="cvc" autocomplete="cc-csc" inputmode="numeric"></div></div>
+<p><button class="btn block" type="submit">Payer {{ p.amount|money:p.currency }}</button></p></form>
 {% else %}<div class="msg error">Ce paiement n'est plus disponible ({{ p.status }}).</div>{% endif %}
 </div></div></body></html>

@@ -1,0 +1,13 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">La page de paiement hébergée : rapide, mobile-first, sans donnée de carte chez vous.</p>
+<h2 id="usage">Utilisation</h2>
+<p>Redirigez le client vers <code>checkout_url</code> (<code>{% endverbatim %}{{ SITE_URL }}{% verbatim %}/pay/{id}/?cs=…</code>). Le paramètre <code>cs</code> est un secret propre au paiement : ne le journalisez pas côté tiers et ne le partagez qu'avec le payeur.</p>
+<h2 id="retour">Retour après paiement</h2>
+<p>Si <code>success_url</code> est fourni, un lien « Retourner chez le marchand » est proposé après un paiement réussi. Cette redirection est une <strong>commodité d'affichage, pas une preuve de paiement</strong> : confirmez toujours par webhook ou <code>GET</code>.</p>
+<h2 id="securite">Sécurité</h2>
+<ul><li>Aucun numéro de carte complet ni CVV n'est stocké : seuls les 4 derniers chiffres sont conservés.</li><li>Le checkout sandbox simule un prestataire et n'accepte que le mode test.</li><li>Un paiement réussi, annulé ou en cours n'est plus payable (idempotence côté client).</li><li>En production, la saisie de carte se fait sur la page ou les composants du partenaire (périmètre PCI réduit).</li></ul>
+<h2 id="echecs">Échecs et nouvelles tentatives</h2>
+<p>Après un refus, le client voit le motif et peut réessayer sur le même lien : une nouvelle tentative est créée, le paiement repasse en <code>processing</code>.</p>
+<h2 id="accessibilite">Accessibilité</h2>
+<p>Libellés associés aux champs, focus visible, contrastes WCAG 2.2 AA visés, mise en page à une colonne sur mobile.</p>
+{% endverbatim %}{% endblock %}

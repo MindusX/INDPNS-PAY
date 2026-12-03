@@ -2,5 +2,6 @@
 {% block dash %}<h2>Ledger</h2>
 <p class="muted">Solde comptable interne dû au marchand après frais. Ce n'est pas un compte bancaire : les fonds sont détenus par le partenaire de paiement.</p>
 <div class="grid g3">{% for cur, bal in balances.items %}<div class="card"><div class="muted small">Solde {{ cur }}</div><div class="stat">{{ bal|money:cur }}</div></div>{% empty %}<div class="card empty">Aucun mouvement.</div>{% endfor %}</div>
-{% if entries %}<h3 style="margin-top:24px">Mouvements</h3><div class="scroll"><table><tr><th>Date</th><th>Source</th><th>Montant</th></tr>
-{% for e in entries %}<tr><td>{{ e.created_at|date:"d/m/Y H:i" }}</td><td>{{ e.journal.memo }}</td><td>{% if e.credit %}+{{ e.credit|money:e.currency }}{% else %}−{{ e.debit|money:e.currency }}{% endif %}</td></tr>{% endfor %}</table></div>{% endif %}{% endblock %}
+{% if entries %}<h3 class="mt">Mouvements</h3><div class="scroll"><table><tr><th>Date</th><th>Source</th><th class="num">Montant</th></tr>
+{% for e in entries %}<tr><td>{{ e.created_at|date:"d/m/Y H:i" }}</td><td>{{ e.journal.memo }}</td><td class="num">{% if e.credit %}+{{ e.credit|money:e.currency }}{% else %}−{{ e.debit|money:e.currency }}{% endif %}</td></tr>{% endfor %}</table></div>
+{% include "dashboard/_pager.html" with items=entries %}{% endif %}{% endblock %}

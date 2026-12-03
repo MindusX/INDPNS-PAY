@@ -1,0 +1,11 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Évolutions de la plateforme et de l'API.</p>
+<h2 id="v3">v3 — 3 décembre 2026</h2>
+<ul><li>Connexion et inscription via Google et GitHub (OAuth 2.0), onboarding pour les nouveaux comptes.</li><li>Documentation multi-pages : concepts, API, webhooks, sandbox, mise en production, auto-hébergement.</li><li>Pages produits, conformité, feuille de route, FAQ et glossaire.</li></ul>
+<h2 id="v2">v2 — 2 décembre 2026</h2>
+<ul><li>Annulation de paiement (<code>POST /v1/payment-intents/{id}/cancel</code>, événement <code>payment.canceled</code>).</li><li>Tableau de bord : graphique, recherche, filtres, pagination, export CSV, clients, remboursements, audit, paramètres.</li><li>Support de PostgreSQL géré (Neon) via <code>DATABASE_URL</code>.</li></ul>
+<h2 id="v1">v1 — 2 décembre 2026</h2>
+<ul><li>API <code>/v1</code> : paiements, remboursements, mouvements comptables, webhooks.</li><li>Ledger en double entrée immuable, rapprochement, webhooks signés avec retries.</li><li>Checkout hébergé et prestataire sandbox.</li></ul>
+<h2 id="compat">Compatibilité</h2>
+<p>L'API est versionnée dans le chemin (<code>/v1</code>). Les ajouts de champs ne sont pas considérés comme des ruptures : ignorez les champs inconnus.</p>
+{% endverbatim %}{% endblock %}

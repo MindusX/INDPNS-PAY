@@ -1,0 +1,15 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Protéger votre intégration et vos clients.</p>
+<h2 id="cles">Gestion des clés</h2>
+<ul><li>Variables d'environnement ou gestionnaire de secrets ; jamais de clés dans Git.</li><li>Une clé par environnement et par service ; rotation régulière.</li><li>Révoquez immédiatement une clé exposée.</li></ul>
+<h2 id="webhooks">Webhooks</h2>
+<ul><li>Vérifiez signature et horodatage ; refusez sinon.</li><li>Servez l'endpoint en HTTPS uniquement.</li><li>Dédupliquez par <code>id</code> ; traitez en asynchrone.</li></ul>
+<h2 id="cartes">Données de carte</h2>
+<ul><li>Ne collectez ni ne journalisez jamais PAN/CVV : utilisez le checkout hébergé.</li><li>Visez un questionnaire d'auto-évaluation PCI DSS simplifié (SAQ A) ; confirmez la version et le périmètre applicables auprès d'un QSA.</li></ul>
+<h2 id="verifier-montants">Vérifier côté serveur</h2>
+<p>Ne vous fiez jamais au montant envoyé par le navigateur : calculez-le côté serveur et comparez-le à <code>payment.amount</code> avant de livrer.</p>
+<h2 id="compte">Protection du compte</h2>
+<ul><li>Mot de passe fort (10 caractères minimum, listes de mots de passe courants refusées) ou connexion Google/GitHub.</li><li>Sessions de 8 heures, cookies <code>HttpOnly</code> et <code>Secure</code>.</li><li>Journal d'audit des actions sensibles (clés, webhooks, remboursements, exports).</li></ul>
+<h2 id="signalement">Signaler une vulnérabilité</h2>
+<p>Écrivez-nous via la page <a href="/contact/">Contact</a> (sujet « Conformité »). N'incluez ni secrets ni données personnelles réelles.</p>
+{% endverbatim %}{% endblock %}

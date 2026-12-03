@@ -1,0 +1,12 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Activer « Continuer avec Google » et « Continuer avec GitHub ».</p>
+<p>Les boutons n'apparaissent sur les pages de connexion et d'inscription que si les identifiants du fournisseur sont définis. Seules les adresses e-mail <strong>vérifiées</strong> par le fournisseur sont acceptées.</p>
+<h2 id="google">Google</h2>
+<ol><li>Console Google Cloud → <em>APIs et services</em> → <em>Identifiants</em> → <em>Créer des identifiants</em> → <em>ID client OAuth</em> (application Web).</li><li>URI de redirection autorisée : <code>{% endverbatim %}{{ SITE_URL }}{% verbatim %}/auth/google/callback/</code></li><li>Renseignez <code>GOOGLE_CLIENT_ID</code> et <code>GOOGLE_CLIENT_SECRET</code>.</li></ol>
+<h2 id="github">GitHub</h2>
+<ol><li>GitHub → <em>Settings</em> → <em>Developer settings</em> → <em>OAuth Apps</em> → <em>New OAuth App</em>.</li><li>Authorization callback URL : <code>{% endverbatim %}{{ SITE_URL }}{% verbatim %}/auth/github/callback/</code></li><li>Renseignez <code>GITHUB_CLIENT_ID</code> et <code>GITHUB_CLIENT_SECRET</code>.</li></ol>
+<h2 id="flux">Fonctionnement</h2>
+<ol><li>Clic sur le bouton → redirection vers le fournisseur avec un paramètre <code>state</code> aléatoire (protection CSRF).</li><li>Retour sur <code>/auth/&lt;fournisseur&gt;/callback/</code> : vérification du <code>state</code>, échange du code contre un jeton.</li><li>Lecture du profil, contrôle de l'e-mail vérifié.</li><li>Connexion du compte existant (même e-mail) ou création d'un compte.</li><li>Un nouveau compte passe par l'<strong>onboarding</strong> (nom de l'entreprise et pays, pour le géoblocage) avant d'accéder au tableau de bord.</li></ol>
+<h2 id="notes">Notes</h2>
+<ul><li>Un compte créé par Google/GitHub n'a pas de mot de passe local ; il se connecte uniquement via le fournisseur.</li><li>Un compte existant avec le même e-mail vérifié est rattaché automatiquement.</li><li>Chaque connexion sociale est inscrite au journal d'audit.</li><li>Pour ajouter un fournisseur (Microsoft, Apple…), complétez le dictionnaire <code>PROVIDERS</code> et la lecture du profil dans <code>apps/merchants/oauth.py</code> en n'acceptant que des e-mails vérifiés.</li></ul>
+{% endverbatim %}{% endblock %}

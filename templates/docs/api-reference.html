@@ -1,0 +1,30 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Référence condensée de tous les points d'accès. Base : <code>{% endverbatim %}{{ SITE_URL }}{% verbatim %}</code>. Auth : <code>Authorization: Bearer sk_…</code>.</p>
+<div class="scroll"><table><tr><th>Méthode</th><th>Chemin</th><th>Description</th><th>Idempotency-Key</th></tr>
+<tr><td>POST</td><td>/v1/payment-intents</td><td>Créer un paiement</td><td>Obligatoire</td></tr>
+<tr><td>GET</td><td>/v1/payment-intents/{id}</td><td>Consulter</td><td>—</td></tr>
+<tr><td>GET</td><td>/v1/payment-intents/list</td><td>50 derniers paiements</td><td>—</td></tr>
+<tr><td>POST</td><td>/v1/payment-intents/{id}/cancel</td><td>Annuler</td><td>—</td></tr>
+<tr><td>POST</td><td>/v1/refunds</td><td>Rembourser</td><td>Obligatoire</td></tr>
+<tr><td>GET</td><td>/v1/balance-transactions</td><td>Mouvements comptables</td><td>—</td></tr>
+<tr><td>POST</td><td>/v1/webhook-endpoints</td><td>Enregistrer l'URL de webhook</td><td>—</td></tr></table></div>
+<h2 id="webhook-endpoints">POST /v1/webhook-endpoints</h2>
+<div class="code">→ {"url": "https://exemple.com/webhooks/indpns"}
+← 201 {"object": "webhook_endpoint", "url": "https://exemple.com/webhooks/indpns", "secret": "whsec_…"}</div>
+<h2 id="exemples">Exemple complet de bout en bout (Python)</h2>
+<div class="code">import os, requests
+BASE, H = "{% endverbatim %}{{ SITE_URL }}{% verbatim %}", {"Authorization": "Bearer " + os.environ["INDPNS_SECRET_KEY"]}
+
+pay = requests.post(f"{BASE}/v1/payment-intents", headers={**H, "Idempotency-Key": "order-7"},
+                    json={"amount": 4200, "currency": "USD", "reference": "order-7"}).json()
+print("Payer ici :", pay["checkout_url"])
+
+# … après payment.succeeded :
+refund = requests.post(f"{BASE}/v1/refunds", headers={**H, "Idempotency-Key": "refund-7"},
+                       json={"payment_intent": pay["id"], "amount": 1000}).json()
+print(refund["status"])</div>
+<h2 id="webhooks-entrants">Endpoint technique : /webhooks/provider/&lt;psp&gt;/</h2>
+<p>Réservé aux notifications du partenaire de paiement (signature vérifiée par l'adaptateur). Ne l'appelez pas depuis votre serveur.</p>
+<h2 id="sante">Santé</h2>
+<p><code>GET /healthz</code> → <code>{"status": "ok"}</code>.</p>
+{% endverbatim %}{% endblock %}

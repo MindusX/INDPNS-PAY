@@ -1,0 +1,16 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Garantir que vos écritures correspondent à la réalité du partenaire.</p>
+<h2 id="controles">Contrôles internes</h2>
+<div class="code">python manage.py reconcile</div>
+<ul><li>Le ledger est équilibré (débits = crédits) pour chaque devise.</li><li>La créance sur le PSP = paiements réussis − remboursements.</li></ul>
+<h2 id="releve">Comparaison avec le relevé du partenaire</h2>
+<div class="code">python manage.py reconcile --psp-report releve.csv
+# colonnes : provider_ref,amount,currency
+provider_ref,amount,currency
+sbx_ab12cd34ef56,2500,USD</div>
+<p>Sont signalés : références inconnues côté INDPNS, écarts de montant ou de devise.</p>
+<h2 id="cadence">Cadence recommandée</h2>
+<ul><li><strong>Quotidien</strong> : rapprochement avec le relevé du partenaire.</li><li><strong>Mensuel</strong> : revue des écarts et incidents.</li><li><strong>Trimestriel</strong> : revue des fournisseurs, accès et risques.</li></ul>
+<h2 id="ecarts">Traiter un écart</h2>
+<ol><li>Identifier le paiement par <code>provider_ref</code>.</li><li>Comparer l'état et le montant.</li><li>Ne jamais modifier une écriture : poster une contre-écriture documentée.</li><li>Consigner la décision (double validation pour les montants élevés).</li></ol>
+{% endverbatim %}{% endblock %}

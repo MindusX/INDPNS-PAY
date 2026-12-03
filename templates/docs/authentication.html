@@ -1,0 +1,15 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Toutes les requêtes API sont authentifiées par une clé secrète en en-tête Bearer.</p>
+<h2 id="cles">Clés API</h2>
+<div class="code">Authorization: Bearer sk_test_••••••••••••</div>
+<ul><li>Format : <code>sk_test_…</code> (sandbox) ou <code>sk_live_…</code> (production).</li><li>Stockage : seul un hash SHA-256 est conservé chez INDPNS ; la clé en clair n'est affichée qu'à la création.</li><li>Révocation immédiate depuis le tableau de bord ; générez-en une nouvelle avant de révoquer l'ancienne pour une rotation sans interruption.</li><li>Une clé de test ne voit que le mode test ; la clé détermine le mode (<code>livemode</code>).</li></ul>
+<div class="alert">Une clé secrète donne accès à vos paiements. Ne la mettez jamais dans une application mobile, un site statique, un dépôt Git ou des logs.</div>
+<h2 id="correlation">Corrélation</h2>
+<p>Chaque réponse contient <code>X-Correlation-Id</code>. Citez-le au support pour tracer une requête.</p>
+<h2 id="echecs">Échecs d'authentification</h2>
+<div class="code">HTTP 401
+{"error": {"type": "authentication_error", "code": null, "message": "Clé API invalide."}}</div>
+<p>Cas : en-tête absent, clé inconnue ou révoquée, compte suspendu.</p>
+<h2 id="rotation">Procédure de rotation recommandée</h2>
+<ol><li>Générez une nouvelle clé.</li><li>Déployez-la sur vos serveurs.</li><li>Vérifiez que le trafic utilise la nouvelle clé.</li><li>Révoquez l'ancienne.</li></ol>
+{% endverbatim %}{% endblock %}

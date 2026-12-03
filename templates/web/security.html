@@ -1,9 +1,26 @@
 {% extends "base.html" %}{% block title %}Sécurité{% endblock %}
 {% block content %}<section class="block"><div class="wrap">
-<h1>Sécurité</h1>
-<div class="grid g2">
- <div class="card"><h3>Données de carte</h3><p class="muted">Aucun PAN ni CVV n'est stocké. Seuls les 4 derniers chiffres sont conservés ; la saisie se fait sur la page hébergée du partenaire.</p></div>
- <div class="card"><h3>Clés API</h3><p class="muted">Stockées sous forme de hash SHA-256, affichées une seule fois, révocables.</p></div>
- <div class="card"><h3>Webhooks</h3><p class="muted">Signature HMAC-SHA256, horodatage, identifiant d'événement et retries bornés.</p></div>
- <div class="card"><h3>Traçabilité</h3><p class="muted">Ledger immuable en double entrée et journal d'audit des actions sensibles.</p></div>
-</div></div></section>{% endblock %}
+<p class="kicker">Sécurité</p><h1>La sécurité, dès la conception</h1>
+<p class="muted" style="max-width:70ch">Ce qui est en place dans la plateforme, et ce qui reste à valider avant le live.</p>
+<div class="grid g2 mt">
+ <div class="card"><h3>Données de carte</h3><p class="muted small">Aucun PAN ni CVV stocké. Seuls les 4 derniers chiffres sont conservés ; la saisie se fait sur la page hébergée du partenaire pour réduire le périmètre PCI DSS.</p></div>
+ <div class="card"><h3>Clés API</h3><p class="muted small">Hachées en SHA-256, affichées une seule fois, révocables, limitées en débit.</p></div>
+ <div class="card"><h3>Webhooks</h3><p class="muted small">Signature HMAC-SHA256, horodatage, identifiant d'événement, retries bornés et protection SSRF des URL.</p></div>
+ <div class="card"><h3>Ledger</h3><p class="muted small">Écritures immuables en double entrée ; corrections par contre-écriture.</p></div>
+ <div class="card"><h3>Comptes</h3><p class="muted small">Mots de passe validés (10 caractères minimum), connexion Google/GitHub avec e-mail vérifié, sessions courtes, cookies HttpOnly/Secure.</p></div>
+ <div class="card"><h3>Traçabilité</h3><p class="muted small">Journal d'audit : clés, webhooks, remboursements, exports, connexions sociales.</p></div>
+</div>
+<h2 class="mt">Contrôles et état</h2>
+<div class="scroll"><table><tr><th>Contrôle</th><th>État</th></tr>
+<tr><td>HTTPS, HSTS, cookies sécurisés</td><td><span class="pill ok">En place</span></td></tr>
+<tr><td>Protection CSRF, anti-clickjacking</td><td><span class="pill ok">En place</span></td></tr>
+<tr><td>Limitation de débit API, anti-spam contact</td><td><span class="pill ok">En place</span></td></tr>
+<tr><td>Idempotence et anti-rejeu</td><td><span class="pill ok">En place</span></td></tr>
+<tr><td>Authentification à deux facteurs / passkeys</td><td><span class="pill warn">Prévu</span></td></tr>
+<tr><td>Test d'intrusion indépendant</td><td><span class="pill warn">Avant le live</span></td></tr>
+<tr><td>Audit PCI DSS (périmètre SAQ A)</td><td><span class="pill warn">Avant le live</span></td></tr>
+<tr><td>Sauvegardes et restauration testées</td><td><span class="pill warn">À valider en production</span></td></tr></table></div>
+<h2 class="mt">Objectifs opérationnels (cibles, non garanties)</h2>
+<div class="scroll"><table><tr><th>Indicateur</th><th>Cible pilote</th></tr><tr><td>Disponibilité mensuelle API et tableau de bord</td><td>99,9 % hors dépendances tierces</td></tr><tr><td>Objectif de point de reprise (RPO)</td><td>≤ 15 minutes</td></tr><tr><td>Objectif de temps de reprise (RTO)</td><td>≤ 4 heures</td></tr><tr><td>Réponse API P95</td><td>&lt; 500 ms hors appels au partenaire</td></tr><tr><td>Latence des webhooks</td><td>&lt; 60 s hors incident partenaire</td></tr></table></div>
+<p class="mt">Bonnes pratiques d'intégration : <a href="{% url 'docs_page' 'security-practices' %}">documentation sécurité</a>. Pour signaler une vulnérabilité : <a href="{% url 'contact' %}">contact</a>.</p>
+</div></section>{% endblock %}

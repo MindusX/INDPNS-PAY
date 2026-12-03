@@ -1,0 +1,17 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Le registre comptable en double entrée.</p>
+<h2 id="principes">Principes</h2>
+<ul><li>Chaque opération crée au moins deux écritures dont <strong>débits = crédits</strong>.</li><li>Les écritures sont <strong>immuables</strong> (ni modification ni suppression) ; une correction passe par une contre-écriture.</li><li>Un journal est unique par source (<code>payment</code>/<code>refund</code> + identifiant) : le poster deux fois est sans effet.</li><li>Le ledger n'est pas un compte bancaire et ne confère aucun droit de détenir des fonds.</li></ul>
+<h2 id="comptes">Comptes</h2>
+<div class="scroll"><table><tr><th>Code</th><th>Type</th><th>Rôle</th></tr>
+<tr><td>psp:receivable</td><td>Actif</td><td>Créances sur le prestataire de paiement.</td></tr>
+<tr><td>merchant:{id}:payable</td><td>Passif</td><td>Montant dû au marchand (net de frais).</td></tr>
+<tr><td>revenue:fees</td><td>Produit</td><td>Frais de service INDPNS.</td></tr></table></div>
+<h2 id="exemples">Exemples</h2>
+<p><strong>Paiement réussi de 10 000 (frais 30) :</strong></p>
+<div class="scroll"><table><tr><th>Compte</th><th class="num">Débit</th><th class="num">Crédit</th></tr><tr><td>psp:receivable</td><td class="num">10 000</td><td></td></tr><tr><td>merchant:42:payable</td><td></td><td class="num">9 970</td></tr><tr><td>revenue:fees</td><td></td><td class="num">30</td></tr></table></div>
+<p><strong>Remboursement de 4 000 :</strong></p>
+<div class="scroll"><table><tr><th>Compte</th><th class="num">Débit</th><th class="num">Crédit</th></tr><tr><td>merchant:42:payable</td><td class="num">4 000</td><td></td></tr><tr><td>psp:receivable</td><td></td><td class="num">4 000</td></tr></table></div>
+<h2 id="garanties">Garanties techniques</h2>
+<ul><li>Transactions ACID (<code>transaction.atomic</code>) avec verrouillage de ligne lors des changements d'état.</li><li>Écritures à un seul côté strictement positif ; manager interdisant <code>update</code>/<code>delete</code>.</li><li>Pour une garantie en base, ajoutez des déclencheurs PostgreSQL interdisant UPDATE/DELETE sur les tables du ledger.</li></ul>
+{% endverbatim %}{% endblock %}

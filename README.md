@@ -7,7 +7,7 @@ Implémentation du « Plan fondateur complet » (v1.0, 2 décembre 2026) : **cou
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 export DEBUG=1
-python manage.py makemigrations ledger merchants payments
+python manage.py makemigrations ledger merchants payments web
 python manage.py migrate
 python manage.py createsuperuser        # console interne /admin/
 python manage.py runserver
@@ -23,6 +23,20 @@ Tests : `python manage.py test`
 5. Sauvegardez le dossier `apps/*/migrations` généré au premier démarrage (versionnez-le avec le code).
 
 Sans Docker : `gunicorn config.wsgi` derrière nginx/Caddy, `python manage.py collectstatic`, et `python manage.py deliver_webhooks --loop` en service systemd.
+
+## Nouveautés de la version 2
+- **Responsive corrigé** : grilles `minmax(min(…,100%),1fr)`, tableaux dans des conteneurs défilants, blocs de code/URL/clés qui se replient, navigation qui passe à la ligne, tableau de bord à une colonne sur mobile, checkout adapté.
+- **Site public** : accueil complet (étapes, produits, cas d'usage, FAQ, appel à l'action), documentation avec sommaire et exemples cURL/Python/Node/PHP, contact (anti-spam), conditions et confidentialité (projets à faire valider), 404/500, `robots.txt`, `sitemap.txt`, `/healthz`.
+- **Tableau de bord** : graphique 14 jours, recherche/filtres/pagination des paiements, export CSV, annulation, remboursements, clients, détail d'événement, paramètres du compte, changement de mot de passe, journal d'audit.
+- **API** : `POST /v1/payment-intents/{id}/cancel`.
+- Si vous aviez déjà généré des migrations, relancez `makemigrations` (nouveaux champs `website`, `support_email`, modèle `ContactMessage`).
+
+## Nouveautés de la version 3
+- **Connexion et inscription via Google et GitHub** (OAuth 2.0 sans dépendance, état anti-CSRF, e-mail vérifié obligatoire, onboarding entreprise/pays pour les nouveaux comptes). Renseignez `GOOGLE_CLIENT_ID/SECRET` et/ou `GITHUB_CLIENT_ID/SECRET` dans `.env` ; les boutons n'apparaissent que si le fournisseur est configuré. URI de redirection : `https://play.indns.com/auth/google/callback/` et `/auth/github/callback/`.
+- **Documentation multi-pages (23 sections)** sur `/docs/` : concepts, API, idempotence, webhooks et signatures (Python, Node, PHP, Go), erreurs, tests, mise en production, rapprochement, ledger, adaptateurs, sécurité, auto-hébergement, connexion sociale, journal des modifications.
+- **Nouvelles pages publiques** : produits (9 fiches), à propos, conformité, feuille de route, FAQ, glossaire ; accueil, tarifs, sécurité et disponibilité enrichis ; pied de page complet ; `sitemap.txt` mis à jour.
+- **Tableau de bord** : checklist « Premiers pas ».
+- Aucun nouveau modèle : pas de nouvelle migration par rapport à la v2.
 
 ## Fonctionnalités
 - Site public : accueil, tarifs, disponibilité par pays, sécurité, statut, documentation développeur.

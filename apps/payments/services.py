@@ -164,6 +164,19 @@ def mark_failed(payment, code):
     return p
 
 
+def cancel_payment(payment):
+    with transaction.atomic():
+        p = Payment.objects.select_for_update().get(pk=payment.pk)
+        if p.status == Payment.CANCELED:
+            return p
+        if p.status not in (Payment.REQUIRES_PAYMENT_METHOD, Payment.REQUIRES_CONFIRMATION, Payment.FAILED):
+            raise PaymentError("Seul un paiement non réglé peut être annulé.", "payment_not_cancelable")
+        p.status = Payment.CANCELED
+        p.save(update_fields=["status", "updated_at"])
+        emit_event(p.merchant, "payment.canceled", p)
+    return p
+
+
 # ---------- Remboursements ----------
 def create_refund(payment, amount=None, reason=""):
     with transaction.atomic():

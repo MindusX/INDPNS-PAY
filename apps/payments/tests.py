@@ -103,3 +103,66 @@ class ApiTests(TestCase):
         self.assertEqual(r.status_code, 201)
         pid = r.json()["id"]
         self.assertEqual(self.client.get(f"/v1/payment-intents/{pid}", **self.h).json()["amount"], 2500)
+
+
+class DashboardSmokeTests(TestCase):
+    def setUp(self):
+        self.m = make_merchant()
+        self.client.login(username="m@example.com", password="pw-long-enough-1")
+        self.pay, _ = create_payment(self.m, amount=1500, currency="USD", customer_email="c@example.com")
+
+    def test_pages_render(self):
+        for name in ["/dashboard/", "/dashboard/payments/", "/dashboard/payments/new/", f"/dashboard/payments/{self.pay.id}/",
+                     "/dashboard/refunds/", "/dashboard/customers/", "/dashboard/events/", "/dashboard/ledger/",
+                     "/dashboard/developers/", "/dashboard/settings/", "/dashboard/audit/",
+                     "/", "/docs/", "/pricing/", "/availability/", "/security/", "/status/", "/contact/", "/terms/", "/privacy/"]:
+            self.assertEqual(self.client.get(name).status_code, 200, name)
+
+    def test_csv_export_and_cancel(self):
+        r = self.client.get("/dashboard/payments/?export=csv")
+        self.assertEqual(r["Content-Type"].split(";")[0], "text/csv")
+        from apps.payments.services import cancel_payment
+        self.assertEqual(cancel_payment(self.pay).status, "canceled")
+
+
+class PublicSiteTests(TestCase):
+    def test_all_public_pages(self):
+        from apps.web.views import DOCS_NAV, PRODUCTS
+        urls = ["/", "/products/", "/about/", "/compliance/", "/roadmap/", "/faq/", "/glossary/", "/pricing/",
+                "/availability/", "/security/", "/status/", "/contact/", "/terms/", "/privacy/", "/login/", "/signup/",
+                "/healthz", "/robots.txt", "/sitemap.txt", "/docs/"]
+        urls += [f"/docs/{s}/" for _, items in DOCS_NAV for s, _t in items]
+        urls += [f"/products/{k}/" for k in PRODUCTS]
+        for u in urls:
+            self.assertEqual(self.client.get(u).status_code, 200, u)
+
+    def test_unknown_doc_404(self):
+        self.assertEqual(self.client.get("/docs/inconnu/").status_code, 404)
+
+    def test_social_hidden_when_unconfigured(self):
+        self.assertNotContains(self.client.get("/login/"), "Continuer avec")
+
+    @override_settings(GOOGLE_CLIENT_ID="id", GOOGLE_CLIENT_SECRET="secret")
+    def test_social_visible_and_redirects(self):
+        self.assertContains(self.client.get("/login/"), "Continuer avec Google")
+        r = self.client.get("/auth/google/")
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("accounts.google.com", r["Location"])
+        self.assertIn("state=", r["Location"])
+
+    @override_settings(GOOGLE_CLIENT_ID="id", GOOGLE_CLIENT_SECRET="secret")
+    def test_callback_rejects_bad_state(self):
+        self.client.get("/auth/google/")
+        r = self.client.get("/auth/google/callback/?code=x&state=faux")
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(r["Location"], "/login/")
+
+    def test_onboarding_required_without_merchant(self):
+        u = get_user_model().objects.create_user("n@example.com", "n@example.com", "pw-long-enough-1")
+        self.client.force_login(u)
+        r = self.client.get("/dashboard/")
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(r["Location"], "/onboarding/")
+        r = self.client.post("/onboarding/", {"business_name": "Acme", "country": "HT"})
+        self.assertEqual(r.status_code, 302)
+        self.assertTrue(Merchant.objects.filter(user=u).exists())

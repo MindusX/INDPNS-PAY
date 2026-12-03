@@ -1,0 +1,19 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Rembourser tout ou partie d'un paiement réussi.</p>
+<h2 id="create">Créer — <code>POST /v1/refunds</code></h2>
+<div class="code">curl {% endverbatim %}{{ SITE_URL }}{% verbatim %}/v1/refunds \
+  -H "Authorization: Bearer sk_test_…" -H "Idempotency-Key: refund-1042-1" \
+  -H "Content-Type: application/json" \
+  -d '{"payment_intent": "pi_9f2c…", "amount": 500, "reason": "client mécontent"}'</div>
+<div class="scroll"><table><tr><th>Paramètre</th><th>Description</th></tr><tr><td>payment_intent</td><td>Obligatoire. ID du paiement.</td></tr>
+<tr><td>amount</td><td>Facultatif. Par défaut : solde remboursable. Entier en unités mineures.</td></tr><tr><td>reason</td><td>Facultatif. 120 caractères.</td></tr></table></div>
+<h2 id="objet">L'objet refund</h2>
+<div class="code">{"id": "re_4a1b…", "object": "refund", "payment_intent": "pi_9f2c…", "amount": 500,
+ "currency": "usd", "status": "succeeded", "reason": "client mécontent", "created": 1764700500}</div>
+<h2 id="regles">Règles</h2>
+<ul><li>Seul un paiement <code>succeeded</code> est remboursable.</li><li>Le cumul des remboursements ne peut pas dépasser le montant payé.</li><li>Les frais INDPNS ne sont pas restitués.</li><li>Écritures ledger : débit du compte dû au marchand, crédit de la créance sur le PSP.</li></ul>
+<h2 id="evenements">Événements</h2>
+<p><code>refund.created</code>, puis <code>refund.succeeded</code> ou <code>refund.failed</code>.</p>
+<h2 id="erreurs">Erreurs courantes</h2>
+<div class="scroll"><table><tr><th>code</th><th>Cause</th></tr><tr><td>payment_not_refundable</td><td>Paiement non réussi.</td></tr><tr><td>invalid_request</td><td>Montant invalide ou supérieur au remboursable.</td></tr></table></div>
+{% endverbatim %}{% endblock %}

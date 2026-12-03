@@ -1,0 +1,16 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Rejouer une requête sans créer de doublon.</p>
+<h2 id="principe">Principe</h2>
+<p>Les créations (<code>POST /v1/payment-intents</code>, <code>POST /v1/refunds</code>) exigent l'en-tête <code>Idempotency-Key</code>. Si vous renvoyez la même clé, vous recevez le même objet (<code>200</code>) au lieu d'en créer un nouveau (<code>201</code>). C'est indispensable en cas de délai d'attente ou de coupure réseau.</p>
+<div class="code">curl {% endverbatim %}{{ SITE_URL }}{% verbatim %}/v1/payment-intents -H "Authorization: Bearer sk_test_…" \
+  -H "Idempotency-Key: order-1042" -d '{"amount": 2500, "currency": "USD"}'</div>
+<h2 id="choisir">Choisir une clé</h2>
+<ul><li>Dérivez-la de votre objet métier (<code>order-1042</code>, <code>refund-1042-1</code>) ou utilisez un UUID v4 stocké avec la commande.</li><li>Une clé = une intention. Ne réutilisez jamais une clé pour un montant différent.</li><li>Longueur maximale : 120 caractères.</li></ul>
+<h2 id="retention">Rétention</h2>
+<div class="scroll"><table><tr><th>Ressource</th><th>Durée de mémorisation</th></tr><tr><td>Paiements</td><td>Permanente (par marchand)</td></tr><tr><td>Remboursements</td><td>24 heures</td></tr></table></div>
+<h2 id="erreur">Erreur</h2>
+<div class="code">HTTP 400
+{"error": {"type": "invalid_request", "code": "idempotency_key_required", "message": "L'en-tête Idempotency-Key est obligatoire."}}</div>
+<h2 id="webhooks">Idempotence côté webhooks</h2>
+<p>Vos endpoints doivent aussi être idempotents : le même événement peut être livré plusieurs fois. Dédupliquez sur l'<code>id</code> de l'événement (voir <a href="/docs/webhooks/">Webhooks</a>).</p>
+{% endverbatim %}{% endblock %}

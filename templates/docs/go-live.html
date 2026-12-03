@@ -1,0 +1,12 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Ce qui doit être vrai avant d'encaisser de l'argent réel.</p>
+<div class="alert">Le mode live reste verrouillé (<code>LIVE_MODE_ENABLED=0</code>) tant que les prérequis ci-dessous ne sont pas remplis. Il s'active par compte, après vérification.</div>
+<h2 id="entreprise">Côté entreprise</h2>
+<ul><li>Entité contractante, bénéficiaires effectifs et responsabilités identifiés.</li><li>Avis juridique écrit pour chaque pays et service activé.</li><li>Contrat avec un partenaire de paiement agréé ; capacités activées par écrit.</li><li>Flux de fonds cartographié ; protection des fonds définie par l'entité réglementée.</li><li>KYB/KYC, sanctions, AML, fraude, réclamations et litiges opérationnels.</li><li>Conditions d'utilisation, confidentialité, frais et limites publiés.</li><li>Support client et procédure d'incident.</li></ul>
+<h2 id="technique">Côté technique</h2>
+<ul><li>Adaptateur du partenaire développé, testé en sandbox du partenaire.</li><li>Webhooks du partenaire signés, vérifiés, dédupliqués.</li><li>Ledger équilibré, rapprochement quotidien testé (<code>reconcile</code>).</li><li>Sauvegardes et restauration testées.</li><li>Test d'intrusion indépendant et revue des dépendances.</li><li>Alertes, supervision, runbooks.</li><li>Secrets en gestionnaire de secrets ; <code>DEBUG=0</code>.</li></ul>
+<h2 id="marchand">Côté marchand</h2>
+<ul><li>Clés live stockées côté serveur uniquement.</li><li>Livraison déclenchée par webhook vérifié.</li><li>Endpoint de webhook idempotent et rapide.</li><li>Gestion des remboursements et des litiges.</li></ul>
+<h2 id="activation">Activation</h2>
+<p>Après vérification KYB (statut <code>verified</code>) et configuration d'un partenaire, un administrateur active le mode live. Contactez-nous via la page <a href="/contact/">Contact</a>.</p>
+{% endverbatim %}{% endblock %}

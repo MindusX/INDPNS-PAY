@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ p.title }}{% endblock %}
+{% block content %}
+<section class="hero" style="padding-bottom:90px"><div class="wrap"><p><a href="{% url 'products' %}" style="color:#CFE0F5">← Produits</a></p>
+<span class="pill {% if 'Disponible' in p.status %}ok{% else %}warn{% endif %}">{{ p.status }}</span>
+<h1 style="margin-top:12px">{{ p.title }}</h1><p>{{ p.tagline }}</p>
+<p><a class="btn" href="{% url 'signup' %}">Créer un compte sandbox</a> <a class="btn ghost" href="{% url 'docs_page' p.doc %}">Documentation</a></p></div></section>
+<section class="block"><div class="wrap"><p style="max-width:70ch;font-size:1.1rem">{{ p.intro }}</p>
+<h2 class="mt">Fonctionnalités</h2>
+<div class="grid g3">{% for t, d in p.features %}<div class="card"><h3>{{ t }}</h3><p class="muted small">{{ d }}</p></div>{% endfor %}</div>
+<h2 class="mt">À savoir</h2><ul>{% for x in p.points %}<li>{{ x }}</li>{% endfor %}</ul>
+<h2 class="mt">Autres produits</h2><p>{% for slug, q in products %}<a class="btn ghost sm" href="{% url 'product' slug %}" style="margin:0 6px 8px 0">{{ q.title }}</a>{% endfor %}</p>
+</div></section>{% endblock %}

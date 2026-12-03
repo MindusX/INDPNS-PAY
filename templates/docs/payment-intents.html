@@ -1,0 +1,35 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Créer, consulter, lister et annuler des paiements.</p>
+<h2 id="objet">L'objet payment_intent</h2>
+<div class="scroll"><table><tr><th>Champ</th><th>Type</th><th>Description</th></tr>
+<tr><td>id</td><td>texte</td><td>Identifiant stable (<code>pi_…</code>).</td></tr>
+<tr><td>object</td><td>texte</td><td>Toujours <code>payment_intent</code>.</td></tr>
+<tr><td>amount</td><td>entier</td><td>Montant en unités mineures.</td></tr>
+<tr><td>currency</td><td>texte</td><td>Devise en minuscules.</td></tr>
+<tr><td>status</td><td>texte</td><td>Voir <a href="/docs/concepts/#etats">états</a>.</td></tr>
+<tr><td>reference</td><td>texte</td><td>Votre référence (120 car. max).</td></tr>
+<tr><td>description</td><td>texte</td><td>Affichée au client (255 car. max).</td></tr>
+<tr><td>customer_email</td><td>texte</td><td>E-mail du client.</td></tr>
+<tr><td>fee</td><td>entier</td><td>Frais INDPNS (renseignés à la réussite).</td></tr>
+<tr><td>amount_refunded</td><td>entier</td><td>Total remboursé.</td></tr>
+<tr><td>livemode</td><td>booléen</td><td><code>false</code> en sandbox.</td></tr>
+<tr><td>metadata</td><td>objet</td><td>Vos données libres.</td></tr>
+<tr><td>failure_code</td><td>texte|null</td><td>Dernier motif d'échec.</td></tr>
+<tr><td>checkout_url</td><td>texte|null</td><td>URL de paiement, présente tant que le paiement est payable.</td></tr>
+<tr><td>created</td><td>entier</td><td>Horodatage Unix (secondes).</td></tr></table></div>
+<h2 id="create">Créer — <code>POST /v1/payment-intents</code></h2>
+<div class="scroll"><table><tr><th>Paramètre</th><th>Obligatoire</th><th>Description</th></tr>
+<tr><td>amount</td><td>oui</td><td>Entier ≥ 1 et ≤ 99 999 999.</td></tr><tr><td>currency</td><td>oui</td><td>Code ISO parmi les devises supportées.</td></tr>
+<tr><td>reference</td><td>non</td><td>Référence de commande.</td></tr><tr><td>description</td><td>non</td><td>Texte client.</td></tr>
+<tr><td>customer_email</td><td>non</td><td>E-mail du client.</td></tr><tr><td>success_url, cancel_url</td><td>non</td><td>URL de retour.</td></tr>
+<tr><td>metadata</td><td>non</td><td>Objet JSON.</td></tr></table></div>
+<p>En-têtes : <code>Authorization</code>, <code>Idempotency-Key</code> (obligatoire), <code>Content-Type: application/json</code>. Retourne <code>201</code> (créé) ou <code>200</code> (rejeu idempotent).</p>
+<h2 id="get">Consulter — <code>GET /v1/payment-intents/{id}</code></h2>
+<div class="code">curl {% endverbatim %}{{ SITE_URL }}{% verbatim %}/v1/payment-intents/pi_9f2c… -H "Authorization: Bearer sk_test_…"</div>
+<h2 id="list">Lister — <code>GET /v1/payment-intents/list</code></h2>
+<p>Retourne les 50 derniers paiements du mode de la clé : <code>{"object": "list", "data": [...]}</code>.</p>
+<h2 id="cancel">Annuler — <code>POST /v1/payment-intents/{id}/cancel</code></h2>
+<p>Possible tant que le paiement n'est pas réglé (<code>requires_payment_method</code>, <code>requires_confirmation</code>, <code>failed</code>). Émet <code>payment.canceled</code>. Annuler un paiement déjà annulé retourne l'objet sans erreur. Un paiement réussi ne s'annule pas : remboursez-le.</p>
+<h2 id="limites">Limites et validations</h2>
+<ul><li><code>amount</code> doit être un entier (les décimaux et booléens sont refusés).</li><li>Devise hors liste → <code>400</code>.</li><li>Mode live sans activation → <code>400</code>, code <code>live_mode_disabled</code>.</li><li>Compte suspendu → code <code>account_suspended</code>.</li></ul>
+{% endverbatim %}{% endblock %}

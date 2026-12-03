@@ -1,0 +1,15 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Tester sans risque dans la sandbox.</p>
+<h2 id="cartes">Cartes de test</h2>
+<div class="scroll"><table><tr><th>Numéro</th><th>Résultat</th><th>failure_code</th></tr>
+<tr><td>4242 4242 4242 4242</td><td>Succès</td><td>—</td></tr><tr><td>4000 0000 0000 0002</td><td>Refus</td><td>card_declined</td></tr>
+<tr><td>4000 0000 0000 9995</td><td>Fonds insuffisants</td><td>insufficient_funds</td></tr><tr><td>4000 0000 0000 0069</td><td>Carte expirée</td><td>expired_card</td></tr></table></div>
+<p>Expiration future et CVC : valeurs quelconques. Tout autre numéro → <code>invalid_test_card</code>. Aucun argent réel n'est déplacé.</p>
+<h2 id="scenarios">Scénarios à couvrir</h2>
+<ul><li>Paiement réussi puis réception de <code>payment.succeeded</code>.</li><li>Refus puis nouvelle tentative sur le même lien.</li><li>Remboursement partiel puis total ; dépassement refusé.</li><li>Rejeu de la même <code>Idempotency-Key</code>.</li><li>Webhook indisponible : constatez les retries puis rejouez depuis le tableau de bord.</li><li>Signature invalide : votre endpoint doit répondre 400.</li><li>Même événement livré deux fois : aucun effet de bord dupliqué.</li></ul>
+<h2 id="tunnel">Recevoir des webhooks en local</h2>
+<p>L'URL de webhook doit être publique en HTTPS : utilisez un tunnel (ngrok, Cloudflare Tunnel…) qui expose votre machine, puis enregistrez l'URL fournie.</p>
+<h2 id="tests-auto">Tests automatisés</h2>
+<div class="code"># Auto-hébergement : suite de tests du projet
+python manage.py test</div>
+{% endverbatim %}{% endblock %}

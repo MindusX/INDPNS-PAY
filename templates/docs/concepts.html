@@ -1,0 +1,26 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Les objets et états à connaître.</p>
+<h2 id="objets">Objets</h2>
+<div class="scroll"><table><tr><th>Objet</th><th>Rôle</th><th>Préfixe d'ID</th></tr>
+<tr><td>Merchant</td><td>Votre entreprise, son statut (<code>pending</code>, <code>verified</code>, <code>suspended</code>) et ses capacités.</td><td>—</td></tr>
+<tr><td>Payment (payment_intent)</td><td>Intention d'encaissement : montant, devise, référence, statut.</td><td><code>pi_</code></td></tr>
+<tr><td>PaymentAttempt</td><td>Tentative de règlement auprès du prestataire (carte •••• 4242, échec éventuel).</td><td>—</td></tr>
+<tr><td>Refund</td><td>Remboursement total ou partiel d'un paiement réussi.</td><td><code>re_</code></td></tr>
+<tr><td>WebhookEvent</td><td>Événement sortant signé, avec journal de livraison.</td><td><code>evt_</code></td></tr>
+<tr><td>Ledger (Journal/Entry)</td><td>Écritures comptables immuables en double entrée.</td><td><code>bt_</code> (vue API)</td></tr></table></div>
+<h2 id="etats">États d'un paiement</h2>
+<div class="scroll"><table><tr><th>État</th><th>Signification</th><th>Transitions possibles</th></tr>
+<tr><td><code>requires_payment_method</code></td><td>Créé, en attente d'une carte.</td><td>processing, canceled</td></tr>
+<tr><td><code>requires_confirmation</code></td><td>Réservé aux flux qui exigent une confirmation (selon le prestataire).</td><td>processing, canceled</td></tr>
+<tr><td><code>processing</code></td><td>Tentative en cours chez le prestataire.</td><td>succeeded, failed</td></tr>
+<tr><td><code>succeeded</code></td><td>Confirmé par un événement authentifié du prestataire.</td><td>(remboursable)</td></tr>
+<tr><td><code>failed</code></td><td>Refusé (voir <code>failure_code</code>). Le client peut réessayer.</td><td>processing, canceled</td></tr>
+<tr><td><code>canceled</code></td><td>Annulé avant règlement. Définitif.</td><td>—</td></tr></table></div>
+<div class="code">requires_payment_method ─▶ processing ─▶ succeeded
+          │  ▲                   └────▶ failed ─▶ (nouvelle tentative) processing
+          └──┴──▶ canceled</div>
+<h2 id="unites">Montants et devises</h2>
+<p>Tous les montants sont des <strong>entiers en unités mineures</strong> : 2500 = 25,00 USD. Les devises sont en majuscules à l'entrée (<code>USD</code>) et en minuscules dans les réponses (<code>usd</code>). Les devises acceptées dépendent de la configuration (<code>SUPPORTED_CURRENCIES</code>) et, en live, de ce que le partenaire traite réellement.</p>
+<h2 id="frais">Frais</h2>
+<p>Les frais INDPNS = <code>montant × PLATFORM_FEE_BPS / 10 000 + PLATFORM_FEE_FIXED</code>, calculés à la réussite du paiement. <code>net = amount − fee</code>. Les frais ne sont pas remboursés lors d'un remboursement. Les frais du partenaire s'ajoutent selon son contrat.</p>
+{% endverbatim %}{% endblock %}

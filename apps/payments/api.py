@@ -13,7 +13,7 @@ from apps.merchants.models import ApiKey, audit
 from apps.merchants.views import validate_webhook_url
 
 from .models import Payment
-from .services import (PaymentError, create_payment, create_refund, serialize_payment, serialize_refund)
+from .services import (PaymentError, cancel_payment, create_payment, create_refund, serialize_payment, serialize_refund)
 
 
 def _err(status, type_, message, code=None):
@@ -131,3 +131,11 @@ def webhook_endpoints(request):
     secret = m.rotate_webhook_secret()
     audit(request, "webhook.api", url, m)
     return JsonResponse({"object": "webhook_endpoint", "url": url, "secret": secret}, status=201)
+
+
+@api_view(["POST"])
+def payment_intent_cancel(request, pk):
+    p = Payment.objects.filter(pk=pk, merchant=request.merchant).first()
+    if not p:
+        return _err(404, "invalid_request", "Paiement introuvable.")
+    return JsonResponse(serialize_payment(cancel_payment(p)))

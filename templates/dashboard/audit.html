@@ -1,0 +1,5 @@
+{% extends "dashboard/base.html" %}{% block title %}Audit{% endblock %}
+{% block dash %}<h2>Journal d'audit</h2><p class="muted small">Actions sensibles de votre compte (200 dernières).</p>
+{% if entries %}<div class="scroll"><table><tr><th>Date</th><th>Action</th><th>Détail</th><th>IP</th></tr>
+{% for e in entries %}<tr><td>{{ e.created_at|date:"d/m/Y H:i:s" }}</td><td><code>{{ e.action }}</code></td><td>{{ e.detail|default:"—" }}</td><td>{{ e.ip|default:"—" }}</td></tr>{% endfor %}</table></div>
+{% else %}<div class="card empty">Aucune action enregistrée.</div>{% endif %}{% endblock %}

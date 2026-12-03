@@ -16,6 +16,7 @@ services:
       - ./apps/ledger/migrations:/app/apps/ledger/migrations
       - ./apps/merchants/migrations:/app/apps/merchants/migrations
       - ./apps/payments/migrations:/app/apps/payments/migrations
+      - ./apps/web/migrations:/app/apps/web/migrations
   worker:
     build: .
     restart: unless-stopped

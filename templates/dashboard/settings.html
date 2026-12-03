@@ -1,0 +1,8 @@
+{% extends "dashboard/base.html" %}{% block title %}Paramètres{% endblock %}
+{% block dash %}<h2>Paramètres</h2>
+<div class="grid g2">
+<form method="post" class="form card">{% csrf_token %}<h3>Profil de l'entreprise</h3>{{ form.as_p }}<p style="margin-top:14px"><button class="btn sm">Enregistrer</button></p></form>
+<div class="card"><h3>Compte</h3><dl class="kv"><dt>E-mail</dt><dd>{{ request.user.email }}</dd><dt>Pays</dt><dd>{{ merchant.country }}</dd>
+<dt>Statut</dt><dd>{{ merchant.get_status_display }}</dd><dt>Mode live</dt><dd>{% if merchant.live_enabled %}Activé{% else %}Non activé{% endif %}</dd></dl>
+<p class="mt"><a class="btn ghost sm" href="{% url 'password_change' %}">Changer le mot de passe</a></p>
+<p class="muted small">Pour modifier le pays ou l'adresse e-mail, ou activer le mode live, <a href="{% url 'contact' %}">contactez-nous</a> (vérification KYB).</p></div></div>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Les mouvements comptables internes liés à votre compte.</p>
+<h2 id="get"><code>GET /v1/balance-transactions</code></h2>
+<div class="code">{"object": "list", "data": [
+  {"id": "bt_12", "object": "balance_transaction", "type": "payment", "source": "pi_9f2c…",
+   "amount": 2493, "currency": "usd", "created": 1764700100},
+  {"id": "bt_15", "object": "balance_transaction", "type": "refund", "source": "re_4a1b…",
+   "amount": -500, "currency": "usd", "created": 1764700500}],
+ "note": "Mouvements comptables internes ; INDPNS ne détient pas les fonds."}</div>
+<p>Un paiement de 2 500 avec 0,30 % de frais produit <code>+2 493</code> (net marchand). Un remboursement produit un montant négatif.</p>
+<div class="alert">Il s'agit d'un registre comptable interne, pas d'un solde bancaire. Les fonds et les versements dépendent du partenaire de paiement.</div>
+<h2 id="limites">Limites</h2>
+<p>Les 100 mouvements les plus récents. Pour l'historique complet, exportez les paiements en CSV depuis le tableau de bord.</p>
+{% endverbatim %}{% endblock %}

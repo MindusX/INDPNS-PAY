@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Feuille de route{% endblock %}
+{% block content %}<section class="block"><div class="wrap" style="max-width:900px">
+<p class="kicker">Feuille de route</p><h1>Où nous en sommes</h1>
+<p class="muted">Les dates réelles dépendent de l'onboarding du partenaire, de l'analyse juridique et des audits : aucune date n'est promise avant confirmation écrite.</p>
+<div class="scroll"><table><tr><th>Étape</th><th>Contenu</th><th>Statut</th></tr>
+<tr><td>0 — Cadrage</td><td>Entité, avis juridique préliminaire, pays et périmètre, interviews marchands.</td><td><span class="pill warn">Côté entreprise</span></td></tr>
+<tr><td>1 — Fondation</td><td>Design system, comptes, rôles, tableau de bord, journal d'audit.</td><td><span class="pill ok">Livré</span></td></tr>
+<tr><td>2 — Ledger et cœur de paiement</td><td>Double entrée, paiements/tentatives, idempotence, outbox.</td><td><span class="pill ok">Livré</span></td></tr>
+<tr><td>3 — Sandbox PSP</td><td>Adaptateur, checkout, webhooks, remboursements, rapprochement.</td><td><span class="pill ok">Livré (sandbox)</span></td></tr>
+<tr><td>4 — Pilote fermé</td><td>Quelques marchands, plafonds, support renforcé.</td><td><span class="pill warn">À venir</span></td></tr>
+<tr><td>5 — Commercialisation limitée</td><td>Tarifs, contrats, support, statut public.</td><td><span class="pill warn">À venir</span></td></tr>
+<tr><td>6 — Expansion</td><td>Deuxième PSP, pays additionnels, facturation, versements marketplace.</td><td><span class="pill warn">À venir</span></td></tr></table></div>
+<h2 class="mt">Prochaines fonctionnalités</h2>
+<div class="grid g3"><div class="card"><h3>Sécurité du compte</h3><p class="muted small">Authentification à deux facteurs, passkeys, rôles d'équipe.</p></div>
+<div class="card"><h3>Facturation</h3><p class="muted small">Abonnements, factures, essais, relances.</p></div>
+<div class="card"><h3>Marketplaces</h3><p class="muted small">Commissions, split payments, versements vendeurs.</p></div>
+<div class="card"><h3>Langues</h3><p class="muted small">Interface et documentation en anglais et en espagnol.</p></div>
+<div class="card"><h3>Conformité avancée</h3><p class="muted small">Screening, règles de fraude, revue humaine.</p></div>
+<div class="card"><h3>Deuxième partenaire</h3><p class="muted small">Redondance après rapprochement fiable avec un premier PSP.</p></div></div>
+<p class="mt">Consultez le <a href="{% url 'docs_page' 'changelog' %}">journal des modifications</a>.</p>
+</div></section>{% endblock %}

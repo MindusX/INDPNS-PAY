@@ -3,12 +3,23 @@
 <h2>Bonjour, {{ merchant.business_name }}</h2>
 <p><span class="pill {{ merchant.status|badge }}">{{ merchant.get_status_display }}</span> <span class="pill">Mode test</span></p>
 {% for a in alerts %}<div class="alert">{{ a }}</div>{% endfor %}
-<div class="grid g3">
+{% if steps_done < 5 %}<div class="card" style="margin-bottom:20px"><h3>Premiers pas — {{ steps_done }}/5</h3>
+<div style="background:var(--border);border-radius:99px;height:8px;overflow:hidden;margin-bottom:12px"><div style="width:{{ steps_pct }}%;height:100%;background:var(--blue)"></div></div>
+<ul style="list-style:none;padding:0;margin:0">{% for label, ok, link in steps %}<li style="padding:3px 0">{% if ok %}<span class="pill ok">Fait</span>{% else %}<span class="pill warn">À faire</span>{% endif %} {% if link and not ok %}<a href="{% url link %}">{{ label }}</a>{% else %}{{ label }}{% endif %}</li>{% endfor %}</ul>
+<p class="small muted" style="margin:10px 0 0"><a href="{% url 'docs_page' 'quickstart' %}">Ouvrir le guide de démarrage rapide →</a></p></div>{% endif %}
+<div class="grid g4">
  <div class="card"><div class="muted small">Volume (30 jours)</div>
   {% for v in volume %}<div class="stat">{{ v.total|money:v.currency }}</div><div class="muted small">{{ v.n }} paiement{{ v.n|pluralize }}</div>{% empty %}<div class="stat">0</div>{% endfor %}</div>
  <div class="card"><div class="muted small">Taux de succès</div><div class="stat">{% if success_rate is not None %}{{ success_rate }} %{% else %}—{% endif %}</div><div class="muted small">{{ ok }} réussis · {{ ko }} échoués</div></div>
- <div class="card"><div class="muted small">Action rapide</div><p><a class="btn sm" href="{% url 'payment_new' %}">Créer un lien de paiement</a></p></div>
+ <div class="card"><div class="muted small">Frais INDPNS (30 j)</div><div class="stat">{{ fees }}</div><div class="muted small">unités mineures</div></div>
+ <div class="card"><div class="muted small">Action rapide</div><p style="margin-top:8px"><a class="btn sm" href="{% url 'payment_new' %}">Créer un lien de paiement</a></p></div>
 </div>
-<h3 style="margin-top:28px">Paiements récents</h3>
+<div class="card mt"><div class="toolbar"><h3 style="margin:0" class="grow">Volume quotidien — 14 jours ({{ cur }})</h3>
+<form method="get"><select name="cur" onchange="this.form.submit()" aria-label="Devise">{% for c in currencies %}<option {% if c == cur %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></form></div>
+<svg class="chart" viewBox="0 0 420 130" role="img" aria-label="Volume quotidien des paiements réussis">
+{% for b in bars %}<rect class="bar" x="{{ b.x }}" y="{{ b.y }}" width="22" height="{{ b.h }}" rx="3"><title>{{ b.label }} : {{ b.v|money:cur }}</title></rect>
+{% if b.show %}<text x="{{ b.tx }}" y="125" text-anchor="middle">{{ b.label }}</text>{% endif %}{% endfor %}
+<line x1="0" y1="111" x2="420" y2="111" stroke="#D9E2EF"/></svg></div>
+<h3 class="mt">Paiements récents</h3>
 {% include "dashboard/_payments_table.html" with payments=recent %}
 {% endblock %}

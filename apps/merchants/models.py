@@ -13,6 +13,8 @@ class Merchant(models.Model):
     business_name = models.CharField(max_length=200)
     country = models.CharField(max_length=2)
     status = models.CharField(max_length=12, choices=STATUS, default=PENDING)
+    website = models.URLField(blank=True)
+    support_email = models.EmailField(blank=True)
     webhook_url = models.URLField(blank=True)
     webhook_secret = models.CharField(max_length=80, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

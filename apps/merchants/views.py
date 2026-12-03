@@ -11,7 +11,7 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .forms import SignupForm
+from .forms import OnboardingForm, ProfileForm, SignupForm
 from .models import ApiKey, Merchant, audit
 
 
@@ -104,3 +104,41 @@ def webhook_save(request):
     audit(request, "webhook.update", url)
     messages.success(request, "Endpoint de webhook enregistré.")
     return redirect("developers")
+
+
+@login_required
+def account_settings(request):
+    merchant = request.user.merchant
+    form = ProfileForm(request.POST or None, instance=merchant)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        audit(request, "merchant.profile.update", merchant.business_name)
+        messages.success(request, "Profil mis à jour.")
+        return redirect("settings")
+    return render(request, "dashboard/settings.html", {"page": "settings", "merchant": merchant, "form": form})
+
+
+@login_required
+def audit_log(request):
+    from .models import AuditLog
+    entries = AuditLog.objects.filter(merchant=request.user.merchant)[:200]
+    return render(request, "dashboard/audit.html", {"page": "audit", "entries": entries})
+
+
+@login_required
+def onboarding(request):
+    """Étape obligatoire après une connexion sociale : pays (géoblocage) et nom de l'entreprise."""
+    if hasattr(request.user, "merchant"):
+        return redirect("dashboard")
+    initial = {"business_name": request.session.get("oauth_name", "")}
+    form = OnboardingForm(request.POST or None, initial=initial)
+    if request.method == "POST" and form.is_valid():
+        d = form.cleaned_data
+        with transaction.atomic():
+            merchant = Merchant.objects.create(user=request.user, business_name=d["business_name"], country=d["country"])
+            merchant.rotate_webhook_secret()
+            _, raw = ApiKey.issue(merchant, "test")
+        request.session["new_key"] = raw
+        audit(request, "merchant.signup.social", d["business_name"], merchant)
+        return redirect("developers")
+    return render(request, "registration/onboarding.html", {"form": form})

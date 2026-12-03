@@ -1,14 +1,14 @@
 {% extends "dashboard/base.html" %}{% block title %}Développeurs{% endblock %}
-{% block dash %}<h2>Développeurs</h2>
-{% if new_key %}<div class="alert"><strong>Copiez votre clé maintenant, elle ne sera plus affichée :</strong><div class="code" style="margin-top:8px;white-space:pre-wrap;word-break:break-all">{{ new_key }}</div></div>{% endif %}
-{% if new_secret %}<div class="alert"><strong>Secret de signature des webhooks (affiché une seule fois) :</strong><div class="code" style="margin-top:8px;word-break:break-all;white-space:pre-wrap">{{ new_secret }}</div></div>{% endif %}
+{% block dash %}<h2>Clés et webhooks</h2>
+{% if new_key %}<div class="alert"><strong>Copiez votre clé maintenant, elle ne sera plus affichée :</strong><div class="code wrapl" style="margin-top:8px">{{ new_key }}</div></div>{% endif %}
+{% if new_secret %}<div class="alert"><strong>Secret de signature des webhooks (affiché une seule fois) :</strong><div class="code wrapl" style="margin-top:8px">{{ new_secret }}</div></div>{% endif %}
 <h3>Clés API (test)</h3>
-<table><tr><th>Clé</th><th>Créée</th><th></th></tr>{% for k in keys %}<tr><td><code>{{ k.prefix }}…{{ k.last4 }}</code></td><td>{{ k.created_at|date:"d/m/Y" }}</td>
-<td><form method="post" action="{% url 'key_revoke' k.pk %}">{% csrf_token %}<button class="btn ghost sm">Révoquer</button></form></td></tr>{% endfor %}</table>
+<div class="scroll"><table><tr><th>Clé</th><th>Créée</th><th></th></tr>{% for k in keys %}<tr><td><code>{{ k.prefix }}…{{ k.last4 }}</code></td><td>{{ k.created_at|date:"d/m/Y" }}</td>
+<td><form method="post" action="{% url 'key_revoke' k.pk %}">{% csrf_token %}<button class="btn ghost sm" onclick="return confirm('Révoquer cette clé ?')">Révoquer</button></form></td></tr>{% endfor %}</table></div>
 <form method="post" action="{% url 'key_create' %}" style="margin-top:12px">{% csrf_token %}<button class="btn sm">Générer une clé</button></form>
-<h3 style="margin-top:28px">Endpoint de webhook</h3>
+<h3 class="mt">Endpoint de webhook</h3>
 <form method="post" action="{% url 'webhook_save' %}" class="form card" style="max-width:560px">{% csrf_token %}
 <label for="url">URL (HTTPS)</label><input id="url" name="url" type="url" value="{{ merchant.webhook_url }}" placeholder="https://exemple.com/webhooks/indpns">
-<label><input type="checkbox" name="rotate" style="width:auto"> Générer un nouveau secret de signature</label>
-<p><button class="btn sm">Enregistrer</button></p></form>
-<p class="muted small">Voir la <a href="{% url 'docs' %}">documentation</a> pour vérifier la signature.</p>{% endblock %}
+<label><input type="checkbox" name="rotate"> Générer un nouveau secret de signature</label>
+<p style="margin-top:12px"><button class="btn sm">Enregistrer</button></p></form>
+<p class="muted small">Voir la <a href="{% url 'docs_page' 'webhook-signatures' %}">documentation</a> pour vérifier la signature.</p>{% endblock %}

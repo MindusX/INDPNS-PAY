@@ -1,0 +1,6 @@
+{% extends "dashboard/base.html" %}{% load pay_extras %}{% block title %}Remboursements{% endblock %}
+{% block dash %}<h2>Remboursements</h2>
+{% if refunds %}<div class="scroll"><table><tr><th>ID</th><th>Paiement</th><th class="num">Montant</th><th>Statut</th><th>Motif</th><th>Date</th></tr>
+{% for r in refunds %}<tr><td>{{ r.id|truncatechars:14 }}</td><td><a href="{% url 'payment_detail' r.payment_id %}">{{ r.payment_id|truncatechars:14 }}</a></td><td class="num">{{ r.amount|money:r.payment.currency }}</td>
+<td><span class="pill {{ r.status|badge }}">{{ r.status }}</span></td><td>{{ r.reason|default:"—" }}</td><td>{{ r.created_at|date:"d/m/Y H:i" }}</td></tr>{% endfor %}</table></div>
+{% include "dashboard/_pager.html" with items=refunds %}{% else %}<div class="card empty">Aucun remboursement.</div>{% endif %}{% endblock %}

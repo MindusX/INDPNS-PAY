@@ -2,11 +2,19 @@
 {% block content %}
 <div class="dash">
 <nav class="side" aria-label="Navigation du tableau de bord">
+  <h4>Activité</h4>
   <a href="{% url 'dashboard' %}" class="{% if page == 'overview' %}on{% endif %}">Aperçu</a>
   <a href="{% url 'payments' %}" class="{% if page == 'payments' %}on{% endif %}">Paiements</a>
-  <a href="{% url 'events' %}" class="{% if page == 'events' %}on{% endif %}">Webhooks</a>
+  <a href="{% url 'refunds' %}" class="{% if page == 'refunds' %}on{% endif %}">Remboursements</a>
+  <a href="{% url 'customers' %}" class="{% if page == 'customers' %}on{% endif %}">Clients</a>
   <a href="{% url 'ledger' %}" class="{% if page == 'ledger' %}on{% endif %}">Ledger</a>
-  <a href="{% url 'developers' %}" class="{% if page == 'developers' %}on{% endif %}">Développeurs</a>
+  <h4>Développeurs</h4>
+  <a href="{% url 'developers' %}" class="{% if page == 'developers' %}on{% endif %}">Clés et webhooks</a>
+  <a href="{% url 'events' %}" class="{% if page == 'events' %}on{% endif %}">Journal des événements</a>
+  <a href="{% url 'docs' %}">Documentation</a>
+  <h4>Compte</h4>
+  <a href="{% url 'settings' %}" class="{% if page == 'settings' %}on{% endif %}">Paramètres</a>
+  <a href="{% url 'audit' %}" class="{% if page == 'audit' %}on{% endif %}">Journal d'audit</a>
   <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn ghost sm" style="margin:12px">Déconnexion</button></form>
 </nav>
 <main class="main">

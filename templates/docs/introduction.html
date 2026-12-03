@@ -1,0 +1,23 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">INDPNS Pay est une couche logicielle de paiement : une API REST/JSON, un checkout hébergé, des webhooks signés, un ledger en double entrée et un tableau de bord. Les fonds sont traités par un <strong>partenaire de paiement agréé</strong> via un adaptateur ; INDPNS ne détient aucun fonds client.</p>
+<h2 id="vue">Vue d'ensemble</h2>
+<div class="grid g2">
+<div class="card"><h3>Votre serveur</h3><p class="muted small">Crée un paiement avec votre clé secrète, redirige le client vers <code>checkout_url</code>, reçoit les webhooks et livre la commande.</p></div>
+<div class="card"><h3>INDPNS Pay</h3><p class="muted small">Valide, enregistre, orchestre vers le partenaire, vérifie ses événements signés, écrit le ledger, notifie votre serveur.</p></div>
+<div class="card"><h3>Partenaire de paiement</h3><p class="muted small">Page de paiement, traitement carte/moyens locaux, règlement. Branché par un adaptateur (sandbox fourni).</p></div>
+<div class="card"><h3>Votre tableau de bord</h3><p class="muted small">Paiements, remboursements, clients, webhooks, ledger, audit, clés API.</p></div></div>
+<h2 id="flux">Flux d'un paiement</h2>
+<div class="code">1. POST /v1/payment-intents            → paiement créé (requires_payment_method) + checkout_url
+2. Le client ouvre checkout_url         → saisit sa carte chez le partenaire (jamais chez vous)
+3. Le partenaire notifie INDPNS Pay     → événement signé, dédupliqué, vérifié
+4. INDPNS Pay met à jour l'état + ledger → payment.succeeded / payment.failed
+5. INDPNS Pay appelle VOTRE webhook     → vous livrez la commande
+6. Rapprochement avec le relevé partenaire</div>
+<div class="alert">Ne livrez jamais une commande sur la seule page de retour du navigateur : elle peut être falsifiée ou ne jamais être atteinte. Fiez-vous au webhook <code>payment.succeeded</code> ou à un <code>GET</code> du paiement.</div>
+<h2 id="env">Environnements</h2>
+<div class="scroll"><table><tr><th>Environnement</th><th>Clés</th><th>Argent réel</th><th>Disponibilité</th></tr>
+<tr><td>Test (sandbox)</td><td><code>sk_test_…</code></td><td>Non</td><td>Immédiate après inscription</td></tr>
+<tr><td>Live</td><td><code>sk_live_…</code></td><td>Oui</td><td>Après vérification KYB, contrat partenaire et avis juridique</td></tr></table></div>
+<h2 id="principes">Principes de conception</h2>
+<ul><li>Montants en <strong>entiers en unités mineures</strong> (jamais de nombres flottants).</li><li>Création idempotente (<code>Idempotency-Key</code> obligatoire).</li><li>Aucune donnée de carte complète stockée (ni PAN, ni CVV).</li><li>Architecture agnostique du prestataire : un adaptateur par partenaire.</li><li>Écritures comptables immuables, corrigées par contre-écriture.</li></ul>
+{% endverbatim %}{% endblock %}

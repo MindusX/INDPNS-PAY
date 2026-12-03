@@ -1,0 +1,36 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Format d'erreur unique, codes explicites.</p>
+<h2 id="format">Format</h2>
+<div class="code">{"error": {"type": "invalid_request", "code": "payment_not_refundable", "message": "Seul un paiement réussi peut être remboursé."}}</div>
+<h2 id="http">Codes HTTP</h2>
+<div class="scroll"><table><tr><th>HTTP</th><th>type</th><th>Signification</th><th>Que faire</th></tr>
+<tr><td>200</td><td>—</td><td>Succès ou rejeu idempotent.</td><td>—</td></tr><tr><td>201</td><td>—</td><td>Objet créé.</td><td>—</td></tr>
+<tr><td>400</td><td>invalid_request</td><td>Paramètre invalide, JSON invalide, Idempotency-Key absente.</td><td>Corrigez la requête.</td></tr>
+<tr><td>401</td><td>authentication_error</td><td>Clé absente, invalide, révoquée ; compte suspendu.</td><td>Vérifiez la clé.</td></tr>
+<tr><td>404</td><td>invalid_request</td><td>Objet introuvable (ou appartenant à un autre marchand).</td><td>Vérifiez l'ID.</td></tr>
+<tr><td>405</td><td>invalid_request</td><td>Méthode non autorisée.</td><td>—</td></tr>
+<tr><td>429</td><td>rate_limit</td><td>Trop de requêtes.</td><td>Reculez (backoff).</td></tr>
+<tr><td>5xx</td><td>—</td><td>Erreur serveur.</td><td>Réessayez avec la même Idempotency-Key.</td></tr></table></div>
+<h2 id="codes">Codes applicatifs</h2>
+<div class="scroll"><table><tr><th>code</th><th>Cause</th></tr>
+<tr><td>idempotency_key_required</td><td>En-tête manquant sur une création.</td></tr>
+<tr><td>live_mode_disabled</td><td>Mode live non activé pour ce compte.</td></tr>
+<tr><td>account_suspended</td><td>Compte suspendu.</td></tr>
+<tr><td>provider_error</td><td>Le prestataire a refusé la création de session.</td></tr>
+<tr><td>payment_not_payable</td><td>Le paiement ne peut plus être payé.</td></tr>
+<tr><td>payment_not_cancelable</td><td>Annulation impossible dans cet état.</td></tr>
+<tr><td>payment_not_refundable</td><td>Remboursement impossible dans cet état.</td></tr></table></div>
+<h2 id="echec-paiement">Motifs d'échec d'un paiement</h2>
+<div class="scroll"><table><tr><th>failure_code</th><th>Signification</th></tr><tr><td>card_declined</td><td>Carte refusée.</td></tr><tr><td>insufficient_funds</td><td>Fonds insuffisants.</td></tr><tr><td>expired_card</td><td>Carte expirée.</td></tr><tr><td>invalid_test_card</td><td>Numéro inconnu du sandbox.</td></tr></table></div>
+<h2 id="retry">Stratégie de reprise</h2>
+<ul><li><strong>4xx</strong> : ne réessayez pas sans corriger (sauf 429).</li><li><strong>429/5xx/timeout</strong> : backoff exponentiel avec jitter, <strong>même</strong> <code>Idempotency-Key</code>.</li></ul>
+<div class="code">import random, time, requests
+def post_with_retry(url, **kw):
+    for i in range(5):
+        try:
+            r = requests.post(url, timeout=10, **kw)
+            if r.status_code < 500 and r.status_code != 429: return r
+        except requests.RequestException: pass
+        time.sleep(min(2 ** i, 30) + random.random())
+    raise RuntimeError("échec après 5 tentatives")</div>
+{% endverbatim %}{% endblock %}

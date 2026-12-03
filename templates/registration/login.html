@@ -1,4 +1,8 @@
 {% extends "base.html" %}{% block title %}Connexion{% endblock %}
 {% block content %}<div class="wrap"><div class="auth card"><h2>Connexion</h2>
-<form method="post" class="form">{% csrf_token %}{{ form.as_p }}<p><button class="btn" type="submit">Se connecter</button></p></form>
-<p class="muted small">Pas de compte ? <a href="{% url 'signup' %}">Créer un compte</a></p></div></div>{% endblock %}
+<p class="muted small">Accédez à votre tableau de bord INDPNS Pay.</p>
+{% include "registration/_social.html" %}
+<form method="post" class="form">{% csrf_token %}{{ form.non_field_errors }}
+{% for f in form.visible_fields %}<label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}{% endfor %}
+<p style="margin-top:14px"><button class="btn block" type="submit">Se connecter</button></p></form>
+<p class="muted small mt">Pas de compte ? <a href="{% url 'signup' %}">Créer un compte</a></p></div></div>{% endblock %}

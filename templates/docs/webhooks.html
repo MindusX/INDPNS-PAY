@@ -1,0 +1,35 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Soyez notifié en temps réel des changements d'état.</p>
+<h2 id="config">Configurer un endpoint</h2>
+<p>Dans <em>Clés et webhooks</em> ou via l'API :</p>
+<div class="code">curl {% endverbatim %}{{ SITE_URL }}{% verbatim %}/v1/webhook-endpoints -H "Authorization: Bearer sk_test_…" \
+  -d '{"url": "https://exemple.com/webhooks/indpns"}'
+→ 201 {"object": "webhook_endpoint", "url": "https://exemple.com/…", "secret": "whsec_…"}</div>
+<ul><li>L'URL doit être en <strong>HTTPS</strong> et publique (les adresses privées, locales et réservées sont refusées).</li><li>Le secret <code>whsec_…</code> n'est affiché qu'une fois ; appeler l'endpoint à nouveau en génère un nouveau.</li></ul>
+<h2 id="evenements">Événements</h2>
+<div class="scroll"><table><tr><th>Type</th><th>Déclenchement</th><th>data.object</th></tr>
+<tr><td>payment.created</td><td>Paiement créé.</td><td>payment_intent</td></tr>
+<tr><td>payment.processing</td><td>Tentative démarrée.</td><td>payment_intent</td></tr>
+<tr><td>payment.succeeded</td><td>Confirmé par le prestataire. <strong>Livrez ici.</strong></td><td>payment_intent</td></tr>
+<tr><td>payment.failed</td><td>Refus.</td><td>payment_intent</td></tr>
+<tr><td>payment.canceled</td><td>Annulation.</td><td>payment_intent</td></tr>
+<tr><td>refund.created</td><td>Remboursement demandé.</td><td>refund</td></tr>
+<tr><td>refund.succeeded</td><td>Remboursement effectué.</td><td>refund</td></tr>
+<tr><td>refund.failed</td><td>Remboursement refusé.</td><td>refund</td></tr></table></div>
+<h2 id="enveloppe">Enveloppe</h2>
+<div class="code">POST /webhooks/indpns HTTP/1.1
+Content-Type: application/json
+INDPNS-Signature: t=1764700100,v1=5f2a…
+INDPNS-Event-Id: evt_0c9e…
+User-Agent: INDPNS-Pay-Webhooks/1.0
+
+{"id": "evt_0c9e…", "object": "event", "type": "payment.succeeded", "created": 1764700100,
+ "data": {"object": {"id": "pi_9f2c…", "status": "succeeded", "amount": 2500, "currency": "usd", "fee": 8}}}</div>
+<h2 id="reponse">Votre réponse</h2>
+<p>Répondez <strong>2xx</strong> dès que l'événement est enregistré. Tout autre code, une erreur réseau ou un délai de plus de 5 secondes déclenche une nouvelle tentative.</p>
+<h2 id="retries">Retries et dead-letter</h2>
+<div class="scroll"><table><tr><th>Tentative</th><th>Délai avant la suivante</th></tr><tr><td>1</td><td>1 min</td></tr><tr><td>2</td><td>2 min</td></tr><tr><td>3</td><td>4 min</td></tr><tr><td>4</td><td>8 min</td></tr><tr><td>5</td><td>16 min</td></tr><tr><td>6</td><td>32 min</td></tr><tr><td>7</td><td>1 h 4 min</td></tr><tr><td>8</td><td>statut <code>failed</code> (dead-letter)</td></tr></table></div>
+<p>Les événements en échec restent visibles dans <em>Journal des événements</em> : corrigez votre endpoint puis cliquez sur <strong>Rejouer</strong>.</p>
+<h2 id="idempotence">Idempotence et ordre</h2>
+<ul><li>Un même événement peut arriver plusieurs fois : dédupliquez sur <code>id</code>.</li><li>L'ordre n'est pas garanti : ne vous fiez qu'à l'état le plus récent (relisez le paiement via l'API si besoin).</li><li>Traitez en asynchrone : enregistrez, répondez 200, travaillez ensuite.</li></ul>
+{% endverbatim %}{% endblock %}

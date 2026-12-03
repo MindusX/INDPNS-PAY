@@ -1,0 +1,42 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Du compte à votre premier paiement de test en quelques minutes.</p>
+<h2 id="s1">1. Créer un compte et récupérer une clé</h2>
+<p>Inscrivez-vous (e-mail ou Google/GitHub si activés), puis ouvrez <em>Tableau de bord → Clés et webhooks</em>. Copiez la clé <code>sk_test_…</code> : elle n'est affichée <strong>qu'une seule fois</strong>. Stockez-la dans une variable d'environnement, jamais dans le code source ni côté navigateur.</p>
+<h2 id="s2">2. Créer un paiement</h2>
+<details class="lang" open><summary>cURL</summary><div class="code">curl {% endverbatim %}{{ SITE_URL }}{% verbatim %}/v1/payment-intents \
+  -H "Authorization: Bearer $INDPNS_SECRET_KEY" \
+  -H "Idempotency-Key: order-1042" \
+  -H "Content-Type: application/json" \
+  -d '{"amount": 2500, "currency": "USD", "reference": "order-1042", "customer_email": "client@exemple.com"}'</div></details>
+<details class="lang"><summary>Python</summary><div class="code">import os, requests
+r = requests.post("{% endverbatim %}{{ SITE_URL }}{% verbatim %}/v1/payment-intents",
+    headers={"Authorization": "Bearer " + os.environ["INDPNS_SECRET_KEY"], "Idempotency-Key": "order-1042"},
+    json={"amount": 2500, "currency": "USD", "reference": "order-1042"}, timeout=10)
+r.raise_for_status()
+print(r.json()["checkout_url"])</div></details>
+<details class="lang"><summary>Node.js</summary><div class="code">const r = await fetch("{% endverbatim %}{{ SITE_URL }}{% verbatim %}/v1/payment-intents", {
+  method: "POST",
+  headers: {"Authorization": `Bearer ${process.env.INDPNS_SECRET_KEY}`, "Idempotency-Key": "order-1042", "Content-Type": "application/json"},
+  body: JSON.stringify({amount: 2500, currency: "USD", reference: "order-1042"})
+});
+const payment = await r.json();
+console.log(payment.checkout_url);</div></details>
+<details class="lang"><summary>PHP</summary><div class="code">$ch = curl_init("{% endverbatim %}{{ SITE_URL }}{% verbatim %}/v1/payment-intents");
+curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10,
+  CURLOPT_HTTPHEADER => ["Authorization: Bearer " . getenv("INDPNS_SECRET_KEY"), "Idempotency-Key: order-1042", "Content-Type: application/json"],
+  CURLOPT_POSTFIELDS => json_encode(["amount" => 2500, "currency" => "USD", "reference" => "order-1042"])]);
+$payment = json_decode(curl_exec($ch), true);
+echo $payment["checkout_url"];</div></details>
+<p>Réponse <code>201</code> :</p>
+<div class="code">{"id": "pi_9f2c…", "object": "payment_intent", "amount": 2500, "currency": "usd",
+ "status": "requires_payment_method", "reference": "order-1042", "fee": 0, "amount_refunded": 0,
+ "livemode": false, "checkout_url": "{% endverbatim %}{{ SITE_URL }}{% verbatim %}/pay/pi_9f2c…/?cs=…", "created": 1764700000}</div>
+<h2 id="s3">3. Payer en sandbox</h2>
+<p>Redirigez le client vers <code>checkout_url</code>. Saisissez la carte de test <code>4242 4242 4242 4242</code>, une date future et un CVC quelconque.</p>
+<h2 id="s4">4. Recevoir la confirmation</h2>
+<p>Enregistrez votre endpoint (<em>Clés et webhooks</em> ou <code>POST /v1/webhook-endpoints</code>), vérifiez la signature (<a href="/docs/webhook-signatures/">guide</a>) et livrez la commande à réception de <code>payment.succeeded</code>. Pour tester sans serveur public, utilisez un outil de tunnel HTTPS vers votre machine.</p>
+<h2 id="s5">5. Vérifier dans le tableau de bord</h2>
+<p>Le paiement apparaît avec sa chronologie (tentatives, événements), les frais, le net marchand et les écritures du ledger.</p>
+<h2 id="suite">Et ensuite ?</h2>
+<ul><li><a href="/docs/go-live/">Checklist de passage en production</a></li><li><a href="/docs/errors/">Gérer les erreurs</a></li><li><a href="/docs/testing/">Cartes et scénarios de test</a></li></ul>
+{% endverbatim %}{% endblock %}

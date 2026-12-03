@@ -1,0 +1,9 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Limites de débit et bonnes pratiques.</p>
+<h2 id="limite">Limite par défaut</h2>
+<p><strong>120 requêtes par minute et par clé API</strong> (paramètre <code>API_RATE_LIMIT_PER_MIN</code> en auto-hébergement). Au-delà : <code>429</code> <code>rate_limit</code>.</p>
+<h2 id="pratiques">Bonnes pratiques</h2>
+<ul><li>Préférez les webhooks au sondage (polling) pour suivre l'état des paiements.</li><li>Réutilisez les connexions HTTP (keep-alive).</li><li>Appliquez un backoff exponentiel sur 429.</li><li>N'itérez pas sur de gros volumes : exportez en CSV depuis le tableau de bord.</li></ul>
+<h2 id="webhooks">Limites des webhooks</h2>
+<ul><li>Délai de réponse attendu : moins de 5 secondes.</li><li>Répondez vite (2xx) puis traitez en tâche asynchrone.</li><li>8 tentatives maximum avec délais exponentiels.</li></ul>
+{% endverbatim %}{% endblock %}

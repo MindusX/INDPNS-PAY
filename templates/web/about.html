@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}À propos{% endblock %}
+{% block content %}<section class="block"><div class="wrap" style="max-width:860px">
+<p class="kicker">À propos</p><h1>Simplifier l'intégration des paiements</h1>
+<p class="muted" style="font-size:1.1rem">INDPNS Pay est l'infrastructure de paiement numérique de l'écosystème INDPNS. Notre ambition : offrir aux particuliers, commerçants, plateformes et développeurs une expérience unifiée pour accepter des paiements, suivre les transactions et se connecter à des partenaires financiers agréés.</p>
+<h2 class="mt">Notre approche</h2>
+<div class="grid g2"><div class="card"><h3>Partenaires agréés d'abord</h3><p class="muted small">Nous démarrons comme fournisseur de technologie et orchestrateur. Nous ne recevons, ne conservons ni ne transférons de fonds pour le compte de nos clients tant que le cadre légal n'est pas établi.</p></div>
+<div class="card"><h3>Conformité avant commercialisation</h3><p class="muted small">Géoblocage des pays et fonctions non autorisés ; promesses limitées à ce qui est réellement supporté.</p></div>
+<div class="card"><h3>Qualité produit</h3><p class="muted small">Parcours clairs, API cohérente, documentation développeur et transparence des frais, avec une identité visuelle originale.</p></div>
+<div class="card"><h3>Architecture réversible</h3><p class="muted small">Chaque partenaire est un adaptateur : nous pouvons en changer ou en ajouter sans réécrire le cœur métier.</p></div></div>
+<h2 class="mt">Marchés</h2><p>Déploiement progressif : République dominicaine et Haïti à étudier en premier, puis des marchés africains et européens selon licences et partenaires. Voir <a href="{% url 'availability' %}">Disponibilité</a> et <a href="{% url 'compliance' %}">Conformité</a>.</p>
+<h2 class="mt">L'écosystème INDPNS</h2>
+<div class="scroll"><table><tr><th>Plateforme</th><th>Usage de INDPNS Pay</th></tr><tr><td>INDPNS Market</td><td>Checkout pour produits numériques, remboursements, commissions vendeurs.</td></tr>
+<tr><td>Mindus Forge</td><td>Paiement d'abonnements et de crédits de service.</td></tr><tr><td>INDPNS Cloud</td><td>Facturation d'hébergement et services cloud.</td></tr><tr><td>Clients externes</td><td>API et checkout intégrables après onboarding KYB.</td></tr></table></div>
+<p class="mt"><a class="btn" href="{% url 'contact' %}">Nous contacter</a> <a class="btn ghost" href="{% url 'roadmap' %}">Feuille de route</a></p>
+</div></section>{% endblock %}

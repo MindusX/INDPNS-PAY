@@ -1,0 +1,43 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Déployer INDPNS Pay sur votre propre infrastructure (ex. play.indns.com).</p>
+<h2 id="prerequis">Prérequis</h2>
+<ul><li>Python 3.12+ ou Docker.</li><li>PostgreSQL (Neon ou autre) en production ; SQLite pour le développement.</li><li>Un domaine pointant vers votre serveur, ports 80/443 ouverts.</li></ul>
+<h2 id="docker">Avec Docker</h2>
+<div class="code">cp .env.example .env     # puis renseigner les valeurs
+docker compose up -d --build
+docker compose exec web python manage.py createsuperuser</div>
+<p>Services : <code>web</code> (gunicorn), <code>worker</code> (livraison des webhooks en boucle), <code>caddy</code> (HTTPS automatique), <code>db</code> (PostgreSQL local — à retirer avec Neon).</p>
+<h2 id="neon">Avec Neon / PostgreSQL géré</h2>
+<div class="code">DATABASE_URL=postgresql://user:motdepasse@ep-xxxx.neon.tech/neondb?sslmode=require</div>
+<p>Prioritaire sur <code>DB_*</code>. Utilisez l'URL directe (non poolée) pour les migrations.</p>
+<h2 id="variables">Variables d'environnement</h2>
+<div class="scroll"><table><tr><th>Variable</th><th>Défaut</th><th>Rôle</th></tr>
+<tr><td>DEBUG</td><td>0</td><td>1 uniquement en local.</td></tr><tr><td>SECRET_KEY</td><td>—</td><td>Obligatoire hors DEBUG.</td></tr>
+<tr><td>SITE_URL</td><td>https://play.indns.com</td><td>URL publique (liens de paiement, OAuth).</td></tr>
+<tr><td>ALLOWED_HOSTS</td><td>play.indns.com,localhost,127.0.0.1</td><td>Hôtes autorisés.</td></tr>
+<tr><td>CSRF_TRUSTED_ORIGINS</td><td>https://play.indns.com</td><td>Origines de confiance.</td></tr>
+<tr><td>DATABASE_URL</td><td>—</td><td>Connexion PostgreSQL (Neon).</td></tr>
+<tr><td>DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT</td><td>—</td><td>Alternative à DATABASE_URL.</td></tr>
+<tr><td>ENABLED_COUNTRIES</td><td>DO,HT</td><td>Pays d'inscription autorisés (géoblocage).</td></tr>
+<tr><td>SUPPORTED_CURRENCIES</td><td>USD,DOP,HTG,EUR</td><td>Devises acceptées.</td></tr>
+<tr><td>LIVE_MODE_ENABLED</td><td>0</td><td>Verrou du mode live.</td></tr>
+<tr><td>DEFAULT_PROVIDER</td><td>sandbox</td><td>Adaptateur PSP.</td></tr>
+<tr><td>PROVIDER_WEBHOOK_SECRET</td><td>SECRET_KEY</td><td>Secret des webhooks entrants du PSP.</td></tr>
+<tr><td>PLATFORM_FEE_BPS / PLATFORM_FEE_FIXED</td><td>30 / 0</td><td>Frais (points de base / fixe mineur).</td></tr>
+<tr><td>WEBHOOK_MAX_ATTEMPTS</td><td>8</td><td>Tentatives de livraison.</td></tr>
+<tr><td>API_RATE_LIMIT_PER_MIN</td><td>120</td><td>Limite par clé.</td></tr>
+<tr><td>GOOGLE_CLIENT_ID / _SECRET, GITHUB_CLIENT_ID / _SECRET</td><td>—</td><td>Connexion sociale.</td></tr></table></div>
+<h2 id="taches">Tâches de fond</h2>
+<div class="code">python manage.py deliver_webhooks --loop     # worker permanent (retries)
+python manage.py reconcile                    # rapprochement (à planifier chaque jour)</div>
+<h2 id="migrations">Migrations</h2>
+<div class="code">python manage.py makemigrations ledger merchants payments web
+python manage.py migrate</div>
+<p>Versionnez les dossiers <code>migrations/</code> générés avec votre code.</p>
+<h2 id="sante">Santé et supervision</h2>
+<p><code>GET /healthz</code> retourne <code>{"status": "ok"}</code> (503 si la base est injoignable). Branchez-le sur votre supervision et le <code>HEALTHCHECK</code> Docker.</p>
+<h2 id="sauvegardes">Sauvegardes</h2>
+<p>Activez les sauvegardes et la restauration à un instant donné (Neon : branches/PITR). Testez une restauration avant la mise en production.</p>
+<h2 id="durcissement">Durcissement</h2>
+<ul><li><code>DEBUG=0</code>, <code>SECRET_KEY</code> long et aléatoire, HTTPS obligatoire.</li><li>Accès <code>/admin/</code> restreint (réseau/VPN) et comptes staff avec mots de passe forts.</li><li>Ajoutez des déclencheurs PostgreSQL pour rendre le ledger non modifiable.</li></ul>
+{% endverbatim %}{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Vérifiez chaque événement avant de lui faire confiance.</p>
+<h2 id="schema">Schéma de signature</h2>
+<p>L'en-tête <code>INDPNS-Signature: t=&lt;horodatage&gt;,v1=&lt;hmac&gt;</code> contient un HMAC-SHA256 hexadécimal de la chaîne <code>{t}.{corps brut}</code>, avec votre secret <code>whsec_…</code>.</p>
+<ol><li>Lisez le <strong>corps brut</strong> (octets exacts, avant tout parsing JSON).</li><li>Extrayez <code>t</code> et <code>v1</code>.</li><li>Rejetez si <code>|now − t| &gt; 300 s</code> (anti-rejeu).</li><li>Calculez le HMAC et comparez en <strong>temps constant</strong>.</li><li>Dédupliquez sur l'<code>id</code> de l'événement.</li></ol>
+<details class="lang" open><summary>Python</summary><div class="code">import hmac, hashlib, time
+def verify(body: bytes, header: str, secret: str) -> bool:
+    p = dict(x.split("=", 1) for x in header.split(","))
+    if abs(time.time() - int(p["t"])) > 300: return False
+    mac = hmac.new(secret.encode(), p["t"].encode() + b"." + body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(mac, p["v1"])</div></details>
+<details class="lang"><summary>Node.js (Express)</summary><div class="code">const crypto = require("crypto");
+app.post("/webhooks/indpns", express.raw({type: "application/json"}), (req, res) => {
+  const p = Object.fromEntries(req.get("INDPNS-Signature").split(",").map(x => x.split("=")));
+  const mac = crypto.createHmac("sha256", process.env.WHSEC).update(`${p.t}.${req.body}`).digest("hex");
+  const fresh = Math.abs(Date.now() / 1000 - Number(p.t)) <= 300;
+  const ok = fresh && mac.length === p.v1.length && crypto.timingSafeEqual(Buffer.from(mac), Buffer.from(p.v1));
+  if (!ok) return res.sendStatus(400);
+  const event = JSON.parse(req.body);   // traiter de façon idempotente
+  res.sendStatus(200);
+});</div></details>
+<details class="lang"><summary>PHP</summary><div class="code">function verify(string $body, string $header, string $secret): bool {
+  parse_str(str_replace(",", "&", $header), $p);
+  if (abs(time() - (int)$p["t"]) > 300) return false;
+  $mac = hash_hmac("sha256", $p["t"] . "." . $body, $secret);
+  return hash_equals($mac, $p["v1"]);
+}
+$body = file_get_contents("php://input");
+if (!verify($body, $_SERVER["HTTP_INDPNS_SIGNATURE"], getenv("WHSEC"))) { http_response_code(400); exit; }</div></details>
+<details class="lang"><summary>Go</summary><div class="code">func Verify(body []byte, header, secret string) bool {
+  parts := map[string]string{}
+  for _, kv := range strings.Split(header, ",") {
+    if s := strings.SplitN(kv, "=", 2); len(s) == 2 { parts[s[0]] = s[1] }
+  }
+  ts, err := strconv.ParseInt(parts["t"], 10, 64)
+  if err != nil || math.Abs(float64(time.Now().Unix()-ts)) > 300 { return false }
+  m := hmac.New(sha256.New, []byte(secret))
+  m.Write([]byte(parts["t"] + ".")); m.Write(body)
+  return hmac.Equal([]byte(hex.EncodeToString(m.Sum(nil))), []byte(parts["v1"]))
+}</div></details>
+<h2 id="pieges">Pièges fréquents</h2>
+<ul><li>Parser puis re-sérialiser le JSON avant de vérifier : la signature échoue. Utilisez le corps brut.</li><li>Comparer avec <code>==</code> : utilisez une comparaison en temps constant.</li><li>Oublier la fenêtre de temps : un attaquant pourrait rejouer un ancien événement.</li><li>Journaliser le secret.</li></ul>
+<h2 id="rotation">Rotation du secret</h2>
+<p>Régénérez le secret (case « nouveau secret » du tableau de bord), mettez-le à jour sur votre serveur, puis rejouez les événements en échec.</p>
+{% endverbatim %}{% endblock %}

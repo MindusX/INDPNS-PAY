@@ -1,7 +1,10 @@
-{% extends "dashboard/base.html" %}{% block title %}Webhooks{% endblock %}
-{% block dash %}<h2>Journal des webhooks</h2>
-{% if events %}<div class="scroll"><table><tr><th>Événement</th><th>Statut</th><th>Tentatives</th><th>Dernier résultat</th><th></th></tr>
-{% for e in events %}<tr><td>{{ e.type }}<div class="muted small">{{ e.id|truncatechars:18 }}</div></td><td><span class="pill {% if e.status == 'delivered' %}ok{% elif e.status == 'failed' %}bad{% else %}warn{% endif %}">{{ e.status }}</span></td>
-<td>{{ e.attempts }}</td><td>{{ e.last_status_code|default:"—" }} {{ e.last_error }}</td>
+{% extends "dashboard/base.html" %}{% block title %}Événements{% endblock %}
+{% block dash %}<div class="toolbar"><h2 style="margin:0" class="grow">Journal des événements</h2>
+<form method="get"><select name="status" onchange="this.form.submit()" aria-label="Statut"><option value="">Tous</option>
+<option value="pending" {% if status == "pending" %}selected{% endif %}>pending</option><option value="delivered" {% if status == "delivered" %}selected{% endif %}>delivered</option><option value="failed" {% if status == "failed" %}selected{% endif %}>failed</option><option value="no_endpoint" {% if status == "no_endpoint" %}selected{% endif %}>no_endpoint</option></select></form></div>
+{% if events %}<div class="scroll"><table><tr><th>Événement</th><th>Statut</th><th class="num">Tentatives</th><th>Dernier résultat</th><th></th></tr>
+{% for e in events %}<tr><td><a href="{% url 'event_detail' e.id %}">{{ e.type }}</a><div class="muted small">{{ e.id|truncatechars:20 }} · {{ e.created_at|date:"d/m H:i" }}</div></td>
+<td><span class="pill {% if e.status == 'delivered' %}ok{% elif e.status == 'failed' %}bad{% else %}warn{% endif %}">{{ e.status }}</span></td>
+<td class="num">{{ e.attempts }}</td><td>{{ e.last_status_code|default:"—" }} {{ e.last_error }}</td>
 <td>{% if e.status != 'delivered' %}<form method="post" action="{% url 'event_replay' e.id %}">{% csrf_token %}<button class="btn ghost sm">Rejouer</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
-{% else %}<div class="card empty">Aucun événement. Ils apparaissent dès qu'un paiement est créé.</div>{% endif %}{% endblock %}
+{% include "dashboard/_pager.html" with items=events %}{% else %}<div class="card empty">Aucun événement. Ils apparaissent dès qu'un paiement est créé.</div>{% endif %}{% endblock %}

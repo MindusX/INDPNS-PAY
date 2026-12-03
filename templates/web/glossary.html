@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Glossaire{% endblock %}
+{% block content %}<section class="block"><div class="wrap" style="max-width:860px"><p class="kicker">Glossaire</p><h1>Glossaire</h1>
+<div class="scroll"><table><tr><th>Terme</th><th>Définition</th></tr>
+<tr><td><strong>Acquéreur (acquirer)</strong></td><td>Prestataire qui permet à un marchand d'accepter les paiements et assure le lien avec les réseaux.</td></tr>
+<tr><td><strong>AML / CFT</strong></td><td>Lutte contre le blanchiment d'argent et le financement du terrorisme.</td></tr>
+<tr><td><strong>BIN sponsor</strong></td><td>Banque émettrice qui met son BIN à disposition d'un programme de cartes et en porte les responsabilités.</td></tr>
+<tr><td><strong>Chargeback</strong></td><td>Contestation / rétrofacturation d'une transaction carte.</td></tr>
+<tr><td><strong>Dead-letter</strong></td><td>État d'un événement dont toutes les tentatives de livraison ont échoué ; il reste rejouable.</td></tr>
+<tr><td><strong>HMAC</strong></td><td>Code d'authentification de message à clé secrète, utilisé pour signer les webhooks.</td></tr>
+<tr><td><strong>Idempotence</strong></td><td>Propriété empêchant une même requête répétée de créer plusieurs opérations.</td></tr>
+<tr><td><strong>Issuer processor</strong></td><td>Prestataire technique qui traite les opérations de cartes pour l'émetteur.</td></tr>
+<tr><td><strong>KYB / KYC</strong></td><td>Vérification de l'entreprise / du client.</td></tr>
+<tr><td><strong>Ledger</strong></td><td>Registre comptable des mouvements, en partie double et immuable.</td></tr>
+<tr><td><strong>Outbox</strong></td><td>Table d'événements écrite dans la même transaction que le changement d'état, pour une livraison fiable.</td></tr>
+<tr><td><strong>PAN</strong></td><td>Numéro de carte complet. Jamais stocké par INDPNS.</td></tr>
+<tr><td><strong>PCI DSS</strong></td><td>Norme de sécurité des données de l'industrie des cartes de paiement.</td></tr>
+<tr><td><strong>PSP</strong></td><td>Payment Service Provider : prestataire de services de paiement.</td></tr>
+<tr><td><strong>Rapprochement</strong></td><td>Comparaison des écritures internes avec les relevés du partenaire.</td></tr>
+<tr><td><strong>Safeguarding</strong></td><td>Mécanismes de protection des fonds des utilisateurs.</td></tr>
+<tr><td><strong>Sandbox</strong></td><td>Environnement de test sans argent réel.</td></tr>
+<tr><td><strong>Unités mineures</strong></td><td>Plus petite subdivision d'une devise (centimes) : 2500 = 25,00.</td></tr>
+<tr><td><strong>Webhook</strong></td><td>Notification serveur-à-serveur d'un événement, à authentifier et traiter de manière idempotente.</td></tr>
+</table></div></div></section>{% endblock %}

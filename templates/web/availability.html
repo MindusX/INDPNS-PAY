@@ -1,10 +1,22 @@
 {% extends "base.html" %}{% block title %}Disponibilité{% endblock %}
 {% block content %}<section class="block"><div class="wrap">
-<h1>Disponibilité par pays</h1>
-<p class="muted">Les promesses sont limitées aux pays, devises et méthodes réellement supportés.</p>
-<div class="grid g2">
+<p class="kicker">Disponibilité</p><h1>Pays, devises et méthodes</h1>
+<p class="muted" style="max-width:70ch">Nos promesses sont limitées aux pays, devises et méthodes réellement supportés.</p>
+<div class="grid g2 mt">
  <div class="card"><h3>Inscription marchand</h3><p>{% for c in ENABLED_COUNTRIES %}<span class="pill ok">{{ c }}</span> {% endfor %}</p></div>
  <div class="card"><h3>Devises (sandbox)</h3><p>{% for c in SUPPORTED_CURRENCIES %}<span class="pill">{{ c }}</span> {% endfor %}</p></div>
  <div class="card"><h3>Paiements live</h3><p>{% if LIVE_MODE_ENABLED %}<span class="pill ok">Activé</span>{% else %}<span class="pill warn">Non disponible</span>{% endif %}</p><p class="muted small">Conditionné à un partenaire agréé, à un avis juridique et aux autorisations applicables.</p></div>
- <div class="card"><h3>Cartes, portefeuille, transferts</h3><p><span class="pill warn">Hors périmètre actuel</span></p></div>
-</div></div></section>{% endblock %}
+ <div class="card"><h3>Connexion</h3><p>{% for k, l in SOCIAL_PROVIDERS %}<span class="pill ok">{{ l }}</span> {% empty %}<span class="pill">E-mail et mot de passe</span>{% endfor %}</p></div>
+</div>
+<h2 class="mt">Matrice par fonctionnalité</h2>
+<div class="scroll"><table><tr><th>Fonctionnalité</th><th>Sandbox</th><th>Live</th></tr>
+<tr><td>Paiements par carte</td><td><span class="pill ok">Oui</span></td><td><span class="pill warn">Selon partenaire</span></td></tr>
+<tr><td>Moyens de paiement locaux</td><td><span class="pill warn">Non</span></td><td><span class="pill warn">À étudier</span></td></tr>
+<tr><td>Remboursements</td><td><span class="pill ok">Oui</span></td><td><span class="pill warn">Selon partenaire</span></td></tr>
+<tr><td>Abonnements</td><td><span class="pill warn">Non</span></td><td><span class="pill warn">V2</span></td></tr>
+<tr><td>Versements marketplace</td><td><span class="pill warn">Non</span></td><td><span class="pill warn">V2</span></td></tr>
+<tr><td>Cartes, portefeuille, transferts</td><td><span class="pill warn">Non</span></td><td><span class="pill warn">Après validation légale</span></td></tr></table></div>
+<h2 class="mt">Déploiement par région</h2>
+<div class="scroll"><table><tr><th>Région</th><th>Statut</th></tr><tr><td>République dominicaine</td><td><span class="pill warn">À étudier</span></td></tr><tr><td>Haïti</td><td><span class="pill warn">À étudier</span></td></tr><tr><td>Afrique</td><td><span class="pill warn">Selon licences et partenaires</span></td></tr><tr><td>Europe</td><td><span class="pill warn">Selon licences et partenaires</span></td></tr></table></div>
+<p class="muted small mt">Voir <a href="{% url 'compliance' %}">Conformité</a>. Lancement pays par pays, selon des critères go/no-go.</p>
+</div></section>{% endblock %}

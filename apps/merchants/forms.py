@@ -35,3 +35,20 @@ class LoginForm(AuthenticationForm):
 
     def clean_username(self):
         return self.cleaned_data["username"].lower()
+
+
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        from .models import Merchant
+        model = Merchant
+        fields = ["business_name", "website", "support_email"]
+        labels = {"business_name": "Nom de l'entreprise", "website": "Site web", "support_email": "E-mail de support"}
+
+
+class OnboardingForm(forms.Form):
+    business_name = forms.CharField(label="Nom de l'entreprise", max_length=200)
+    country = forms.ChoiceField(label="Pays d'activité")
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.fields["country"].choices = [(c, COUNTRY_NAMES.get(c, c)) for c in settings.ENABLED_COUNTRIES]

@@ -52,6 +52,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "apps.merchants.middleware.RequireMerchantMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
@@ -142,3 +143,8 @@ PLATFORM_FEE_FIXED = int(env("PLATFORM_FEE_FIXED", "0"))
 WEBHOOK_MAX_ATTEMPTS = int(env("WEBHOOK_MAX_ATTEMPTS", "8"))
 API_RATE_LIMIT_PER_MIN = int(env("API_RATE_LIMIT_PER_MIN", "120"))
 MAX_AMOUNT_MINOR = 99_999_999
+# Connexion sociale (OAuth 2.0). URI de redirection à déclarer : {SITE_URL}/auth/google/callback/ et /auth/github/callback/
+GOOGLE_CLIENT_ID = env("GOOGLE_CLIENT_ID")
+GOOGLE_CLIENT_SECRET = env("GOOGLE_CLIENT_SECRET")
+GITHUB_CLIENT_ID = env("GITHUB_CLIENT_ID")
+GITHUB_CLIENT_SECRET = env("GITHUB_CLIENT_SECRET")

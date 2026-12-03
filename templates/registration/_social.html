@@ -1,0 +1,3 @@
+{% if SOCIAL_PROVIDERS %}<div class="social">
+{% for key, label in SOCIAL_PROVIDERS %}<a class="btn ghost block social-btn" href="{% url 'oauth_start' key %}"><span class="social-ico" aria-hidden="true">{% if key == 'google' %}G{% else %}GH{% endif %}</span>Continuer avec {{ label }}</a>{% endfor %}
+<div class="or"><span>ou avec votre e-mail</span></div></div>{% endif %}

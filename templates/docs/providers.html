@@ -1,0 +1,32 @@
+{% extends "docs/base.html" %}{% block doc %}{% verbatim %}
+<p class="muted">Brancher un nouveau prestataire de paiement (guide pour intégrateurs et auto-hébergeurs).</p>
+<h2 id="contrat">Le contrat d'adaptateur</h2>
+<p>Chaque partenaire est un adaptateur : une classe dans <code>apps/payments/providers/</code> héritant de <code>Provider</code>.</p>
+<div class="code">class MonPSP(Provider):
+    name = "monpsp"
+
+    def create_session(self, payment):
+        # Appeler l'API du PSP pour créer une session de paiement hébergée.
+        return {"provider_ref": "ps_123", "checkout_url": "https://psp.example/checkout/ps_123"}
+
+    def verify_event(self, body: bytes, signature: str) -> dict:
+        # Vérifier la signature du PSP (secret, horodatage) puis normaliser :
+        return {"id": "evt_psp_1", "type": "payment.succeeded",      # ou payment.failed
+                "payment_id": "pi_…", "provider_ref": "ps_123",
+                "failure_code": "", "created": 1764700100}
+
+    def refund(self, payment, amount) -> bool:
+        # Demander le remboursement au PSP ; True si accepté.
+        return True</div>
+<h2 id="enregistrer">Enregistrement</h2>
+<div class="code"># apps/payments/providers/__init__.py
+REGISTRY = {"sandbox": SandboxProvider, "monpsp": MonPSP}
+# .env
+DEFAULT_PROVIDER=monpsp</div>
+<h2 id="webhook">Webhook entrant du PSP</h2>
+<p>Configurez chez le PSP l'URL <code>{% endverbatim %}{{ SITE_URL }}{% verbatim %}/webhooks/provider/monpsp/</code>. Le corps brut et l'en-tête <code>INDPNS-Provider-Signature</code> sont passés à <code>verify_event</code> ; adaptez le nom d'en-tête si le PSP en utilise un autre. Le traitement est <strong>idempotent</strong> (unicité <code>(provider, event_id)</code>) : un événement rejoué est ignoré.</p>
+<h2 id="regles">Règles d'or</h2>
+<ul><li>Un paiement asynchrone n'est jamais « payé » avant un événement authentifié.</li><li>Pas de PAN/CVV chez vous : session hébergée ou tokens.</li><li>Mappez fidèlement les statuts et motifs d'échec.</li><li>Respectez les limites de débit et timeouts du PSP.</li><li>Commencez par un seul PSP ; ajoutez un second après un rapprochement fiable.</li></ul>
+<h2 id="qualification">Grille de qualification d'un PSP</h2>
+<ul><li>Pays et méthodes confirmés par écrit ; éligibilité de votre société.</li><li>Licence et rôle exact dans le flux de fonds.</li><li>API documentée, sandbox, webhooks signés, idempotence, reporting.</li><li>Frais complets (interchange, réseau, FX, payout, remboursement, litige).</li><li>Délais de règlement, réserves, conditions de résiliation, export de données.</li></ul>
+{% endverbatim %}{% endblock %}
