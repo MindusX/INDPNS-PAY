@@ -6,9 +6,10 @@
 <meta name="description" content="{% block desc %}INDPNS Pay : une API cohérente pour accepter, suivre et rapprocher les paiements via des partenaires agréés.{% endblock %}">
 <meta name="theme-color" content="#081426">
 <link rel="stylesheet" href="{% static 'css/pay.css' %}">
+{% block head %}{% endblock %}
 </head>
-<body>
-<header class="nav"><div class="wrap">
+<body class="{% block bodyclass %}{% endblock %}">
+{% block header %}<header class="nav"><div class="wrap">
   <a class="brand" href="{% url 'home' %}">INDPNS <b>Pay</b></a>
   <nav class="links" aria-label="Navigation principale">
     <a href="{% url 'products' %}">Produits</a>
@@ -19,7 +20,7 @@
     {% if user.is_authenticated %}<a class="btn sm" href="{% url 'dashboard' %}">Tableau de bord</a>
     {% else %}<a href="{% url 'login' %}">Connexion</a><a class="btn sm" href="{% url 'signup' %}">Créer un compte</a>{% endif %}
   </nav>
-</div></header>
+</div></header>{% endblock %}
 {% if messages and not request.path|slice:":11" == "/dashboard/" %}<div class="wrap" style="margin-top:16px">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
 {% block content %}{% endblock %}
 <footer><div class="wrap">
