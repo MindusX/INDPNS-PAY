@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Créer un compte{% endblock %}
+{% block content %}<div class="wrap"><div class="auth card"><h2>Créer votre compte marchand</h2>
+<p class="muted small">Compte sandbox immédiat. Le mode live exige une vérification d'entreprise et un partenaire de paiement agréé.</p>
+<form method="post" class="form">{% csrf_token %}{{ form.as_p }}<p><button class="btn" type="submit">Créer le compte</button></p></form>
+<p class="muted small">Déjà inscrit ? <a href="{% url 'login' %}">Connexion</a></p></div></div>{% endblock %}

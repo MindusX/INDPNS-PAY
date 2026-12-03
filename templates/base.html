@@ -1,0 +1,24 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}INDPNS Pay{% endblock %} — INDPNS Pay</title>
+<meta name="description" content="INDPNS Pay : une API cohérente pour accepter, suivre et rapprocher les paiements via des partenaires agréés.">
+<link rel="stylesheet" href="{% static 'css/pay.css' %}">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="{% url 'home' %}">INDPNS <b>Pay</b></a>
+  <a href="{% url 'docs' %}">Développeurs</a>
+  <a href="{% url 'pricing' %}">Tarifs</a>
+  <a href="{% url 'availability' %}">Disponibilité</a>
+  <a href="{% url 'security' %}">Sécurité</a>
+  {% if user.is_authenticated %}<a class="btn sm" href="{% url 'dashboard' %}">Tableau de bord</a>
+  {% else %}<a href="{% url 'login' %}">Connexion</a><a class="btn sm" href="{% url 'signup' %}">Créer un compte</a>{% endif %}
+</div></header>
+{% block content %}{% endblock %}
+<footer><div class="wrap">
+  <p>INDPNS Pay est une couche logicielle d'intégration. Les fonds sont traités par des partenaires de paiement agréés ; INDPNS ne détient aucun fonds client.</p>
+  <p><a href="{% url 'status' %}">État des services</a> · <a href="{% url 'docs' %}">Documentation</a> · <a href="{% url 'availability' %}">Pays et devises</a></p>
+</div></footer>
+</body></html>

@@ -1,0 +1,7 @@
+{% extends "dashboard/base.html" %}{% block title %}Webhooks{% endblock %}
+{% block dash %}<h2>Journal des webhooks</h2>
+{% if events %}<div class="scroll"><table><tr><th>Événement</th><th>Statut</th><th>Tentatives</th><th>Dernier résultat</th><th></th></tr>
+{% for e in events %}<tr><td>{{ e.type }}<div class="muted small">{{ e.id|truncatechars:18 }}</div></td><td><span class="pill {% if e.status == 'delivered' %}ok{% elif e.status == 'failed' %}bad{% else %}warn{% endif %}">{{ e.status }}</span></td>
+<td>{{ e.attempts }}</td><td>{{ e.last_status_code|default:"—" }} {{ e.last_error }}</td>
+<td>{% if e.status != 'delivered' %}<form method="post" action="{% url 'event_replay' e.id %}">{% csrf_token %}<button class="btn ghost sm">Rejouer</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+{% else %}<div class="card empty">Aucun événement. Ils apparaissent dès qu'un paiement est créé.</div>{% endif %}{% endblock %}

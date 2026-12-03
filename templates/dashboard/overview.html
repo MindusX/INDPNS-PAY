@@ -1,0 +1,14 @@
+{% extends "dashboard/base.html" %}{% load pay_extras %}{% block title %}Aperçu{% endblock %}
+{% block dash %}
+<h2>Bonjour, {{ merchant.business_name }}</h2>
+<p><span class="pill {{ merchant.status|badge }}">{{ merchant.get_status_display }}</span> <span class="pill">Mode test</span></p>
+{% for a in alerts %}<div class="alert">{{ a }}</div>{% endfor %}
+<div class="grid g3">
+ <div class="card"><div class="muted small">Volume (30 jours)</div>
+  {% for v in volume %}<div class="stat">{{ v.total|money:v.currency }}</div><div class="muted small">{{ v.n }} paiement{{ v.n|pluralize }}</div>{% empty %}<div class="stat">0</div>{% endfor %}</div>
+ <div class="card"><div class="muted small">Taux de succès</div><div class="stat">{% if success_rate is not None %}{{ success_rate }} %{% else %}—{% endif %}</div><div class="muted small">{{ ok }} réussis · {{ ko }} échoués</div></div>
+ <div class="card"><div class="muted small">Action rapide</div><p><a class="btn sm" href="{% url 'payment_new' %}">Créer un lien de paiement</a></p></div>
+</div>
+<h3 style="margin-top:28px">Paiements récents</h3>
+{% include "dashboard/_payments_table.html" with payments=recent %}
+{% endblock %}

@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    depends_on: [db]
+    volumes:   # conserve sur l'hôte les migrations générées au premier démarrage
+      - ./apps/ledger/migrations:/app/apps/ledger/migrations
+      - ./apps/merchants/migrations:/app/apps/merchants/migrations
+      - ./apps/payments/migrations:/app/apps/payments/migrations
+  worker:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    depends_on: [web]
+    entrypoint: []
+    command: python manage.py deliver_webhooks --loop
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile, caddy_data:/data]
+    depends_on: [web]
+volumes: {pgdata: {}, caddy_data: {}}

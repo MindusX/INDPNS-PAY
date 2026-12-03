@@ -1,0 +1,8 @@
+{% load pay_extras %}{% load static %}<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Résultat du paiement</title><link rel="stylesheet" href="{% static 'css/pay.css' %}"></head><body>
+<div class="wrap"><div class="auth card">
+{% if p.status == 'succeeded' %}<h2>Paiement réussi</h2><p>{{ p.amount|money:p.currency }} versés à {{ p.merchant.business_name }}.</p>
+{% elif p.status == 'failed' %}<h2>Paiement refusé</h2><p>Motif : {{ p.failure_code }}.</p><p><a class="btn" href="{% url 'checkout' p.id %}?cs={{ p.client_secret }}">Réessayer</a></p>
+{% else %}<h2>Paiement en cours</h2><p>Nous attendons la confirmation du prestataire.</p>{% endif %}
+{% if p.success_url and p.status == 'succeeded' %}<p><a href="{{ p.success_url }}">Retourner chez le marchand</a></p>{% endif %}
+</div></div></body></html>

@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}Accepter des paiements{% endblock %}
+{% block content %}
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <h1>Une plateforme. Tous les paiements. Partout où c'est autorisé.</h1>
+    <p>Créez un paiement avec une seule requête, suivez son statut par webhook signé et rapprochez chaque règlement avec le relevé de votre partenaire.</p>
+    <p><a class="btn" href="{% url 'signup' %}">Créer un compte sandbox</a> <a class="btn ghost" href="{% url 'docs' %}">Lire la documentation</a></p>
+  </div>
+  <div class="code" aria-label="Exemple de requête API"><span class="k">curl</span> {{ SITE_URL }}/v1/payment-intents \
+  -H <span class="s">"Authorization: Bearer sk_test_..."</span> \
+  -H <span class="s">"Idempotency-Key: order-1042"</span> \
+  -d <span class="s">'{"amount": 2500,
+      "currency": "USD",
+      "reference": "order-1042"}'</span>
+
+<span class="k">→ 201</span> {"id": "pi_…", "status": "requires_payment_method",
+       "checkout_url": "{{ SITE_URL }}/pay/pi_…"}</div>
+</div></section>
+<section class="block"><div class="wrap grid g3">
+  <div class="card"><h3>Paiements hébergés</h3><p class="muted">Liens de paiement et checkout mobile-first. Aucun numéro de carte ne transite par INDPNS.</p></div>
+  <div class="card"><h3>Webhooks fiables</h3><p class="muted">Signature, horodatage, idempotence, retries exponentiels et rejeu depuis le tableau de bord.</p></div>
+  <div class="card"><h3>Ledger en double entrée</h3><p class="muted">Écritures immuables, corrections par contre-écriture, rapprochement avec les relevés partenaires.</p></div>
+  <div class="card"><h3>Sandbox complète</h3><p class="muted">Clés de test, cartes de test, journal d'événements : intégrez avant tout contrat financier.</p></div>
+  <div class="card"><h3>Architecture agnostique</h3><p class="muted">Chaque PSP est un adaptateur. Changez ou ajoutez un prestataire sans réécrire le cœur métier.</p></div>
+  <div class="card"><h3>Transparence</h3><p class="muted">Pays, devises et méthodes affichés selon ce qui est réellement supporté, jamais plus.</p></div>
+</div></section>
+{% endblock %}

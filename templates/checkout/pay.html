@@ -1,0 +1,16 @@
+{% load pay_extras %}{% load static %}<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paiement — {{ p.merchant.business_name }}</title><link rel="stylesheet" href="{% static 'css/pay.css' %}"></head><body>
+<div class="checkout">
+<div class="left"><p style="opacity:.8">{{ p.merchant.business_name }}</p><h1>{{ p.amount|money:p.currency }}</h1><p>{{ p.description|default:p.reference }}</p></div>
+<div class="right"><h2>Payer par carte</h2>
+{% if error %}<div class="msg error">{{ error }}</div>{% endif %}
+{% if p.status == 'succeeded' %}<div class="msg">Ce paiement a déjà été effectué.</div>
+{% elif payable %}
+<div class="testbox">Environnement de test : aucun argent réel. Utilisez 4242 4242 4242 4242 (succès) ou 4000 0000 0000 0002 (refus).</div>
+<form method="post" action="{% url 'checkout_submit' p.id %}" class="form" autocomplete="off">{% csrf_token %}<input type="hidden" name="cs" value="{{ cs }}">
+<label for="n">Numéro de carte</label><input id="n" name="card_number" inputmode="numeric" autocomplete="cc-number" required>
+<label for="e">Expiration (MM/AA)</label><input id="e" name="exp" autocomplete="cc-exp" placeholder="12/30">
+<label for="c">CVC</label><input id="c" name="cvc" autocomplete="cc-csc" inputmode="numeric">
+<p><button class="btn" type="submit" style="width:100%">Payer {{ p.amount|money:p.currency }}</button></p></form>
+{% else %}<div class="msg error">Ce paiement n'est plus disponible ({{ p.status }}).</div>{% endif %}
+</div></div></body></html>

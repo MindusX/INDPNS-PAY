@@ -1,0 +1,5 @@
+{% extends "dashboard/base.html" %}{% block title %}Paiements{% endblock %}
+{% block dash %}<h2>Paiements</h2>
+<p><a class="btn sm" href="{% url 'payment_new' %}">Nouveau lien de paiement</a>
+{% for s in statuses %}<a class="btn ghost sm" href="?status={{ s }}">{{ s }}</a> {% endfor %}{% if status %}<a href="{% url 'payments' %}">Tout afficher</a>{% endif %}</p>
+{% include "dashboard/_payments_table.html" %}{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "dashboard/base.html" %}{% block title %}Nouveau paiement{% endblock %}
+{% block dash %}<h2>Créer un lien de paiement</h2>
+<form method="post" class="form card" style="max-width:480px">{% csrf_token %}
+<label for="amount">Montant (ex. 25.00)</label><input id="amount" name="amount" inputmode="decimal" required>
+<label for="currency">Devise</label><select id="currency" name="currency">{% for c in currencies %}<option>{{ c }}</option>{% endfor %}</select>
+<label for="reference">Référence</label><input id="reference" name="reference" maxlength="120">
+<label for="description">Description</label><input id="description" name="description" maxlength="255">
+<label for="email">E-mail du client (facultatif)</label><input id="email" name="email" type="email">
+<p><button class="btn" type="submit">Créer le lien</button></p></form>{% endblock %}

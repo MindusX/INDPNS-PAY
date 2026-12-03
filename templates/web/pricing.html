@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Tarifs{% endblock %}
+{% block content %}<section class="block"><div class="wrap">
+<h1>Tarifs</h1><p class="muted">Tarification simple et séparée : frais d'API et frais de paiement.</p>
+<div class="grid g2">
+ <div class="card"><h3>Frais de service INDPNS</h3><p class="stat">{{ fee_percent }} %</p><p class="muted">par paiement réussi (hypothèse illustrative en sandbox).</p></div>
+ <div class="card"><h3>Frais du partenaire de paiement</h3><p class="stat">Selon contrat</p><p class="muted">Interchange, réseau, FX et règlement dépendent du pays, du moyen de paiement et du PSP. Ils seront publiés avant toute activation live.</p></div>
+</div>
+<p class="muted small">Aucun frais n'est facturé sur un paiement échoué. Le mode live n'est pas ouvert tant qu'un partenaire agréé n'est pas contractualisé.</p>
+</div></section>{% endblock %}

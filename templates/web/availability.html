@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Disponibilité{% endblock %}
+{% block content %}<section class="block"><div class="wrap">
+<h1>Disponibilité par pays</h1>
+<p class="muted">Les promesses sont limitées aux pays, devises et méthodes réellement supportés.</p>
+<div class="grid g2">
+ <div class="card"><h3>Inscription marchand</h3><p>{% for c in ENABLED_COUNTRIES %}<span class="pill ok">{{ c }}</span> {% endfor %}</p></div>
+ <div class="card"><h3>Devises (sandbox)</h3><p>{% for c in SUPPORTED_CURRENCIES %}<span class="pill">{{ c }}</span> {% endfor %}</p></div>
+ <div class="card"><h3>Paiements live</h3><p>{% if LIVE_MODE_ENABLED %}<span class="pill ok">Activé</span>{% else %}<span class="pill warn">Non disponible</span>{% endif %}</p><p class="muted small">Conditionné à un partenaire agréé, à un avis juridique et aux autorisations applicables.</p></div>
+ <div class="card"><h3>Cartes, portefeuille, transferts</h3><p><span class="pill warn">Hors périmètre actuel</span></p></div>
+</div></div></section>{% endblock %}

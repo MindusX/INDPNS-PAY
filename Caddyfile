@@ -1,0 +1,3 @@
+play.indns.com {
+    reverse_proxy web:8000
+}

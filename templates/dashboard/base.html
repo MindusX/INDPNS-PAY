@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dash">
+<nav class="side" aria-label="Navigation du tableau de bord">
+  <a href="{% url 'dashboard' %}" class="{% if page == 'overview' %}on{% endif %}">Aperçu</a>
+  <a href="{% url 'payments' %}" class="{% if page == 'payments' %}on{% endif %}">Paiements</a>
+  <a href="{% url 'events' %}" class="{% if page == 'events' %}on{% endif %}">Webhooks</a>
+  <a href="{% url 'ledger' %}" class="{% if page == 'ledger' %}on{% endif %}">Ledger</a>
+  <a href="{% url 'developers' %}" class="{% if page == 'developers' %}on{% endif %}">Développeurs</a>
+  <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn ghost sm" style="margin:12px">Déconnexion</button></form>
+</nav>
+<main class="main">
+  {% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+  {% block dash %}{% endblock %}
+</main></div>
+{% endblock %}

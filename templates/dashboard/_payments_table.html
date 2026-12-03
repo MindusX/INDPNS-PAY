@@ -1,0 +1,5 @@
+{% load pay_extras %}
+{% if payments %}<div class="scroll"><table><tr><th>ID</th><th>Montant</th><th>Statut</th><th>Référence</th><th>Date</th></tr>
+{% for p in payments %}<tr><td><a href="{% url 'payment_detail' p.id %}">{{ p.id|truncatechars:16 }}</a></td><td>{{ p.amount|money:p.currency }}</td>
+<td><span class="pill {{ p.status|badge }}">{{ p.status }}</span></td><td>{{ p.reference|default:"—" }}</td><td>{{ p.created_at|date:"d/m/Y H:i" }}</td></tr>{% endfor %}</table></div>
+{% else %}<div class="card empty">Aucun paiement pour l'instant. <a href="{% url 'payment_new' %}">Créez votre premier lien de paiement.</a></div>{% endif %}

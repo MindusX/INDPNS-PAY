@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Sécurité{% endblock %}
+{% block content %}<section class="block"><div class="wrap">
+<h1>Sécurité</h1>
+<div class="grid g2">
+ <div class="card"><h3>Données de carte</h3><p class="muted">Aucun PAN ni CVV n'est stocké. Seuls les 4 derniers chiffres sont conservés ; la saisie se fait sur la page hébergée du partenaire.</p></div>
+ <div class="card"><h3>Clés API</h3><p class="muted">Stockées sous forme de hash SHA-256, affichées une seule fois, révocables.</p></div>
+ <div class="card"><h3>Webhooks</h3><p class="muted">Signature HMAC-SHA256, horodatage, identifiant d'événement et retries bornés.</p></div>
+ <div class="card"><h3>Traçabilité</h3><p class="muted">Ledger immuable en double entrée et journal d'audit des actions sensibles.</p></div>
+</div></div></section>{% endblock %}
