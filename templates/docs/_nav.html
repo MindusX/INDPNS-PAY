@@ -1,0 +1,1 @@
+{% for group, items in docs_nav %}<strong>{{ group }}</strong>{% for s, t in items %}<a href="{% url 'docs_page' s %}"{% if s == slug %} aria-current="page"{% endif %}>{{ t }}</a>{% endfor %}{% endfor %}

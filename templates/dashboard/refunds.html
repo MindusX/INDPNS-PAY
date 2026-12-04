@@ -1,6 +1,8 @@
 {% extends "dashboard/base.html" %}{% load pay_extras %}{% block title %}Remboursements{% endblock %}
-{% block dash %}<h2>Remboursements</h2>
-{% if refunds %}<div class="scroll"><table><tr><th>ID</th><th>Paiement</th><th class="num">Montant</th><th>Statut</th><th>Motif</th><th>Date</th></tr>
+{% block dash %}
+<div class="pg-head"><div><h1 class="pg-title">Remboursements</h1><p class="pg-sub">Historique des remboursements totaux et partiels.</p></div></div>
+{% if refunds %}<div class="panel"><div class="scroll"><table class="tbl"><tr><th>ID</th><th>Paiement</th><th class="num">Montant</th><th>Statut</th><th>Motif</th><th>Date</th></tr>
 {% for r in refunds %}<tr><td>{{ r.id|truncatechars:14 }}</td><td><a href="{% url 'payment_detail' r.payment_id %}">{{ r.payment_id|truncatechars:14 }}</a></td><td class="num">{{ r.amount|money:r.payment.currency }}</td>
-<td><span class="pill {{ r.status|badge }}">{{ r.status }}</span></td><td>{{ r.reason|default:"—" }}</td><td>{{ r.created_at|date:"d/m/Y H:i" }}</td></tr>{% endfor %}</table></div>
-{% include "dashboard/_pager.html" with items=refunds %}{% else %}<div class="card empty">Aucun remboursement.</div>{% endif %}{% endblock %}
+<td><span class="pill {{ r.status|badge }}">{{ r.status }}</span></td><td>{{ r.reason|default:"—" }}</td><td>{{ r.created_at|date:"d/m/Y H:i" }}</td></tr>{% endfor %}</table></div></div>
+{% include "dashboard/_pager.html" with items=refunds %}{% else %}<div class="empty"><strong>Aucun remboursement</strong>Les remboursements effectués depuis le détail d'un paiement apparaîtront ici.</div>{% endif %}
+{% endblock %}

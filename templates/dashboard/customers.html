@@ -1,5 +1,7 @@
 {% extends "dashboard/base.html" %}{% load pay_extras %}{% block title %}Clients{% endblock %}
-{% block dash %}<h2>Clients</h2><p class="muted small">Regroupés par e-mail renseigné sur les paiements.</p>
-{% if rows %}<div class="scroll"><table><tr><th>E-mail</th><th>Devise</th><th class="num">Paiements</th><th class="num">Total payé</th><th>Dernier paiement</th></tr>
-{% for r in rows %}<tr><td>{{ r.customer_email }}</td><td>{{ r.currency }}</td><td class="num">{{ r.n }}</td><td class="num">{{ r.total|default:0|money:r.currency }}</td><td>{{ r.last|date:"d/m/Y H:i" }}</td></tr>{% endfor %}</table></div>
-{% include "dashboard/_pager.html" with items=rows %}{% else %}<div class="card empty">Aucun client pour l'instant. Renseignez l'e-mail du client lors de la création d'un paiement.</div>{% endif %}{% endblock %}
+{% block dash %}
+<div class="pg-head"><div><h1 class="pg-title">Clients</h1><p class="pg-sub">Regroupés par e-mail renseigné sur les paiements.</p></div></div>
+{% if rows %}<div class="panel"><div class="scroll"><table class="tbl"><tr><th>E-mail</th><th>Devise</th><th class="num">Paiements</th><th class="num">Total payé</th><th>Dernier paiement</th></tr>
+{% for r in rows %}<tr><td>{{ r.customer_email }}</td><td>{{ r.currency }}</td><td class="num">{{ r.n }}</td><td class="num">{{ r.total|default:0|money:r.currency }}</td><td>{{ r.last|date:"d/m/Y H:i" }}</td></tr>{% endfor %}</table></div></div>
+{% include "dashboard/_pager.html" with items=rows %}{% else %}<div class="empty"><strong>Aucun client pour l'instant</strong>Renseignez l'e-mail du client lors de la création d'un paiement.</div>{% endif %}
+{% endblock %}

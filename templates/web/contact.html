@@ -1,10 +1,13 @@
-{% extends "base.html" %}{% block title %}Contact{% endblock %}
-{% block content %}<section class="block"><div class="wrap grid g2">
-<div><h1>Contact</h1><p class="muted">Ouverture de compte, partenariat, support technique ou conformité : écrivez-nous, nous répondons par e-mail.</p>
-<div class="card"><h3>Avant de nous écrire</h3><p class="muted small">Pour un incident technique, indiquez l'en-tête <code>X-Correlation-Id</code> de la réponse API. N'envoyez jamais de clé secrète ni de numéro de carte.</p></div></div>
+{% extends "base_public.html" %}{% block title %}Contact{% endblock %}
+{% block kicker %}Contact{% endblock %}
+{% block heading %}Parlons de votre projet{% endblock %}
+{% block lead %}Ouverture de compte, partenariat, support technique ou conformité : écrivez-nous, nous répondons par e-mail.{% endblock %}
+{% block content %}<section class="sx-sec tight"><div class="sx-wrap"><div class="sx-split">
+<div><div class="card"><h3>Avant de nous écrire</h3><p class="muted small">Pour un incident technique, indiquez l'en-tête <code>X-Correlation-Id</code> de la réponse API. N'envoyez jamais de clé secrète ni de numéro de carte.</p></div>
+<div class="card" style="margin-top:20px"><h3>Besoin de réponses rapides ?</h3><p class="muted small">La <a href="{% url 'faq' %}">FAQ</a> et la <a href="{% url 'docs' %}">documentation</a> répondent à la plupart des questions d'intégration.</p></div></div>
 <form method="post" class="form card">{% csrf_token %}
 {{ form.non_field_errors }}
 <div style="position:absolute;left:-9999px" aria-hidden="true">{{ form.website }}</div>
-{% for f in form.visible_fields %}{% if f.name != 'website' %}<label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}{% endif %}{% endfor %}
-<p style="margin-top:14px"><button class="btn" type="submit">Envoyer</button></p></form>
-</div></section>{% endblock %}
+{% for f in form.visible_fields %}{% if f.name != 'website' %}<label for="{{ f.id_for_label }}"{% if forloop.first %} style="margin-top:0"{% endif %}>{{ f.label }}</label>{{ f }}{{ f.errors }}{% endif %}{% endfor %}
+<p style="margin-top:22px"><button class="btn" type="submit">Envoyer</button></p></form>
+</div></div></section>{% endblock %}

@@ -1,6 +1,8 @@
 {% extends "dashboard/base.html" %}{% block title %}Événement{% endblock %}
-{% block dash %}<p class="small"><a href="{% url 'events' %}">← Événements</a></p><h2>{{ e.type }}</h2>
-<dl class="kv"><dt>ID</dt><dd>{{ e.id }}</dd><dt>Statut</dt><dd>{{ e.status }}</dd><dt>Tentatives</dt><dd>{{ e.attempts }}</dd>
-<dt>Dernier code</dt><dd>{{ e.last_status_code|default:"—" }}</dd><dt>Erreur</dt><dd>{{ e.last_error|default:"—" }}</dd><dt>Créé</dt><dd>{{ e.created_at|date:"d/m/Y H:i:s" }}</dd></dl>
-<h3 class="mt">Corps envoyé</h3><div class="code">{{ body }}</div>
-{% if e.status != 'delivered' %}<form method="post" action="{% url 'event_replay' e.id %}" class="mt">{% csrf_token %}<button class="btn sm">Rejouer la livraison</button></form>{% endif %}{% endblock %}
+{% block dash %}
+<div class="pg-head"><div><a class="pg-back" href="{% url 'events' %}">← Événements</a><h1 class="pg-title">{{ e.type }}</h1><p class="pg-sub">{{ e.id }}</p></div>
+  {% if e.status != 'delivered' %}<form method="post" action="{% url 'event_replay' e.id %}" class="pg-actions">{% csrf_token %}<button class="btn">Rejouer la livraison</button></form>{% endif %}</div>
+<div class="panel"><div class="panel-h"><h3>Livraison</h3></div><div class="panel-b"><dl class="kv"><dt>ID</dt><dd>{{ e.id }}</dd><dt>Statut</dt><dd>{{ e.status }}</dd><dt>Tentatives</dt><dd>{{ e.attempts }}</dd>
+<dt>Dernier code</dt><dd>{{ e.last_status_code|default:"—" }}</dd><dt>Erreur</dt><dd>{{ e.last_error|default:"—" }}</dd><dt>Créé</dt><dd>{{ e.created_at|date:"d/m/Y H:i:s" }}</dd></dl></div></div>
+<div class="panel"><div class="panel-h"><h3>Corps envoyé</h3></div><div class="panel-b"><div class="code" style="margin:0">{{ body }}</div></div></div>
+{% endblock %}

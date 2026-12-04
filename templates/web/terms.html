@@ -1,6 +1,7 @@
-{% extends "base.html" %}{% block title %}Conditions d'utilisation{% endblock %}
-{% block content %}<section class="block"><div class="wrap" style="max-width:820px">
-<h1>Conditions d'utilisation</h1>
+{% extends "base_public.html" %}{% block title %}Conditions d'utilisation{% endblock %}
+{% block kicker %}Légal{% endblock %}
+{% block heading %}Conditions d'utilisation{% endblock %}
+{% block content %}<section class="sx-sec tight"><div class="sx-wrap"><div class="sx-prose">
 <div class="alert">Projet de document : il doit être validé par un conseil juridique local avant toute mise en production commerciale.</div>
 <h2>1. Objet</h2><p>INDPNS Pay fournit une couche logicielle (API, tableau de bord, checkout) permettant d'initier et de suivre des paiements traités par des partenaires de paiement agréés.</p>
 <h2>2. Rôle d'INDPNS</h2><p>INDPNS ne reçoit, ne conserve et ne transfère pas de fonds pour le compte de ses clients. Le ledger est un registre comptable interne.</p>
@@ -9,4 +10,5 @@
 <h2>5. Frais</h2><p>Les frais sont publiés sur la page Tarifs. Les frais du partenaire de paiement s'ajoutent selon son contrat.</p>
 <h2>6. Suspension</h2><p>INDPNS peut suspendre un compte en cas de risque de fraude, de non-conformité ou d'exigence réglementaire.</p>
 <h2>7. Contact</h2><p><a href="{% url 'contact' %}">Formulaire de contact</a>.</p>
-</div></section>{% endblock %}
+
+</div></div></section>{% endblock %}

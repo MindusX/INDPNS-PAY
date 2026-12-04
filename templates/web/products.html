@@ -1,7 +1,9 @@
-{% extends "base.html" %}{% block title %}Produits{% endblock %}
-{% block content %}<section class="block"><div class="wrap">
-<p class="kicker">Produits</p><h1>Toute l'infrastructure de paiement, module par module</h1>
-<p class="muted" style="max-width:70ch">Chaque module est indépendant et branché sur des partenaires agréés. Le statut indique ce qui est réellement disponible aujourd'hui.</p>
-<div class="grid g3 mt">{% for slug, p in products %}<a class="card" href="{% url 'product' slug %}" style="color:inherit"><span class="pill {% if 'Disponible' in p.status %}ok{% else %}warn{% endif %}">{{ p.status }}</span>
-<h3 style="margin-top:10px">{{ p.title }}</h3><p class="muted small">{{ p.tagline }}</p></a>{% endfor %}</div>
+{% extends "base_public.html" %}{% block title %}Produits{% endblock %}
+{% block kicker %}Produits{% endblock %}
+{% block heading %}Toute l'infrastructure de paiement, module par module{% endblock %}
+{% block lead %}Chaque module est indépendant et branché sur des partenaires agréés. Le statut indique ce qui est réellement disponible aujourd'hui.{% endblock %}
+{% block content %}<section class="sx-sec tight"><div class="sx-wrap">
+<div class="grid g3">{% for slug, p in products %}<a class="card" href="{% url 'product' slug %}"><span class="pill {% if 'Disponible' in p.status %}ok{% else %}warn{% endif %}">{{ p.status }}</span>
+<h3 style="margin-top:12px">{{ p.title }}</h3><p class="muted small">{{ p.tagline }}</p></a>{% endfor %}</div>
 </div></section>{% endblock %}
+{% block cta %}{% include "partials/_cta.html" %}{% endblock %}

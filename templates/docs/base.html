@@ -1,12 +1,13 @@
-{% extends "base.html" %}{% block title %}{{ doc_title }} — Documentation{% endblock %}
-{% block content %}<section class="block"><div class="wrap docs">
-<nav class="toc" aria-label="Documentation">
-{% for group, items in docs_nav %}<strong>{{ group }}</strong>{% for s, t in items %}<a href="{% url 'docs_page' s %}"{% if s == slug %} style="color:var(--blue);font-weight:600" aria-current="page"{% endif %}>{{ t }}</a>{% endfor %}{% endfor %}
-</nav>
+{% extends "base_public.html" %}{% block title %}{{ doc_title }} — Documentation{% endblock %}
+{% block pagehead_class %}compact{% endblock %}
+{% block crumbs %}<p class="sx-crumbs"><a href="{% url 'docs' %}">Documentation</a></p>{% endblock %}
+{% block kicker %}{{ doc_group }}{% endblock %}
+{% block heading %}{{ doc_title }}{% endblock %}
+{% block content %}<section class="sx-sec tight"><div class="sx-wrap sx-docs">
+<nav class="sx-toc" aria-label="Documentation">{% include "docs/_nav.html" %}</nav>
+<details class="sx-toc-m"><summary>Sommaire de la documentation</summary><nav class="sx-toc in" style="display:block;position:static;max-height:none" aria-label="Documentation (mobile)">{% include "docs/_nav.html" %}</nav></details>
 <article class="doc">
-<p class="kicker">{{ doc_group }}</p>
-<h1>{{ doc_title }}</h1>
 {% block doc %}{% endblock %}
-<div class="pager mt">{% if prev %}<a class="btn ghost sm" href="{% url 'docs_page' prev.0 %}">← {{ prev.1 }}</a>{% else %}<span></span>{% endif %}{% if next %}<a class="btn ghost sm" href="{% url 'docs_page' next.0 %}">{{ next.1 }} →</a>{% endif %}</div>
-<p class="muted small mt">Une erreur ou un manque ? <a href="{% url 'contact' %}">Dites-le-nous</a>.</p>
+<div class="pager" style="margin-top:48px">{% if prev %}<a class="btn ghost sm" href="{% url 'docs_page' prev.0 %}">← {{ prev.1 }}</a>{% else %}<span></span>{% endif %}{% if next %}<a class="btn ghost sm" href="{% url 'docs_page' next.0 %}">{{ next.1 }} →</a>{% endif %}</div>
+<p class="muted small" style="margin-top:20px">Une erreur ou un manque ? <a href="{% url 'contact' %}">Dites-le-nous</a>.</p>
 </article></div></section>{% endblock %}

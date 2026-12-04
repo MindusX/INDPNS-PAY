@@ -1,0 +1,76 @@
+{% extends "base.html" %}{% load static %}{% comment %}
+  =====================================================================
+  FICHIER CENTRAL DES PAGES CONNECTÉES (tableau de bord, compte, etc.).
+  Barre latérale + barre horizontale PROPRES à l'espace sécurisé,
+  distinctes de l'en-tête public. Toute page accessible après connexion
+  doit étendre ce gabarit (directement ou via dashboard/base.html).
+
+  Blocs : title, content, sidebar (vide = sans barre latérale),
+          topcta (bouton « Nouveau lien »), appclass (classe CSS du body).
+  La page active est déduite de l'URL (request.resolver_match.url_name).
+  =====================================================================
+{% endcomment %}
+{% block robots %}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/app.css' %}">{% endblock %}
+{% block bodyclass %}app {% block appclass %}{% endblock %}{% endblock %}
+
+{% block body %}
+<input type="checkbox" id="ap-toggle" class="ap-toggle" tabindex="-1" aria-hidden="true">
+<div class="ap-shell">
+{% block sidebar %}
+{% with m=request.user.merchant n=request.resolver_match.url_name %}
+<aside class="ap-side" aria-label="Navigation du tableau de bord">
+  <a class="ap-brand" href="{% url 'dashboard' %}" aria-label="INDPNS Pay, tableau de bord">indpns<b>pay</b></a>
+  <div class="ap-ws"><span class="av" aria-hidden="true">{{ m.business_name|default:request.user.email|slice:":1"|upper }}</span>
+    <div><div class="nm">{{ m.business_name|default:request.user.email }}</div><div class="st">{% if m %}{{ m.get_status_display }} · {% endif %}{% if LIVE_MODE_ENABLED and m.live_enabled %}Mode live{% else %}Mode test{% endif %}</div></div></div>
+  <nav class="ap-nav">
+    <h4>Activité</h4>
+    <a href="{% url 'dashboard' %}" class="{% if n == 'dashboard' %}on{% endif %}"{% if n == 'dashboard' %} aria-current="page"{% endif %}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>Aperçu</a>
+    <a href="{% url 'payments' %}" class="{% if n == 'payments' or n == 'payment_detail' or n == 'payment_new' %}on{% endif %}"{% if n == 'payments' or n == 'payment_detail' or n == 'payment_new' %} aria-current="page"{% endif %}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>Paiements</a>
+    <a href="{% url 'refunds' %}" class="{% if n == 'refunds' %}on{% endif %}"{% if n == 'refunds' %} aria-current="page"{% endif %}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>Remboursements</a>
+    <a href="{% url 'customers' %}" class="{% if n == 'customers' %}on{% endif %}"{% if n == 'customers' %} aria-current="page"{% endif %}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.9.7 3.2 2.3 3.5 5.2"/></svg>Clients</a>
+    <a href="{% url 'ledger' %}" class="{% if n == 'ledger' %}on{% endif %}"{% if n == 'ledger' %} aria-current="page"{% endif %}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6M9 12h6"/></svg>Ledger</a>
+    <h4>Développeurs</h4>
+    <a href="{% url 'developers' %}" class="{% if n == 'developers' %}on{% endif %}"{% if n == 'developers' %} aria-current="page"{% endif %}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></svg>Clés et webhooks</a>
+    <a href="{% url 'events' %}" class="{% if n == 'events' or n == 'event_detail' %}on{% endif %}"{% if n == 'events' or n == 'event_detail' %} aria-current="page"{% endif %}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Journal des événements</a>
+    <a href="{% url 'docs' %}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Documentation<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <h4>Compte</h4>
+    <a href="{% url 'settings' %}" class="{% if n == 'settings' or n == 'password_change' %}on{% endif %}"{% if n == 'settings' or n == 'password_change' %} aria-current="page"{% endif %}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Paramètres</a>
+    <a href="{% url 'audit' %}" class="{% if n == 'audit' %}on{% endif %}"{% if n == 'audit' %} aria-current="page"{% endif %}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Journal d'audit</a>
+  </nav>
+  <div class="ap-sidefoot">
+    <div class="ap-help"><strong>Besoin d'aide ?</strong>Consultez le <a href="{% url 'docs_page' 'quickstart' %}" target="_blank" rel="noopener">démarrage rapide</a> ou <a href="{% url 'contact' %}" target="_blank" rel="noopener">écrivez-nous</a>.</div>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="ap-logout" type="submit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 8l4 4-4 4M20 12H9"/></svg>Déconnexion</button></form>
+  </div>
+</aside>
+{% endwith %}
+{% endblock %}
+
+  <div class="ap-main">
+    {# ---------- BARRE HORIZONTALE DE L'ESPACE CONNECTÉ ---------- #}
+    <header class="ap-top">
+      <label for="ap-toggle" class="ap-burger" role="button" tabindex="0" aria-label="Ouvrir le menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></label>
+      <a class="ap-toplogo" href="{% url 'dashboard' %}">indpns<b>pay</b></a>
+      <form class="ap-search" action="{% url 'payments' %}" method="get" role="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" placeholder="Rechercher un paiement…" aria-label="Rechercher un paiement"></form>
+      <span class="ap-spacer"></span>
+      <div class="ap-actions">
+        <span class="ap-mode{% if LIVE_MODE_ENABLED and request.user.merchant.live_enabled %} live{% endif %}">{% if LIVE_MODE_ENABLED and request.user.merchant.live_enabled %}Live{% else %}Mode test{% endif %}</span>
+        {% block topcta %}<a class="btn sm" href="{% url 'payment_new' %}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Nouveau lien</span></a>{% endblock %}
+        <details class="ap-dd"><summary class="ap-icon" aria-label="Plateformes INDPNS" title="Plateformes INDPNS"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg></summary>
+          <div class="ap-menu ap-eco"><div class="hd"><strong>Écosystème INDPNS</strong><span>Vos autres plateformes</span></div>
+            {% for e in ECOSYSTEM %}<a href="{{ e.url }}" target="_blank" rel="noopener"><span class="dot">{{ e.abbr }}</span><span>{{ e.name }}<small>{{ e.host }}</small></span></a>{% endfor %}</div></details>
+        <details class="ap-dd ap-user"><summary aria-label="Menu du compte"><span class="av">{{ request.user.email|slice:":1"|upper }}</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="ap-menu"><div class="hd"><strong>{{ request.user.merchant.business_name|default:"Mon compte" }}</strong><span>{{ request.user.email }}</span></div>
+            <a href="{% url 'settings' %}">Paramètres</a><a href="{% url 'password_change' %}">Changer le mot de passe</a><a href="{% url 'audit' %}">Journal d'audit</a>
+            <a href="{% url 'docs' %}" target="_blank" rel="noopener">Documentation</a><a href="{% url 'home' %}">Site public</a><hr>
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Déconnexion</button></form></div></details>
+      </div>
+    </header>
+    <main class="ap-content" id="contenu">
+      {% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <label for="ap-toggle" class="ap-backdrop" aria-hidden="true"></label>
+</div>
+{% endblock %}

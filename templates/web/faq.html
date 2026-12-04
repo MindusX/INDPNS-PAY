@@ -1,5 +1,7 @@
-{% extends "base.html" %}{% block title %}FAQ{% endblock %}
-{% block content %}<section class="block"><div class="wrap faq" style="max-width:820px"><p class="kicker">FAQ</p><h1>Questions fréquentes</h1>
+{% extends "base_public.html" %}{% block title %}FAQ{% endblock %}
+{% block kicker %}FAQ{% endblock %}
+{% block heading %}Questions fréquentes{% endblock %}
+{% block content %}<section class="sx-sec tight"><div class="sx-wrap"><div class="faq" style="max-width:860px">
 <details><summary>INDPNS Pay détient-il mes fonds ?</summary><p class="muted">Non. Les fonds sont traités par un partenaire de paiement agréé. Le ledger INDPNS est un registre comptable interne, pas un compte bancaire.</p></details>
 <details><summary>Puis-je encaisser de l'argent réel aujourd'hui ?</summary><p class="muted">Pas encore. Le mode live s'ouvre après vérification de votre entreprise, contrat avec un partenaire agréé et avis juridique. La sandbox est disponible immédiatement.</p></details>
 <details><summary>Combien coûte INDPNS Pay ?</summary><p class="muted">Les frais de service INDPNS sont affichés sur la page Tarifs. Les frais du partenaire de paiement dépendent du pays, du moyen de paiement et du contrat, et seront publiés avant toute activation live.</p></details>
@@ -16,4 +18,5 @@
 <details><summary>Comment ajouter un autre prestataire de paiement ?</summary><p class="muted">En écrivant un adaptateur (une classe) et en l'enregistrant. Voir la documentation Adaptateurs de prestataires.</p></details>
 <details><summary>Y a-t-il un SLA ?</summary><p class="muted">Les objectifs (99,9 % de disponibilité API/tableau de bord, hors dépendances tierces) sont des cibles de conception, pas des garanties. Un SLA sera défini par contrat.</p></details>
 <details><summary>Comment contacter le support ?</summary><p class="muted">Via la page Contact. Indiquez l'en-tête X-Correlation-Id pour un incident API.</p></details>
-<p class="mt">Une autre question ? <a href="{% url 'contact' %}">Contactez-nous</a>.</p></div></section>{% endblock %}
+<p class="mt">Une autre question ? <a href="{% url 'contact' %}">Contactez-nous</a>.</p></div></div></section>{% endblock %}
+{% block cta %}{% include "partials/_cta.html" %}{% endblock %}

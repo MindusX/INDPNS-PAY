@@ -1,2 +1,6 @@
-{% extends "base.html" %}{% block title %}Page introuvable{% endblock %}
-{% block content %}<div class="wrap"><div class="auth card center"><h1>404</h1><p class="muted">Cette page n'existe pas.</p><a class="btn" href="{% url 'home' %}">Retour à l'accueil</a></div></div>{% endblock %}
+{% extends "base_public.html" %}{% block title %}Page introuvable{% endblock %}
+{% block hero %}{% endblock %}
+{% block content %}<section class="sx-auth"><div class="sx-ribbon" aria-hidden="true"></div><div class="sx-wrap"><div class="sx-auth-in">
+<div class="sx-err"><p class="big">404</p><h1 style="font-weight:500">Cette page n'existe pas.</h1><p class="muted">Le lien est peut-être incorrect ou la page a été déplacée.</p>
+<p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="sx-btn" href="{% url 'home' %}">Retour à l'accueil</a><a class="sx-btn out" href="{% url 'docs' %}">Documentation</a></p></div>
+</div></div></section>{% endblock %}

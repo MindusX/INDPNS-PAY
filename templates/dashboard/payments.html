@@ -1,10 +1,13 @@
 {% extends "dashboard/base.html" %}{% block title %}Paiements{% endblock %}
-{% block dash %}<div class="toolbar"><h2 style="margin:0" class="grow">Paiements</h2><a class="btn sm" href="{% url 'payment_new' %}">Nouveau lien</a>
-<a class="btn ghost sm" href="?{% if qs %}{{ qs }}&{% endif %}export=csv">Exporter CSV</a></div>
-<form method="get" class="toolbar" role="search">
-<input class="grow" type="search" name="q" value="{{ q }}" placeholder="Rechercher : ID, référence, e-mail" aria-label="Rechercher">
+{% block dash %}
+<div class="pg-head"><div><h1 class="pg-title">Paiements</h1><p class="pg-sub">Recherchez, filtrez et exportez les paiements de votre compte.</p></div>
+  <div class="pg-actions"><a class="btn ghost" href="?{% if qs %}{{ qs }}&{% endif %}export=csv">Exporter CSV</a><a class="btn" href="{% url 'payment_new' %}">Nouveau lien</a></div></div>
+<div class="panel">
+<form method="get" class="filters" role="search">
+<div class="grow"><input type="search" name="q" value="{{ q }}" placeholder="Rechercher : ID, référence, e-mail" aria-label="Rechercher"></div>
 <select name="status" aria-label="Statut"><option value="">Tous les statuts</option>{% for s in statuses %}<option {% if s == status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
 <select name="currency" aria-label="Devise"><option value="">Toutes devises</option>{% for c in currencies %}<option {% if c == cur %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
 <button class="btn sm">Filtrer</button></form>
-{% include "dashboard/_payments_table.html" with payments=payments %}
-{% include "dashboard/_pager.html" with items=payments %}{% endblock %}
+{% include "dashboard/_payments_table.html" with payments=payments %}</div>
+{% include "dashboard/_pager.html" with items=payments %}
+{% endblock %}

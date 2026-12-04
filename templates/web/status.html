@@ -1,10 +1,13 @@
-{% extends "base.html" %}{% block title %}État des services{% endblock %}
-{% block content %}<section class="block"><div class="wrap">
-<h1>État des services</h1>
+{% extends "base_public.html" %}{% block title %}État des services{% endblock %}
+{% block kicker %}Statut{% endblock %}
+{% block heading %}État des services{% endblock %}
+{% block lead %}Disponibilité d'INDPNS Pay et de ses composants.{% endblock %}
+{% block content %}<section class="sx-sec tight"><div class="sx-wrap" style="max-width:900px">
 <div class="scroll"><table><tr><th>Composant</th><th>État</th></tr>
 <tr><td>API et tableau de bord</td><td><span class="pill ok">Opérationnel</span></td></tr>
 <tr><td>Livraison des webhooks</td><td>{% if pending > 50 %}<span class="pill warn">Retard : {{ pending }} en attente</span>{% else %}<span class="pill ok">Opérationnel</span>{% endif %}</td></tr>
 <tr><td>Partenaire de paiement (sandbox)</td><td><span class="pill ok">Opérationnel</span></td></tr>
 <tr><td>Partenaires de paiement live</td><td><span class="pill warn">Non activés</span></td></tr></table></div>
 <p class="muted small">La disponibilité des partenaires est publiée séparément de celle d'INDPNS.</p>
+
 </div></section>{% endblock %}

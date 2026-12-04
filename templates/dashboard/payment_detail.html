@@ -1,24 +1,26 @@
 {% extends "dashboard/base.html" %}{% load pay_extras %}{% block title %}Paiement {{ p.id }}{% endblock %}
-{% block dash %}<p class="small"><a href="{% url 'payments' %}">← Paiements</a></p>
-<h2>{{ p.amount|money:p.currency }} <span class="pill {{ p.status|badge }}">{{ p.status }}</span></h2>
-<p class="muted small">{{ p.id }} · créé le {{ p.created_at|date:"d/m/Y H:i" }}</p>
-<div class="grid g2">
-<div class="card"><h3>Détails</h3><dl class="kv">
+{% block dash %}
+<div class="pg-head"><div><a class="pg-back" href="{% url 'payments' %}">← Paiements</a>
+  <h1 class="pg-title">{{ p.amount|money:p.currency }} <span class="pill {{ p.status|badge }}" style="vertical-align:middle;margin-left:6px">{{ p.status }}</span></h1>
+  <p class="pg-sub">{{ p.id }} · créé le {{ p.created_at|date:"d/m/Y H:i" }}</p></div></div>
+<div class="cols">
+<div class="panel"><div class="panel-h"><h3>Détails</h3></div><div class="panel-b"><dl class="kv">
 <dt>Référence</dt><dd>{{ p.reference|default:"—" }}</dd><dt>Description</dt><dd>{{ p.description|default:"—" }}</dd>
 <dt>Client</dt><dd>{{ p.customer_email|default:"—" }}</dd><dt>PSP</dt><dd>{{ p.provider }} {{ p.provider_ref }}</dd>
 {% if p.failure_code %}<dt>Échec</dt><dd><strong>{{ p.failure_code }}</strong></dd>{% endif %}
 <dt>Frais INDPNS</dt><dd>{{ p.fee_amount|money:p.currency }}</dd><dt>Net marchand</dt><dd>{{ p.net_amount|money:p.currency }}</dd>
-<dt>Remboursé</dt><dd>{{ p.refunded_amount|money:p.currency }}</dd></dl></div>
-<div class="card"><h3>Lien de paiement</h3>{% if cancelable %}<p><a href="{{ url }}" target="_blank" rel="noopener">Ouvrir le checkout</a></p>
-<div class="code wrapl">{{ url }}</div>
-<form method="post" action="{% url 'payment_cancel' p.id %}" style="margin-top:12px">{% csrf_token %}<button class="btn ghost sm" onclick="return confirm('Annuler ce paiement ?')">Annuler le paiement</button></form>
-{% else %}<p class="muted">Non disponible dans cet état.</p>{% endif %}</div></div>
-{% if p.refundable %}<div class="card mt"><h3>Rembourser</h3>
-<form method="post" action="{% url 'payment_refund' p.id %}" class="form" style="max-width:420px">{% csrf_token %}
-<label for="ra">Montant (vide = solde restant : {{ p.refundable|money:p.currency }})</label><input id="ra" name="amount" inputmode="decimal">
-<label for="rr">Motif</label><input id="rr" name="reason"><p style="margin-top:12px"><button class="btn danger sm" type="submit" onclick="return confirm('Confirmer le remboursement ?')">Rembourser</button></p></form></div>{% endif %}
-<h3 class="mt">Chronologie</h3>
+<dt>Remboursé</dt><dd>{{ p.refunded_amount|money:p.currency }}</dd></dl></div></div>
+<div class="panel"><div class="panel-h"><h3>Lien de paiement</h3></div><div class="panel-b">{% if cancelable %}<p><a href="{{ url }}" target="_blank" rel="noopener">Ouvrir le checkout ↗</a></p>
+<div class="secret">{{ url }}</div>
+<form method="post" action="{% url 'payment_cancel' p.id %}" style="margin-top:16px">{% csrf_token %}<button class="btn ghost sm" onclick="return confirm('Annuler ce paiement ?')">Annuler le paiement</button></form>
+{% else %}<p class="muted" style="margin:0">Non disponible dans cet état.</p>{% endif %}</div></div>
+</div>
+{% if p.refundable %}<div class="panel"><div class="panel-h"><h3>Rembourser</h3></div><div class="panel-b">
+<form method="post" action="{% url 'payment_refund' p.id %}" class="form" style="max-width:440px">{% csrf_token %}
+<label for="ra" style="margin-top:0">Montant (vide = solde restant : {{ p.refundable|money:p.currency }})</label><input id="ra" name="amount" inputmode="decimal">
+<label for="rr">Motif</label><input id="rr" name="reason"><p style="margin-top:18px"><button class="btn danger sm" type="submit" onclick="return confirm('Confirmer le remboursement ?')">Rembourser</button></p></form></div></div>{% endif %}
+<div class="panel"><div class="panel-h"><h3>Chronologie</h3></div><div class="panel-b">
 <ul class="timeline">{% for a in attempts %}<li>Tentative {{ a.status }}{% if a.card_last4 %} — carte •••• {{ a.card_last4 }}{% endif %}{% if a.failure_code %} ({{ a.failure_code }}){% endif %} <span class="muted small">{{ a.created_at|date:"H:i:s" }}</span></li>{% endfor %}
 {% for r in refunds %}<li>Remboursement {{ r.id|truncatechars:14 }} : {{ r.amount|money:p.currency }} ({{ r.status }})</li>{% endfor %}
-{% for e in events %}<li><a href="{% url 'event_detail' e.id %}">{{ e.type }}</a> <span class="pill {{ e.status|badge }}">{{ e.status }}</span> <span class="muted small">{{ e.created_at|date:"H:i:s" }}</span></li>{% endfor %}</ul>
+{% for e in events %}<li><a href="{% url 'event_detail' e.id %}">{{ e.type }}</a> <span class="pill {{ e.status|badge }}">{{ e.status }}</span> <span class="muted small">{{ e.created_at|date:"H:i:s" }}</span></li>{% endfor %}</ul></div></div>
 {% endblock %}

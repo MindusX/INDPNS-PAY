@@ -1,10 +1,12 @@
-{% extends "base.html" %}{% block title %}Confidentialité{% endblock %}
-{% block content %}<section class="block"><div class="wrap" style="max-width:820px">
-<h1>Politique de confidentialité</h1>
+{% extends "base_public.html" %}{% block title %}Confidentialité{% endblock %}
+{% block kicker %}Légal{% endblock %}
+{% block heading %}Politique de confidentialité{% endblock %}
+{% block content %}<section class="sx-sec tight"><div class="sx-wrap"><div class="sx-prose">
 <div class="alert">Projet de document : à faire valider par un conseil juridique (bases légales, durées de conservation, transferts transfrontaliers).</div>
 <h2>Données collectées</h2><p>Compte marchand (e-mail, nom de l'entreprise, pays), données de paiement non sensibles (montants, références, e-mail client, quatre derniers chiffres de carte), journaux techniques et d'audit.</p>
 <h2>Ce que nous ne stockons pas</h2><p>Numéros de carte complets et codes de sécurité (CVV).</p>
 <h2>Finalités</h2><p>Fournir le service, prévenir la fraude, respecter les obligations de conformité, assurer le support.</p>
 <h2>Partage</h2><p>Avec les partenaires de paiement strictement nécessaires à l'exécution des paiements, et les autorités lorsque la loi l'exige.</p>
 <h2>Vos droits</h2><p>Accès, rectification, suppression et opposition : <a href="{% url 'contact' %}">contactez-nous</a>.</p>
-</div></section>{% endblock %}
+
+</div></div></section>{% endblock %}

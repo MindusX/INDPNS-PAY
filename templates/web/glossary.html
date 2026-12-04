@@ -1,5 +1,8 @@
-{% extends "base.html" %}{% block title %}Glossaire{% endblock %}
-{% block content %}<section class="block"><div class="wrap" style="max-width:860px"><p class="kicker">Glossaire</p><h1>Glossaire</h1>
+{% extends "base_public.html" %}{% block title %}Glossaire{% endblock %}
+{% block kicker %}Glossaire{% endblock %}
+{% block heading %}Les mots du paiement{% endblock %}
+{% block lead %}Les termes techniques et réglementaires utilisés dans la documentation et sur le site.{% endblock %}
+{% block content %}<section class="sx-sec tight"><div class="sx-wrap" style="max-width:960px">
 <div class="scroll"><table><tr><th>Terme</th><th>Définition</th></tr>
 <tr><td><strong>Acquéreur (acquirer)</strong></td><td>Prestataire qui permet à un marchand d'accepter les paiements et assure le lien avec les réseaux.</td></tr>
 <tr><td><strong>AML / CFT</strong></td><td>Lutte contre le blanchiment d'argent et le financement du terrorisme.</td></tr>
@@ -20,4 +23,5 @@
 <tr><td><strong>Sandbox</strong></td><td>Environnement de test sans argent réel.</td></tr>
 <tr><td><strong>Unités mineures</strong></td><td>Plus petite subdivision d'une devise (centimes) : 2500 = 25,00.</td></tr>
 <tr><td><strong>Webhook</strong></td><td>Notification serveur-à-serveur d'un événement, à authentifier et traiter de manière idempotente.</td></tr>
-</table></div></div></section>{% endblock %}
+</table></div>
+</div></section>{% endblock %}

@@ -1,0 +1,65 @@
+INDPNS Pay — Mise à jour complète du frontend (décembre 2026)
+================================================================
+
+OBJECTIF
+  Toutes les pages ont maintenant exactement le style de la page d'accueil.
+  - Pages PUBLIQUES (sans connexion) : une seule barre horizontale + un seul pied de page,
+    définis dans UN fichier central : templates/base_public.html
+  - Pages SÉCURISÉES (après connexion) : leur propre barre latérale + leur propre barre
+    horizontale, définies dans UN fichier central : templates/base_app.html
+  - Un seul design system partagé : static/css/site.css
+
+INSTALLATION
+  1. Copiez le contenu de cette archive dans votre projet, en conservant les chemins
+     (les fichiers existants du même nom sont remplacés).
+  2. Aucune migration, aucun nouveau paquet Python.
+  3. En production : python manage.py collectstatic (déjà fait par entrypoint.sh), puis redémarrer.
+  4. Facultatif (nettoyage) : static/css/pay.css n'est plus utilisé, vous pouvez le supprimer.
+
+LES FICHIERS CENTRAUX
+  templates/base.html          Squelette HTML commun (head, polices système, CSS/JS centraux, favicon)
+  templates/base_public.html   En-tête public + bandeau de titre + pied de page. TOUTE page publique l'étend.
+  templates/base_app.html      Coque de l'espace connecté : barre latérale + barre horizontale
+  templates/dashboard/base.html  Pont : les pages du tableau de bord remplissent {% block dash %}
+  templates/docs/base.html     Documentation : sommaire + article (les 23 pages de contenu sont inchangées)
+  templates/partials/_cta.html Appel à l'action final réutilisable
+  static/css/site.css          Design system central (couleurs, boutons, cartes, tableaux, formulaires, en-tête, pied de page)
+  static/css/app.css           Espace connecté (barre latérale, barre du haut, KPI, panneaux)
+  static/css/home.css          Uniquement ce qui est propre à l'accueil
+  static/css/checkout.css      Page de paiement hébergée
+  static/js/site.js            Menus, tiroir mobile, bouton « Copier » sur les blocs de code, animations
+  static/js/home.js            Compteur de l'accueil
+
+CRÉER UNE NOUVELLE PAGE PUBLIQUE (3 lignes)
+  {% extends "base_public.html" %}
+  {% block title %}Ma page{% endblock %}
+  {% block kicker %}Section{% endblock %}{% block heading %}Mon titre{% endblock %}{% block lead %}Sous-titre{% endblock %}
+  {% block content %}<section class="sx-sec tight"><div class="sx-wrap"> ... </div></section>{% endblock %}
+  -> elle reçoit automatiquement la même barre horizontale et le même pied de page que l'accueil.
+
+CRÉER UNE NOUVELLE PAGE CONNECTÉE
+  {% extends "dashboard/base.html" %}
+  {% block title %}Ma page{% endblock %}
+  {% block dash %}<div class="pg-head"><div><h1 class="pg-title">Titre</h1></div></div> ... {% endblock %}
+  -> la page active de la barre latérale est déduite de l'URL (request.resolver_match.url_name).
+     Pour ajouter un lien au menu : templates/base_app.html.
+
+ÉCOSYSTÈME INDPNS (plateformes en ligne)
+  Les liens vers indpns.com, market.indpns.com, cloud.indpns.com et forge.indpns.com sont définis
+  UNE SEULE FOIS dans apps/web/context.py (liste ECOSYSTEM). Ils alimentent :
+  le pied de page public, le bandeau de l'accueil et le menu « plateformes » de l'espace connecté.
+  Corrigez un domaine à cet endroit pour le changer partout.
+
+CHOIX À CONNAÎTRE
+  - La page de paiement hébergée (checkout/pay.html, result.html) garde une mise en page sans barre de
+    navigation : c'est la page que voit le CLIENT du marchand, elle doit rester concentrée sur le paiement.
+    Elle utilise le même design (couleurs, boutons, champs). Pour lui donner l'en-tête public, remplacez
+    {% extends "base.html" %} par {% extends "base_public.html" %}.
+  - Les pages 500.html est volontairement autonome (aucun fichier externe) pour s'afficher même en cas de panne.
+  - Onboarding (/onboarding/) : barre horizontale de l'espace connecté, sans barre latérale (le compte
+    marchand n'existe pas encore).
+  - Les textes d'accueil « Prévu » concernant l'intégration de Pay dans Market / Forge / Cloud n'ont pas été
+    modifiés : adaptez-les si ces intégrations sont désormais actives.
+
+FICHIER PYTHON MODIFIÉ
+  apps/web/context.py (ajout de la variable ECOSYSTEM). Aucune autre modification de code serveur.

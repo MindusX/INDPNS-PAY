@@ -1,25 +1,24 @@
 {% extends "dashboard/base.html" %}{% load pay_extras %}{% block title %}Aperçu{% endblock %}
 {% block dash %}
-<h2>Bonjour, {{ merchant.business_name }}</h2>
-<p><span class="pill {{ merchant.status|badge }}">{{ merchant.get_status_display }}</span> <span class="pill">Mode test</span></p>
+<div class="pg-head"><div><h1 class="pg-title">Bonjour, {{ merchant.business_name }}</h1>
+  <div class="pg-meta"><span class="pill {{ merchant.status|badge }}">{{ merchant.get_status_display }}</span><span class="pill brand">Mode test</span></div></div>
+  <div class="pg-actions"><a class="btn ghost" href="{% url 'docs_page' 'quickstart' %}" target="_blank" rel="noopener">Démarrage rapide</a><a class="btn" href="{% url 'payment_new' %}">Créer un lien de paiement</a></div></div>
 {% for a in alerts %}<div class="alert">{{ a }}</div>{% endfor %}
-{% if steps_done < 5 %}<div class="card" style="margin-bottom:20px"><h3>Premiers pas — {{ steps_done }}/5</h3>
-<div style="background:var(--border);border-radius:99px;height:8px;overflow:hidden;margin-bottom:12px"><div style="width:{{ steps_pct }}%;height:100%;background:var(--blue)"></div></div>
-<ul style="list-style:none;padding:0;margin:0">{% for label, ok, link in steps %}<li style="padding:3px 0">{% if ok %}<span class="pill ok">Fait</span>{% else %}<span class="pill warn">À faire</span>{% endif %} {% if link and not ok %}<a href="{% url link %}">{{ label }}</a>{% else %}{{ label }}{% endif %}</li>{% endfor %}</ul>
-<p class="small muted" style="margin:10px 0 0"><a href="{% url 'docs_page' 'quickstart' %}">Ouvrir le guide de démarrage rapide →</a></p></div>{% endif %}
-<div class="grid g4">
- <div class="card"><div class="muted small">Volume (30 jours)</div>
-  {% for v in volume %}<div class="stat">{{ v.total|money:v.currency }}</div><div class="muted small">{{ v.n }} paiement{{ v.n|pluralize }}</div>{% empty %}<div class="stat">0</div>{% endfor %}</div>
- <div class="card"><div class="muted small">Taux de succès</div><div class="stat">{% if success_rate is not None %}{{ success_rate }} %{% else %}—{% endif %}</div><div class="muted small">{{ ok }} réussis · {{ ko }} échoués</div></div>
- <div class="card"><div class="muted small">Frais INDPNS (30 j)</div><div class="stat">{{ fees }}</div><div class="muted small">unités mineures</div></div>
- <div class="card"><div class="muted small">Action rapide</div><p style="margin-top:8px"><a class="btn sm" href="{% url 'payment_new' %}">Créer un lien de paiement</a></p></div>
+{% if steps_done < 5 %}<div class="panel"><div class="panel-h"><h2>Premiers pas — {{ steps_done }}/5</h2><a class="small" href="{% url 'docs_page' 'quickstart' %}">Ouvrir le guide de démarrage rapide →</a></div>
+<div class="panel-b"><div class="progress"><i style="width:{{ steps_pct }}%"></i></div>
+<ul class="todo">{% for label, ok, link in steps %}<li>{% if ok %}<span class="pill ok">Fait</span>{% else %}<span class="pill warn">À faire</span>{% endif %} {% if link and not ok %}<a href="{% url link %}">{{ label }}</a>{% else %}{{ label }}{% endif %}</li>{% endfor %}</ul></div></div>{% endif %}
+<div class="kpis">
+  <div class="kpi"><div class="lbl">Volume (30 jours)</div>{% for v in volume %}<div class="val">{{ v.total|money:v.currency }}</div><div class="sub">{{ v.n }} paiement{{ v.n|pluralize }}</div>{% empty %}<div class="val">0</div><div class="sub">Aucun paiement réussi</div>{% endfor %}</div>
+  <div class="kpi"><div class="lbl">Taux de succès</div><div class="val">{% if success_rate is not None %}{{ success_rate }} %{% else %}—{% endif %}</div><div class="sub">{{ ok }} réussis · {{ ko }} échoués</div></div>
+  <div class="kpi"><div class="lbl">Frais INDPNS (30 j)</div><div class="val">{{ fees }}</div><div class="sub">unités mineures</div></div>
+  <div class="kpi cta"><div class="lbl">Action rapide</div><div class="val" style="font-size:1.15rem;line-height:1.3">Encaissez en un lien</div><a class="btn sm" href="{% url 'payment_new' %}">Créer un lien de paiement</a></div>
 </div>
-<div class="card mt"><div class="toolbar"><h3 style="margin:0" class="grow">Volume quotidien — 14 jours ({{ cur }})</h3>
-<form method="get"><select name="cur" onchange="this.form.submit()" aria-label="Devise">{% for c in currencies %}<option {% if c == cur %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></form></div>
-<svg class="chart" viewBox="0 0 420 130" role="img" aria-label="Volume quotidien des paiements réussis">
+<div class="panel"><div class="panel-h"><h2>Volume quotidien — 14 jours ({{ cur }})</h2>
+  <form method="get"><select name="cur" onchange="this.form.submit()" aria-label="Devise" style="padding:.4em .7em;border:1px solid #d3dce8;border-radius:8px;font:inherit;background:#fff">{% for c in currencies %}<option {% if c == cur %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></form></div>
+<div class="panel-b"><svg class="chart" viewBox="0 0 420 130" role="img" aria-label="Volume quotidien des paiements réussis">
 {% for b in bars %}<rect class="bar" x="{{ b.x }}" y="{{ b.y }}" width="22" height="{{ b.h }}" rx="3"><title>{{ b.label }} : {{ b.v|money:cur }}</title></rect>
 {% if b.show %}<text x="{{ b.tx }}" y="125" text-anchor="middle">{{ b.label }}</text>{% endif %}{% endfor %}
-<line x1="0" y1="111" x2="420" y2="111" stroke="#D9E2EF"/></svg></div>
-<h3 class="mt">Paiements récents</h3>
-{% include "dashboard/_payments_table.html" with payments=recent %}
+<line x1="0" y1="111" x2="420" y2="111" stroke="#D9E2EF"/></svg></div></div>
+<div class="panel"><div class="panel-h"><h2>Paiements récents</h2><a class="small" href="{% url 'payments' %}">Tout voir →</a></div>
+{% include "dashboard/_payments_table.html" with payments=recent %}</div>
 {% endblock %}

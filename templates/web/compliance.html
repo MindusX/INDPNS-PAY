@@ -1,6 +1,7 @@
-{% extends "base.html" %}{% block title %}Conformité{% endblock %}
-{% block content %}<section class="block"><div class="wrap" style="max-width:900px">
-<p class="kicker">Conformité</p><h1>Un modèle porté par des partenaires agréés</h1>
+{% extends "base_public.html" %}{% block title %}Conformité{% endblock %}
+{% block kicker %}Conformité{% endblock %}
+{% block heading %}Un modèle porté par des partenaires agréés{% endblock %}
+{% block content %}<section class="sx-sec tight"><div class="sx-wrap"><div class="sx-prose" style="max-width:900px">
 <div class="alert">Cette page décrit notre démarche. Elle ne constitue ni un avis juridique ni une autorisation financière. Chaque activité et chaque pays font l'objet d'un avis juridique écrit avant activation.</div>
 <h2>Principe</h2><p>La qualification juridique dépend des actes réellement accomplis, du lieu du client, du flux des fonds, du contrat et du contrôle exercé. Annoncer « plateforme technologique » ne suffit pas si l'on reçoit, détient ou transfère des fonds : c'est pourquoi INDPNS Pay ne le fait pas.</p>
 <h2>Cadre par région</h2>
@@ -9,9 +10,9 @@
 <tr><td>Haïti</td><td>Circulaire BRH n° 121 sur les fournisseurs de services de paiement électronique ; autorisation ou avis de non-objection selon la catégorie ; vérification du statut du partenaire.</td><td><span class="pill warn">À étudier</span></td></tr>
 <tr><td>Union européenne</td><td>PSD2 : établissements de paiement, protection des fonds (safeguarding), gouvernance.</td><td><span class="pill warn">Plus tard</span></td></tr>
 <tr><td>Afrique</td><td>Pas de licence unique : matrice pays par pays (banque centrale, licence, KYC, FX, données personnelles).</td><td><span class="pill warn">Plus tard</span></td></tr></table></div>
-<h2 class="mt">Programme de conformité minimum</h2>
+<h2>Programme de conformité minimum</h2>
 <ul><li>Cartographie des produits et des flux par pays ; avis juridique écrit avant activation.</li><li>KYB des entreprises et KYC des personnes selon les rôles et les règles du partenaire.</li><li>Screening sanctions, PEP et adverse media selon le risque.</li><li>Surveillance transactionnelle, seuils, alertes et revue humaine.</li><li>Déclaration d'activités suspectes via l'entité réglementée responsable.</li><li>Protection et séparation des fonds lorsque requis ; rapprochement quotidien.</li><li>Protection des données : base légale, droits, rétention, transferts transfrontaliers.</li><li>Réclamations, transparence des frais, remboursements et litiges.</li></ul>
-<h2 class="mt">Ce que nous ne faisons pas (aujourd'hui)</h2>
+<h2>Ce que nous ne faisons pas (aujourd'hui)</h2>
 <ul><li>Dépôts en espèces, transferts P2P autonomes, comptes bancaires, crédit, dépôts rémunérés.</li><li>Conservation de fonds pour le compte de clients.</li><li>Émission de cartes sous la marque INDPNS.</li></ul>
-<h2 class="mt">Conditions d'ouverture du mode live</h2><p>Voir <a href="{% url 'docs_page' 'go-live' %}">Passer en production</a>.</p>
-</div></section>{% endblock %}
+<h2>Conditions d'ouverture du mode live</h2><p>Voir <a href="{% url 'docs_page' 'go-live' %}">Passer en production</a>.</p>
+</div></div></section>{% endblock %}

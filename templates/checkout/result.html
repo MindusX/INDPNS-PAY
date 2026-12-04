@@ -1,8 +1,14 @@
-{% load pay_extras %}{% load static %}<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Résultat du paiement</title><link rel="stylesheet" href="{% static 'css/pay.css' %}"></head><body>
-<div class="wrap"><div class="auth card">
-{% if p.status == 'succeeded' %}<h2>Paiement réussi</h2><p>{{ p.amount|money:p.currency }} versés à {{ p.merchant.business_name }}.</p>
-{% elif p.status == 'failed' %}<h2>Paiement refusé</h2><p>Motif : {{ p.failure_code }}.</p><p><a class="btn" href="{% url 'checkout' p.id %}?cs={{ p.client_secret }}">Réessayer</a></p>
-{% else %}<h2>Paiement en cours</h2><p>Nous attendons la confirmation du prestataire.</p>{% endif %}
-{% if p.success_url and p.status == 'succeeded' %}<p><a href="{{ p.success_url }}">Retourner chez le marchand</a></p>{% endif %}
-</div></div></body></html>
+{% extends "base.html" %}{% load pay_extras %}{% load static %}
+{% block title %}Résultat du paiement{% endblock %}
+{% block robots %}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/checkout.css' %}">{% endblock %}
+{% block bodyclass %}checkout{% endblock %}
+{% block body %}
+<main class="co-result"><div class="co-card">
+{% if p.status == 'succeeded' %}<div class="badge ok" aria-hidden="true">✓</div><h1>Paiement réussi</h1><p>{{ p.amount|money:p.currency }} versés à {{ p.merchant.business_name }}.</p>
+{% elif p.status == 'failed' %}<div class="badge bad" aria-hidden="true">✕</div><h1>Paiement refusé</h1><p>Motif : {{ p.failure_code }}.</p><p><a class="btn" href="{% url 'checkout' p.id %}?cs={{ p.client_secret }}">Réessayer</a></p>
+{% else %}<div class="badge wait" aria-hidden="true">…</div><h1>Paiement en cours</h1><p>Nous attendons la confirmation du prestataire.</p>{% endif %}
+{% if p.success_url and p.status == 'succeeded' %}<p><a class="btn ghost" href="{{ p.success_url }}">Retourner chez le marchand</a></p>{% endif %}
+<p class="muted small" style="margin:18px 0 0">Propulsé par INDPNS Pay</p>
+</div></main>
+{% endblock %}

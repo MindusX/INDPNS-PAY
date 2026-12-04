@@ -1,0 +1,80 @@
+{% extends "base.html" %}{% comment %}
+  =====================================================================
+  FICHIER CENTRAL DES PAGES PUBLIQUES (accessibles sans connexion).
+  Toute page publique doit étendre ce gabarit : elle reçoit ainsi la même
+  barre horizontale (en-tête), le même pied de page et le même style que
+  la page d'accueil. Modifier l'en-tête ici = le modifier partout.
+
+  Blocs disponibles :
+    title / desc            : <title> et meta description
+    kicker / heading / lead : bandeau de titre de la page (h1)
+    crumbs / hero_actions   : fil d'Ariane et boutons du bandeau
+    hero                    : remplacer tout le bandeau (ex. accueil, connexion)
+    content                 : contenu de la page
+    cta                     : appel à l'action final (inclure partials/_cta.html)
+  =====================================================================
+{% endcomment %}
+{% block bodyclass %}public {% block pageclass %}{% endblock %}{% endblock %}
+
+{% block body %}
+<a class="sx-skip" href="#contenu">Aller au contenu</a>
+
+{# ---------- BARRE HORIZONTALE PUBLIQUE (identique sur toutes les pages) ---------- #}
+<header class="sx-nav"><div class="sx-wrap">
+  {% with n=request.resolver_match.url_name %}
+  <a class="sx-logo" href="{% url 'home' %}" aria-label="INDPNS Pay, accueil">indpns<b>pay</b></a>
+  <nav class="sx-links" aria-label="Navigation principale">
+    <a href="{% url 'products' %}"{% if n == 'products' or n == 'product' %} aria-current="page"{% endif %}>Produits</a>
+    <a href="{% url 'docs' %}"{% if n == 'docs' or n == 'docs_page' %} aria-current="page"{% endif %}>Développeurs</a>
+    <a href="{% url 'pricing' %}"{% if n == 'pricing' %} aria-current="page"{% endif %}>Tarifs</a>
+    <a href="{% url 'security' %}"{% if n == 'security' %} aria-current="page"{% endif %}>Sécurité</a>
+    <a href="{% url 'about' %}"{% if n == 'about' or n == 'compliance' or n == 'roadmap' or n == 'faq' or n == 'glossary' %} aria-current="page"{% endif %}>Entreprise</a>
+    <a href="{% url 'contact' %}"{% if n == 'contact' %} aria-current="page"{% endif %}>Contact</a>
+  </nav>
+  <div class="sx-actions">
+    {% if user.is_authenticated %}<a class="sx-btn sm" href="{% url 'dashboard' %}">Tableau de bord</a>
+    {% else %}<a class="sx-login" href="{% url 'login' %}">Connexion</a><a class="sx-btn sm" href="{% url 'signup' %}">Commencer ›</a>{% endif %}
+  </div>
+  <details class="sx-burger"><summary aria-label="Ouvrir le menu"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#533afd" stroke-width="3" stroke-linecap="round"><path d="M3 6h20M3 13h20M3 20h20"/></svg></summary>
+    <div class="sx-sheet">
+      <a href="{% url 'products' %}">Produits</a><a href="{% url 'docs' %}">Développeurs</a><a href="{% url 'pricing' %}">Tarifs</a>
+      <a href="{% url 'security' %}">Sécurité</a><a href="{% url 'about' %}">Entreprise</a><a href="{% url 'contact' %}">Contact</a>
+      {% if user.is_authenticated %}<a class="sx-btn" href="{% url 'dashboard' %}">Tableau de bord</a>
+      {% else %}<a href="{% url 'login' %}">Connexion</a><a class="sx-btn" href="{% url 'signup' %}">Commencer ›</a>{% endif %}
+    </div></details>
+  {% endwith %}
+</div></header>
+
+<main id="contenu">
+{% block hero %}
+<section class="sx-pagehead {% block pagehead_class %}{% endblock %}">
+  <div class="sx-ribbon" aria-hidden="true"></div>
+  <div class="sx-wrap">
+    {% block crumbs %}{% endblock %}
+    <span class="sx-kicker">{% block kicker %}{% endblock %}</span>
+    <h1 class="sx-ph1">{% block heading %}{% endblock %}</h1>
+    <p class="sx-plead">{% block lead %}{% endblock %}</p>
+    {% block hero_actions %}{% endblock %}
+  </div>
+</section>
+{% endblock %}
+{% if messages %}<div class="sx-wrap sx-flash">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}
+{% block cta %}{% endblock %}
+</main>
+
+{# ---------- PIED DE PAGE PUBLIC (identique sur toutes les pages publiques) ---------- #}
+<footer class="sx-footer"><div class="sx-wrap">
+  <div class="sx-fgrid">
+    <div class="sx-fcol"><a class="sx-logo" href="{% url 'home' %}" style="padding:0;display:inline-block">indpns<b>pay</b></a>
+      <p>Couche logicielle de paiement. Les fonds sont traités par des partenaires agréés ; INDPNS ne détient aucun fonds client.</p></div>
+    <div class="sx-fcol"><strong>Produits</strong><a href="{% url 'product' 'payments' %}">Paiements</a><a href="{% url 'product' 'checkout' %}">Checkout</a><a href="{% url 'product' 'webhooks' %}">Webhooks</a><a href="{% url 'product' 'ledger' %}">Ledger</a><a href="{% url 'products' %}">Tous les produits</a></div>
+    <div class="sx-fcol"><strong>Développeurs</strong><a href="{% url 'docs' %}">Documentation</a><a href="{% url 'docs_page' 'quickstart' %}">Démarrage rapide</a><a href="{% url 'docs_page' 'api-reference' %}">Référence API</a><a href="{% url 'docs_page' 'changelog' %}">Journal des modifications</a><a href="{% url 'status' %}">État des services</a></div>
+    <div class="sx-fcol"><strong>Entreprise</strong><a href="{% url 'about' %}">À propos</a><a href="{% url 'compliance' %}">Conformité</a><a href="{% url 'roadmap' %}">Feuille de route</a><a href="{% url 'faq' %}">FAQ</a><a href="{% url 'glossary' %}">Glossaire</a></div>
+    <div class="sx-fcol"><strong>Légal</strong><a href="{% url 'security' %}">Sécurité</a><a href="{% url 'availability' %}">Disponibilité</a><a href="{% url 'terms' %}">Conditions</a><a href="{% url 'privacy' %}">Confidentialité</a><a href="{% url 'contact' %}">Contact</a></div>
+    <div class="sx-fcol"><strong>Écosystème INDPNS</strong>{% for e in ECOSYSTEM %}<a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.name }}</a>{% endfor %}</div>
+  </div>
+  <div class="sx-fbar"><span>© {% now "Y" %} INDPNS Pay{% if not LIVE_MODE_ENABLED %} · Environnement sandbox : aucun argent réel n'est déplacé{% endif %}</span>
+    <span><a href="{% url 'terms' %}">Conditions</a><a href="{% url 'privacy' %}">Confidentialité</a><a href="{% url 'status' %}">Statut</a></span></div>
+</div></footer>
+{% endblock %}

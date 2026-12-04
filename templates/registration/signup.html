@@ -1,9 +1,14 @@
-{% extends "base.html" %}{% block title %}Créer un compte{% endblock %}
-{% block content %}<div class="wrap"><div class="auth card"><h2>Créer votre compte marchand</h2>
+{% extends "base_public.html" %}{% block title %}Créer un compte{% endblock %}
+{% block hero %}{% endblock %}
+{% block content %}<section class="sx-auth"><div class="sx-ribbon" aria-hidden="true"></div><div class="sx-wrap"><div class="sx-auth-in two">
+<div class="sx-pitch"><span class="sx-kicker">INDPNS Pay</span><p class="sx-ph1">Une infrastructure de paiement pour accroître vos revenus.</p>
+<ul class="sx-tick"><li>Compte sandbox gratuit et immédiat.</li><li>Clés de test, cartes de test et webhooks signés.</li><li>Aucune donnée de carte complète chez vous.</li><li>Mode live après vérification de l'entreprise et partenaire agréé.</li></ul></div>
+<div class="sx-authcard"><h1>Créer votre compte marchand</h1>
 <p class="muted small">Compte sandbox immédiat. Le mode live exige une vérification d'entreprise et un partenaire de paiement agréé.</p>
 {% include "registration/_social.html" %}
 <form method="post" class="form">{% csrf_token %}{{ form.non_field_errors }}
 {% for f in form.visible_fields %}<label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}{% endfor %}
-<p class="muted small" style="margin-top:12px">En créant un compte, vous acceptez les <a href="{% url 'terms' %}">conditions</a> et la <a href="{% url 'privacy' %}">politique de confidentialité</a>.</p>
+<p class="muted small" style="margin-top:14px">En créant un compte, vous acceptez les <a href="{% url 'terms' %}">conditions</a> et la <a href="{% url 'privacy' %}">politique de confidentialité</a>.</p>
 <p><button class="btn block" type="submit">Créer le compte</button></p></form>
-<p class="muted small mt">Déjà inscrit ? <a href="{% url 'login' %}">Connexion</a></p></div></div>{% endblock %}
+<p class="muted small" style="margin:20px 0 0">Déjà inscrit ? <a href="{% url 'login' %}">Connexion</a></p></div>
+</div></div></section>{% endblock %}

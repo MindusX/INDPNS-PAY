@@ -1,5 +1,5 @@
 {% load pay_extras %}
-{% if payments %}<div class="scroll"><table><tr><th>ID</th><th class="num">Montant</th><th>Statut</th><th>Référence</th><th>Client</th><th>Date</th></tr>
+{% if payments %}<div class="scroll"><table class="tbl"><tr><th>ID</th><th class="num">Montant</th><th>Statut</th><th>Référence</th><th>Client</th><th>Date</th></tr>
 {% for p in payments %}<tr><td><a href="{% url 'payment_detail' p.id %}">{{ p.id|truncatechars:16 }}</a></td><td class="num">{{ p.amount|money:p.currency }}</td>
 <td><span class="pill {{ p.status|badge }}">{{ p.status }}</span></td><td>{{ p.reference|default:"—" }}</td><td>{{ p.customer_email|default:"—" }}</td><td>{{ p.created_at|date:"d/m/Y H:i" }}</td></tr>{% endfor %}</table></div>
-{% else %}<div class="card empty">Aucun paiement trouvé. <a href="{% url 'payment_new' %}">Créez un lien de paiement.</a></div>{% endif %}
+{% else %}<div class="empty"><strong>Aucun paiement trouvé</strong>Créez un lien de paiement pour recevoir votre premier paiement de test.<br><a class="btn sm" href="{% url 'payment_new' %}">Créer un lien de paiement</a></div>{% endif %}

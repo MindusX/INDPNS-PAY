@@ -1,23 +1,24 @@
-{% extends "base.html" %}{% block title %}Tarifs{% endblock %}
-{% block content %}<section class="block"><div class="wrap">
-<p class="kicker">Tarifs</p><h1>Une tarification simple et transparente</h1>
-<p class="muted" style="max-width:70ch">Frais d'API et frais de paiement sont séparés. Rien n'est facturé sur un paiement échoué.</p>
-<div class="grid g3 mt">
- <div class="card"><span class="pill ok">Disponible</span><h3 style="margin-top:10px">Sandbox</h3><p class="stat">Gratuit</p>
+{% extends "base_public.html" %}{% block title %}Tarifs{% endblock %}
+{% block kicker %}Tarifs{% endblock %}
+{% block heading %}Une tarification simple et transparente{% endblock %}
+{% block lead %}Frais d'API et frais de paiement sont séparés. Rien n'est facturé sur un paiement échoué.{% endblock %}
+{% block content %}<section class="sx-sec tight"><div class="sx-wrap">
+<div class="grid g3">
+ <div class="card sx-plan hl"><div><span class="pill ok">Disponible</span></div><h3 style="margin-top:12px">Sandbox</h3><p class="price">Gratuit</p>
   <ul class="small"><li>Clés de test illimitées</li><li>Cartes de test, webhooks, tableau de bord</li><li>Aucun argent réel</li></ul><a class="btn block" href="{% url 'signup' %}">Créer un compte</a></div>
- <div class="card"><span class="pill warn">Live — sur vérification</span><h3 style="margin-top:10px">Business</h3><p class="stat">{{ fee_percent }} %</p><p class="muted small">de frais de service INDPNS par paiement réussi (hypothèse à confirmer), plus frais du partenaire.</p>
+ <div class="card sx-plan"><div><span class="pill warn">Live — sur vérification</span></div><h3 style="margin-top:12px">Business</h3><p class="price">{{ fee_percent }} %</p><p class="muted small">de frais de service INDPNS par paiement réussi (hypothèse à confirmer), plus frais du partenaire.</p>
   <ul class="small"><li>Paiements, remboursements, webhooks</li><li>Ledger et rapprochement</li><li>Support standard</li></ul><a class="btn ghost block" href="{% url 'contact' %}">Nous contacter</a></div>
- <div class="card"><span class="pill warn">Sur devis</span><h3 style="margin-top:10px">Plateformes</h3><p class="stat">Sur mesure</p><p class="muted small">Marketplaces, volumes élevés, besoins d'intégration spécifiques.</p>
+ <div class="card sx-plan"><div><span class="pill warn">Sur devis</span></div><h3 style="margin-top:12px">Plateformes</h3><p class="price">Sur mesure</p><p class="muted small">Marketplaces, volumes élevés, besoins d'intégration spécifiques.</p>
   <ul class="small"><li>Modèle marketplace (selon partenaire)</li><li>Support prioritaire</li><li>Contrat et SLA dédiés</li></ul><a class="btn ghost block" href="{% url 'contact' %}">Parler à l'équipe</a></div>
 </div>
-<h2 class="mt">Comprendre la facture</h2>
+<h2 class="sx-sh mt">Comprendre la facture</h2>
 <div class="scroll"><table><tr><th>Poste</th><th>Qui facture</th><th>Dépend de</th></tr>
 <tr><td>Frais de service INDPNS</td><td>INDPNS</td><td>Plan et volume</td></tr>
 <tr><td>Interchange, frais réseau, traitement</td><td>Partenaire de paiement</td><td>Pays, moyen de paiement, risque</td></tr>
 <tr><td>Change (FX)</td><td>Partenaire de paiement</td><td>Devises</td></tr>
 <tr><td>Remboursement et litige</td><td>Partenaire de paiement</td><td>Contrat</td></tr></table></div>
-<h2 class="mt">Questions sur les tarifs</h2>
-<div class="faq">
+<h2 class="sx-sh mt">Questions sur les tarifs</h2>
+<div class="faq" style="max-width:860px">
 <details><summary>Les frais INDPNS sont-ils remboursés en cas de remboursement ?</summary><p class="muted">Non : les frais de service ne sont pas restitués lors d'un remboursement.</p></details>
 <details><summary>Y a-t-il des frais d'installation ou un abonnement mensuel ?</summary><p class="muted">Pas en sandbox. Les conditions live seront précisées au contrat avant toute activation.</p></details>
 <details><summary>Quand les frais du partenaire seront-ils connus ?</summary><p class="muted">Avant l'ouverture du mode live, une fois le partenaire contractualisé.</p></details></div>

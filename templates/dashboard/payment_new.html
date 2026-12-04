@@ -1,9 +1,11 @@
 {% extends "dashboard/base.html" %}{% block title %}Nouveau paiement{% endblock %}
-{% block dash %}<h2>Créer un lien de paiement</h2>
-<form method="post" class="form card" style="max-width:520px">{% csrf_token %}
-<div class="row2"><div><label for="amount">Montant (ex. 25.00)</label><input id="amount" name="amount" inputmode="decimal" required></div>
-<div><label for="currency">Devise</label><select id="currency" name="currency">{% for c in currencies %}<option>{{ c }}</option>{% endfor %}</select></div></div>
+{% block dash %}
+<div class="pg-head"><div><a class="pg-back" href="{% url 'payments' %}">← Paiements</a><h1 class="pg-title">Créer un lien de paiement</h1><p class="pg-sub">Partagez le lien : votre client paie sur une page hébergée et sécurisée.</p></div></div>
+<form method="post" class="form panel narrow">{% csrf_token %}<div class="panel-b">
+<div class="row2"><div><label for="amount" style="margin-top:0">Montant (ex. 25.00)</label><input id="amount" name="amount" inputmode="decimal" required></div>
+<div><label for="currency" style="margin-top:0">Devise</label><select id="currency" name="currency">{% for c in currencies %}<option>{{ c }}</option>{% endfor %}</select></div></div>
 <label for="reference">Référence</label><input id="reference" name="reference" maxlength="120">
 <label for="description">Description (affichée au client)</label><input id="description" name="description" maxlength="255">
 <label for="email">E-mail du client (facultatif)</label><input id="email" name="email" type="email">
-<p style="margin-top:16px"><button class="btn" type="submit">Créer le lien</button> <a class="btn ghost" href="{% url 'payments' %}">Annuler</a></p></form>{% endblock %}
+<p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Créer le lien</button> <a class="btn ghost" href="{% url 'payments' %}">Annuler</a></p></div></form>
+{% endblock %}

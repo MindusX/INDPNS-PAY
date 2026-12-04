@@ -1,6 +1,10 @@
-{% extends "base.html" %}{% block title %}Finaliser votre compte{% endblock %}
-{% block content %}<div class="wrap"><div class="auth card"><h2>Dernière étape</h2>
-<p class="muted small">Indiquez votre entreprise et votre pays d'activité pour créer votre espace marchand.</p>
-<form method="post" class="form">{% csrf_token %}{{ form.non_field_errors }}
-{% for f in form.visible_fields %}<label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}{% endfor %}
-<p style="margin-top:14px"><button class="btn block" type="submit">Créer mon espace</button></p></form></div></div>{% endblock %}
+{% extends "base_app.html" %}{% block title %}Finaliser votre compte{% endblock %}
+{% block appclass %}ap-min{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block topcta %}{% endblock %}
+{% block content %}
+<div class="pg-head"><div><h1 class="pg-title">Dernière étape</h1><p class="pg-sub">Indiquez votre entreprise et votre pays d'activité pour créer votre espace marchand.</p></div></div>
+<form method="post" class="form panel">{% csrf_token %}<div class="panel-b">{{ form.non_field_errors }}
+{% for f in form.visible_fields %}<label for="{{ f.id_for_label }}"{% if forloop.first %} style="margin-top:0"{% endif %}>{{ f.label }}</label>{{ f }}{{ f.errors }}{% endfor %}
+<p style="margin-top:22px"><button class="btn block" type="submit">Créer mon espace</button></p></div></form>
+{% endblock %}
