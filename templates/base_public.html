@@ -63,18 +63,6 @@
 {% block cta %}{% endblock %}
 </main>
 
-{# ---------- PIED DE PAGE PUBLIC (identique sur toutes les pages publiques) ---------- #}
-<footer class="sx-footer"><div class="sx-wrap">
-  <div class="sx-fgrid">
-    <div class="sx-fcol"><a class="sx-logo" href="{% url 'home' %}" style="padding:0;display:inline-block">indpns<b>pay</b></a>
-      <p>Couche logicielle de paiement. Les fonds sont traités par des partenaires agréés ; INDPNS ne détient aucun fonds client.</p></div>
-    <div class="sx-fcol"><strong>Produits</strong><a href="{% url 'product' 'payments' %}">Paiements</a><a href="{% url 'product' 'checkout' %}">Checkout</a><a href="{% url 'product' 'webhooks' %}">Webhooks</a><a href="{% url 'product' 'ledger' %}">Ledger</a><a href="{% url 'products' %}">Tous les produits</a></div>
-    <div class="sx-fcol"><strong>Développeurs</strong><a href="{% url 'docs' %}">Documentation</a><a href="{% url 'docs_page' 'quickstart' %}">Démarrage rapide</a><a href="{% url 'docs_page' 'api-reference' %}">Référence API</a><a href="{% url 'docs_page' 'changelog' %}">Journal des modifications</a><a href="{% url 'status' %}">État des services</a></div>
-    <div class="sx-fcol"><strong>Entreprise</strong><a href="{% url 'about' %}">À propos</a><a href="{% url 'compliance' %}">Conformité</a><a href="{% url 'roadmap' %}">Feuille de route</a><a href="{% url 'faq' %}">FAQ</a><a href="{% url 'glossary' %}">Glossaire</a></div>
-    <div class="sx-fcol"><strong>Légal</strong><a href="{% url 'security' %}">Sécurité</a><a href="{% url 'availability' %}">Disponibilité</a><a href="{% url 'terms' %}">Conditions</a><a href="{% url 'privacy' %}">Confidentialité</a><a href="{% url 'contact' %}">Contact</a></div>
-    <div class="sx-fcol"><strong>Écosystème INDPNS</strong>{% for e in ECOSYSTEM %}<a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.name }}</a>{% endfor %}</div>
-  </div>
-  <div class="sx-fbar"><span>© {% now "Y" %} INDPNS Pay{% if not LIVE_MODE_ENABLED %} · Environnement sandbox : aucun argent réel n'est déplacé{% endif %}</span>
-    <span><a href="{% url 'terms' %}">Conditions</a><a href="{% url 'privacy' %}">Confidentialité</a><a href="{% url 'status' %}">Statut</a></span></div>
-</div></footer>
+{# ---------- PIED DE PAGE PUBLIC : un seul fichier, partials/_footer.html ---------- #}
+{% include "partials/_footer.html" %}
 {% endblock %}
